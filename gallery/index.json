@@ -25,5 +25,23 @@
   "model": "Qwen4-35B-A3B (IQ2_XXS, local)",
   "provider": "llama.cpp, low thinking",
   "prompt": "Desert oasis with an ancient sun temple at sunset: dunes, a pond ringed by palms and reeds, a stepped sandstone pyramid with a glowing doorway and torches, broken obelisks, long warm shadows."
+ },
+ {
+  "id": "japanese-shrine",
+  "title": "Japanese mountain shrine",
+  "file": "scenes/japanese_shrine.json",
+  "thumb": "gallery/thumbs/japanese-shrine.jpg",
+  "model": "Claude Sonnet 5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "Build a serene Japanese mountain shrine at dawn. Use style:japanese. A stepped hillside with a long stone staircase, red torii gates along the path, a pagoda and a small shrine hall with glowing paper lanterns, cherry trees dropping petals, a stream with a wooden bridge, mist in the valley. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "tropical-lagoon",
+  "title": "Tropical island village",
+  "file": "scenes/tropical_lagoon.json",
+  "thumb": "gallery/thumbs/tropical-lagoon.jpg",
+  "model": "Claude Sonnet 5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "Build a tropical island village at golden hour. Use style:tropical. A turquoise lagoon, white sand beach, palm trees, stilt huts on a pier with lit windows, sailboats, a lighthouse on a rock, a campfire on the beach. Place everything with at:[x,z]. Under 120 ops."
  }
 ]

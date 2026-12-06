@@ -49,6 +49,8 @@ Scenes are listed in [`gallery/index.json`](gallery/index.json) with the model t
 | ![](docs/img/gothic-castle.png) **Gothic castle** | Kimi K3.1 Pro (NVIDIA NIM, via opencode) | A Gothic vampire island at night, with a moonlit cliff-top castle, blood-red windows, a crypt-filled graveyard, a fenced lantern road, a small harbor boat, dead trees, bats, low fog and drifting embers. |
 | ![](docs/img/mars-outpost.png) **Mars outpost** | unknown | Mars surface outpost with habitat modules, landing pad, rover and boulders under a dusty sky. |
 | ![](docs/img/desert-oasis.png) **Desert oasis** | Qwen4-35B-A3B IQ2_XXS (local, llama.cpp, low thinking) | Desert oasis with an ancient sun temple at sunset. The raw output had broken ops; 20 were removed by hand (106 -> 86 ops) (listed in the scene's `meta.note`). |
+| ![](docs/img/japanese-shrine.png) **Japanese mountain shrine** | Claude Sonnet 5 (medium effort) | Build a serene Japanese mountain shrine at dawn. Use style:japanese. A stepped hillside with a long stone staircase, red torii gates, a pagoda and shrine hall with glowing lanterns, cherry trees, a stream with a wooden bridge, mist in the valley. Under 120 ops. |
+| ![](docs/img/tropical-lagoon.png) **Tropical island village** | Claude Sonnet 5 (medium effort) | Build a tropical island village at golden hour. Use style:tropical. A turquoise lagoon, white sand beach, palm trees, stilt huts on a pier with lit windows, sailboats, a lighthouse on a rock, a campfire. Under 120 ops. |
 
 To add your own: put the scene in `scenes/`, make a thumbnail, and add an entry:
 
