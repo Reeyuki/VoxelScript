@@ -262,3 +262,43 @@ The engine also prints `HINT:` lines in its warnings panel (and in `shot.mjs` ou
 - Dead trees: `{"op":"gen","type":"deadtree"}`, or a fractal tree with `"leaf":false`. A fractal tree without `leaf:false` gets green leaves and the scene turns into a forest.
 - Do not build a voxel moon: the night look already draws one (`light.moon:{azimuth,elevation}`, `moonSize`).
 - Material lists go in `mat`; `edge`, `bed` take one material (arrays use the first).
+
+## Generator anchors and sizes (facts from the engine, not guesses)
+`at:[x,z]` (two numbers) snaps the generator to the ground and puts its local y=0 on the voxel above the highest solid at that x,z (transparent materials such as water and glass, and leaves/cloud, are skipped, so on a lake it snaps to the lake bed). `at:[x,y,z]` is absolute. `size` is a multiplier (1 = default, clamp 0.5..3), never voxels. Local axes: +x east, +z south; "front" below means +z.
+
+| gen | origin at `at` | default size (x × y × z) | notes |
+|---|---|---|---|
+| `building` | min corner (corner-anchored, footprint `w`×`d`; stone base slab 1 voxel beyond each side) | `w`12 × `d`10, `floors`2 × `fh`4, plus roof | `door` `+z` default. `wall` is one material name or a list of names (random mix per voxel). Fields not listed in the building table are ignored |
+| `house` | min corner | `w`9 × `d`7 × `h`5 plus roof | simple hollow house; prefer `building` |
+| `ship` | min corner, bow toward +x | 23 × ~25 × 9 incl. mast | hull y0 at `at` |
+| `sailboat` | min corner, bow +x | 13 × ~14 × 6 | hull y0 at `at`; to float, put `at` y at the water surface minus 1 |
+| `lighthouse` | centre | ~11 wide × 28 tall | fixed look |
+| `windmill` | centre | ~11 wide × 16 tall, sails on the +z face | `angle` rotates the sails |
+| `volcano` | centre of the cone | radius 14·size, height 16·size, crater radius 2.5·size | already contains a lava-filled crater and one lava stream; add rivers with lava `path`/`line` ops and `glow` materials |
+| `tower` | centre | `r` 4, `h` 16 plus cone roof | `mat`, `r`, `h` only |
+| `castle` | min corner | `w`/`d` 30 | |
+| `barrel`, `crate` | centre / min corner | ~6 × 6 × 6 / 4 × 4 × 4 | |
+| `tree` | trunk centre | oak ~7 tall, pine ~9, `size` scales | `style` `oak pine palm dead cherry` |
+
+Rule of thumb for scale: a person-sized prop is 3 voxels, a door is 2 high, a house wall is 8 to 12. A `ship` is two houses long. Plan 100 ops and a grid under 160 on each side.
+
+### Water, lakes and boats
+- `lake` carves down by `depth` and fills water up to the surrounding ground height (the "water surface"). Surface y = ground y of the rim. Boats and piers use that y: boat `at:[x, surfaceY, z]`, pier deck at surfaceY+1, stilts from the lake bed up to the deck.
+- `terrain` has `water` (level) and `waterMat`. There is no separate water colour field; change the water look with `waterMat` or with the `look`/fog.
+- Do not hard-code heights from guesses. Either use `at:[x,z]`, or read the value off `TERRAIN_INFO` after the first load.
+
+### Fields that do NOT exist (agents invent these)
+`harbor`: `dock` is ignored. `repeat` needs `step`. `terrain` takes `baseHeight`/`mats`, not `base`. Run `voxelDocs()` in the page console for the exact accepted fields of every op and generator; any other field is silently ignored with an UNKNOWN_FIELD warning.
+
+### Lighting recipes (so scenes are not murky)
+- Dusk with glowing subject: `look` sunset, `time` ~18, **low fog**, add 6 to 10 `glow` materials (lava, windows, lanterns) and keep the sky colour clearly different from the subject colour. A red sky plus dark red rock plus red fog hides everything.
+- Dawn mist: use fog sparingly; heavy fog flattens the whole scene.
+- Night: `light.moon` and `ambient` >= 1.2 or the underside and shadows go black.
+
+### Preflight (check mentally before answering, no tools needed)
+1. Every placed thing uses `at:[x,z]` (or a stated reason not to), including inside prefabs for ground-level things.
+2. Every `repeat` has `count` and `step`; every `scatter` has `item` and `on` (a material the ground really has).
+3. Only fields from the tables above; no invented fields; materials only from the material list.
+4. Anchors respected: corner-anchored items (`building`, `ship`, `sailboat`, `castle`) are placed by their min corner, so centre them yourself.
+5. At most ~100 ops, scene grid under 160 per axis, nothing floating unless `float:true`.
+6. The main subject is bigger and brighter than its surroundings.
