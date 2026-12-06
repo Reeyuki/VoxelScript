@@ -43,5 +43,24 @@
   "model": "Claude Sonnet 5 (medium effort)",
   "provider": "Anthropic",
   "prompt": "Build a tropical island village at golden hour. Use style:tropical. A turquoise lagoon, white sand beach, palm trees, stilt huts on a pier with lit windows, sailboats, a lighthouse on a rock, a campfire on the beach. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "volcano-island",
+  "title": "Volcano island",
+  "file": "scenes/volcano_island.json",
+  "thumb": "gallery/thumbs/volcano-island.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "Build an active volcano island at dusk. A tall volcano with a glowing crater and lava rivers running down its sides into the sea, a small village and a harbor at the safe end of the island, drifting ash and embers, dark water. Use the volcano generator and glow materials for the lava. Under 100 ops.",
+  "note": "Dark and murky: lava is hard to see through the ash and red fog."
+ },
+ {
+  "id": "medieval-port",
+  "title": "Medieval port",
+  "file": "scenes/medieval_port.json",
+  "thumb": "gallery/thumbs/medieval-port.jpg",
+  "model": "Claude (version not recorded)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
  }
 ]

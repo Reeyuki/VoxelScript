@@ -1,0 +1,1181 @@
+{
+ "size": [
+  128,
+  84,
+  128
+ ],
+ "look": [
+  "sunset",
+  "night"
+ ],
+ "mix": 0.55,
+ "time": 18.8,
+ "autofix": true,
+ "camera": {
+  "mode": "turntable",
+  "elevation": 20
+ },
+ "light": {
+  "top": "#1b1230",
+  "horizon": "#c4511f",
+  "sun": "#ff7a3a",
+  "sunIntensity": 0.7,
+  "ambient": 0.35,
+  "fog": 0.012,
+  "exposure": 0.95,
+  "bloom": 1.4,
+  "glow": 2.2,
+  "stars": 0.6,
+  "clouds": 0.6,
+  "particles": "embers",
+  "vignette": 0.45,
+  "tiltshift": 0.2,
+  "contrast": 0.2,
+  "saturation": 1.1
+ },
+ "ops": [
+  {
+   "op": "terrain",
+   "style": "island",
+   "seed": 11,
+   "baseHeight": 6,
+   "height": 5,
+   "water": 4,
+   "mats": {
+    "top": "moss",
+    "mid": "dirt",
+    "bottom": "stone"
+   }
+  },
+  {
+   "op": "flatten",
+   "at": [
+    50,
+    50
+   ],
+   "r": 34,
+   "blend": 8,
+   "topMat": [
+    "coal",
+    "gray",
+    "coal"
+   ]
+  },
+  {
+   "op": "flatten",
+   "at": [
+    96,
+    66
+   ],
+   "r": 18,
+   "blend": 5,
+   "topMat": "grass"
+  },
+  {
+   "op": "volcano",
+   "at": [
+    50,
+    50
+   ],
+   "scale": 2,
+   "seed": 4
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    3,
+    50
+   ],
+   "r": [
+    34,
+    20
+   ],
+   "h": 14,
+   "mat": [
+    "coal",
+    "stone",
+    "gray",
+    "coal"
+   ],
+   "noise": 0.12,
+   "seed": 2
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    3,
+    50
+   ],
+   "r": [
+    30,
+    9
+   ],
+   "h": 38,
+   "mat": [
+    "coal",
+    "stone",
+    "coal",
+    "gray",
+    "coal"
+   ],
+   "noise": 0.06,
+   "seed": 3
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    42,
+    50
+   ],
+   "r": 10,
+   "h": 30,
+   "mat": "air"
+  },
+  {
+   "op": "torus",
+   "at": [
+    50,
+    40,
+    50
+   ],
+   "R": 8,
+   "r": 2,
+   "axis": "y",
+   "mat": [
+    "coal",
+    "stone",
+    "coal"
+   ],
+   "noise": 0.15,
+   "seed": 5
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    37,
+    50
+   ],
+   "r": 6.5,
+   "h": 8,
+   "mat": "air"
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    35,
+    50
+   ],
+   "r": 6.5,
+   "h": 3,
+   "mat": [
+    "lava",
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "cyl",
+   "at": [
+    50,
+    37,
+    50
+   ],
+   "r": [
+    4,
+    1
+   ],
+   "h": 10,
+   "mat": [
+    "fire",
+    "lava",
+    "fire"
+   ],
+   "noise": 0.3,
+   "seed": 6
+  },
+  {
+   "op": "line",
+   "from": [
+    59,
+    41,
+    53
+   ],
+   "to": [
+    78,
+    7,
+    60
+   ],
+   "r": [
+    2,
+    4
+   ],
+   "mat": [
+    "stone",
+    "coal"
+   ],
+   "noise": 0.1,
+   "seed": 7
+  },
+  {
+   "op": "line",
+   "from": [
+    55,
+    41,
+    58
+   ],
+   "to": [
+    64,
+    7,
+    75
+   ],
+   "r": [
+    2,
+    4
+   ],
+   "mat": [
+    "stone",
+    "coal"
+   ],
+   "noise": 0.1,
+   "seed": 8
+  },
+  {
+   "op": "line",
+   "from": [
+    48,
+    41,
+    59
+   ],
+   "to": [
+    44,
+    7,
+    79
+   ],
+   "r": [
+    2,
+    4
+   ],
+   "mat": [
+    "stone",
+    "coal"
+   ],
+   "noise": 0.1,
+   "seed": 9
+  },
+  {
+   "op": "line",
+   "from": [
+    55,
+    41,
+    42
+   ],
+   "to": [
+    64,
+    7,
+    24
+   ],
+   "r": [
+    2,
+    4
+   ],
+   "mat": [
+    "stone",
+    "coal"
+   ],
+   "noise": 0.1,
+   "seed": 10
+  },
+  {
+   "op": "line",
+   "from": [
+    60,
+    41,
+    48
+   ],
+   "to": [
+    79,
+    7,
+    45
+   ],
+   "r": [
+    2,
+    4
+   ],
+   "mat": [
+    "stone",
+    "coal"
+   ],
+   "noise": 0.1,
+   "seed": 12
+  },
+  {
+   "op": "line",
+   "from": [
+    41,
+    39,
+    42
+   ],
+   "to": [
+    36,
+    26,
+    38
+   ],
+   "r": [
+    1,
+    1.5
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "line",
+   "from": [
+    44,
+    38,
+    60
+   ],
+   "to": [
+    40,
+    25,
+    66
+   ],
+   "r": [
+    1,
+    1.5
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "line",
+   "from": [
+    54,
+    36,
+    38
+   ],
+   "to": [
+    57,
+    24,
+    31
+   ],
+   "r": [
+    1,
+    1.5
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "tube",
+   "points": [
+    [
+     40,
+     40,
+     48
+    ],
+    [
+     35,
+     31,
+     47
+    ],
+    [
+     30,
+     22,
+     48
+    ],
+    [
+     25,
+     14,
+     44
+    ],
+    [
+     22,
+     8,
+     45
+    ]
+   ],
+   "r": [
+    2,
+    2.5
+   ],
+   "mat": [
+    "lava",
+    "lava",
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "tube",
+   "points": [
+    [
+     46,
+     40,
+     40
+    ],
+    [
+     45,
+     31,
+     35
+    ],
+    [
+     45,
+     22,
+     31
+    ],
+    [
+     40,
+     14,
+     27
+    ],
+    [
+     40,
+     8,
+     23
+    ]
+   ],
+   "r": [
+    2,
+    2.5
+   ],
+   "mat": [
+    "lava",
+    "lava",
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "tube",
+   "points": [
+    [
+     40,
+     40,
+     54
+    ],
+    [
+     35,
+     31,
+     55
+    ],
+    [
+     31,
+     22,
+     55
+    ],
+    [
+     27,
+     14,
+     61
+    ],
+    [
+     24,
+     8,
+     60
+    ]
+   ],
+   "r": [
+    2,
+    2.5
+   ],
+   "mat": [
+    "lava",
+    "lava",
+    "lava",
+    "fire"
+   ]
+  },
+  {
+   "op": "path",
+   "points": [
+    [
+     22,
+     45
+    ],
+    [
+     15,
+     44
+    ],
+    [
+     8,
+     43
+    ]
+   ],
+   "width": 4,
+   "mat": [
+    "lava",
+    "lava",
+    "fire"
+   ],
+   "edge": "coal",
+   "flatten": true
+  },
+  {
+   "op": "path",
+   "points": [
+    [
+     40,
+     23
+    ],
+    [
+     38,
+     17
+    ],
+    [
+     36,
+     11
+    ]
+   ],
+   "width": 4,
+   "mat": [
+    "lava",
+    "lava",
+    "fire"
+   ],
+   "edge": "coal",
+   "flatten": true
+  },
+  {
+   "op": "path",
+   "points": [
+    [
+     23,
+     60
+    ],
+    [
+     16,
+     63
+    ],
+    [
+     10,
+     66
+    ]
+   ],
+   "width": 4,
+   "mat": [
+    "lava",
+    "lava",
+    "fire"
+   ],
+   "edge": "coal",
+   "flatten": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    20,
+    7,
+    45
+   ],
+   "r": [
+    4,
+    2,
+    4
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ],
+   "noise": 0.15,
+   "seed": 13
+  },
+  {
+   "op": "sphere",
+   "at": [
+    39,
+    7,
+    22
+   ],
+   "r": [
+    4,
+    2,
+    4
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ],
+   "noise": 0.15,
+   "seed": 14
+  },
+  {
+   "op": "sphere",
+   "at": [
+    22,
+    7,
+    60
+   ],
+   "r": [
+    4,
+    2,
+    4
+   ],
+   "mat": [
+    "lava",
+    "fire"
+   ],
+   "noise": 0.15,
+   "seed": 15
+  },
+  {
+   "op": "sphere",
+   "at": [
+    50,
+    52,
+    50
+   ],
+   "r": [
+    7,
+    5,
+    7
+   ],
+   "mat": [
+    "gray",
+    "coal",
+    "black",
+    "gray"
+   ],
+   "noise": 0.3,
+   "seed": 16,
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    53,
+    60,
+    47
+   ],
+   "r": [
+    9,
+    6,
+    9
+   ],
+   "mat": [
+    "gray",
+    "coal",
+    "black",
+    "gray"
+   ],
+   "noise": 0.3,
+   "seed": 17,
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    58,
+    69,
+    44
+   ],
+   "r": [
+    12,
+    7,
+    12
+   ],
+   "mat": [
+    "gray",
+    "coal",
+    "black",
+    "gray"
+   ],
+   "noise": 0.3,
+   "seed": 18,
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    66,
+    76,
+    40
+   ],
+   "r": [
+    14,
+    6,
+    14
+   ],
+   "mat": [
+    "gray",
+    "coal",
+    "black",
+    "gray"
+   ],
+   "noise": 0.3,
+   "seed": 19,
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    50,
+    48,
+    50
+   ],
+   "r": 3,
+   "mat": "#ff5a1a|g",
+   "noise": 0.3,
+   "seed": 20,
+   "float": true
+  },
+  {
+   "op": "lightning",
+   "at": [
+    60,
+    72,
+    44
+   ],
+   "depth": 4,
+   "len": 8,
+   "mat": "#cfe8ff|g",
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    44,
+    54,
+    56
+   ],
+   "r": 1.5,
+   "mat": "lava",
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    58,
+    58,
+    42
+   ],
+   "r": 1.5,
+   "mat": "fire",
+   "float": true
+  },
+  {
+   "op": "sphere",
+   "at": [
+    52,
+    64,
+    58
+   ],
+   "r": 1,
+   "mat": "lava",
+   "float": true
+  },
+  {
+   "op": "road",
+   "points": [
+    [
+     84,
+     44
+    ],
+    [
+     84,
+     58
+    ],
+    [
+     85,
+     70
+    ],
+    [
+     84,
+     84
+    ],
+    [
+     84,
+     92
+    ]
+   ],
+   "width": 3,
+   "mat": [
+    "dirt",
+    "sand",
+    "stone"
+   ],
+   "edge": "stone",
+   "flatten": true
+  },
+  {
+   "op": "road",
+   "points": [
+    [
+     84,
+     66
+    ],
+    [
+     96,
+     66
+    ],
+    [
+     106,
+     66
+    ]
+   ],
+   "width": 3,
+   "mat": [
+    "dirt",
+    "sand",
+    "stone"
+   ],
+   "edge": "stone",
+   "flatten": true
+  },
+  {
+   "op": "building",
+   "at": [
+    89,
+    46
+   ],
+   "w": 8,
+   "d": 8,
+   "floors": 2,
+   "fh": 4,
+   "wall": "plank",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "-x"
+  },
+  {
+   "op": "building",
+   "at": [
+    89,
+    56
+   ],
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "fh": 4,
+   "wall": "brick",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "-x"
+  },
+  {
+   "op": "building",
+   "at": [
+    89,
+    76
+   ],
+   "w": 9,
+   "d": 8,
+   "floors": 2,
+   "fh": 4,
+   "wall": "plank",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "hip",
+   "roofMat": "roof",
+   "door": "-x"
+  },
+  {
+   "op": "building",
+   "at": [
+    89,
+    86
+   ],
+   "w": 8,
+   "d": 7,
+   "floors": 1,
+   "fh": 4,
+   "wall": "brick",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "-x"
+  },
+  {
+   "op": "building",
+   "at": [
+    98,
+    48
+   ],
+   "w": 8,
+   "d": 8,
+   "floors": 1,
+   "fh": 4,
+   "wall": "plank",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "+z"
+  },
+  {
+   "op": "building",
+   "at": [
+    98,
+    58
+   ],
+   "w": 8,
+   "d": 6,
+   "floors": 2,
+   "fh": 4,
+   "wall": "brick",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "+z"
+  },
+  {
+   "op": "building",
+   "at": [
+    98,
+    76
+   ],
+   "w": 8,
+   "d": 8,
+   "floors": 2,
+   "fh": 4,
+   "wall": "plank",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "hip",
+   "roofMat": "roof",
+   "door": "-z"
+  },
+  {
+   "op": "building",
+   "at": [
+    98,
+    86
+   ],
+   "w": 9,
+   "d": 7,
+   "floors": 1,
+   "fh": 4,
+   "wall": "brick",
+   "trim": "wood",
+   "window": "#ffb347|g",
+   "roof": "gable",
+   "roofMat": "roof",
+   "door": "-z"
+  },
+  {
+   "op": "harbor",
+   "at": [
+    112,
+    66
+   ],
+   "w": 16,
+   "d": 14,
+   "boats": 3,
+   "depth": 4,
+   "dock": true
+  },
+  {
+   "op": "gen",
+   "type": "lighthouse",
+   "at": [
+    108,
+    52
+   ]
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     83,
+     44
+    ],
+    [
+     83,
+     92
+    ]
+   ],
+   "item": {
+    "op": "gen",
+    "type": "lamp"
+   },
+   "every": 7
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     88,
+     64
+    ],
+    [
+     106,
+     64
+    ]
+   ],
+   "item": {
+    "op": "gen",
+    "type": "lamp"
+   },
+   "every": 6
+  },
+  {
+   "op": "gen",
+   "type": "campfire",
+   "at": [
+    93,
+    70
+   ]
+  },
+  {
+   "op": "gen",
+   "type": "barrel",
+   "at": [
+    104,
+    68
+   ]
+  },
+  {
+   "op": "gen",
+   "type": "barrel",
+   "at": [
+    105,
+    69
+   ]
+  },
+  {
+   "op": "gen",
+   "type": "crate",
+   "at": [
+    104,
+    63
+   ]
+  },
+  {
+   "op": "gen",
+   "type": "crate",
+   "at": [
+    106,
+    63
+   ]
+  },
+  {
+   "op": "scatter",
+   "count": 8,
+   "area": [
+    100,
+    30,
+    116,
+    44
+   ],
+   "item": {
+    "op": "gen",
+    "type": "tree",
+    "style": "palm"
+   },
+   "seed": 21
+  },
+  {
+   "op": "scatter",
+   "count": 8,
+   "area": [
+    100,
+    90,
+    116,
+    104
+   ],
+   "item": {
+    "op": "gen",
+    "type": "tree",
+    "style": "palm"
+   },
+   "seed": 22
+  },
+  {
+   "op": "scatter",
+   "count": 14,
+   "area": [
+    10,
+    30,
+    40,
+    90
+   ],
+   "item": {
+    "op": "gen",
+    "type": "deadtree"
+   },
+   "seed": 23
+  },
+  {
+   "op": "scatter",
+   "count": 18,
+   "area": [
+    50,
+    82,
+    90,
+    108
+   ],
+   "item": {
+    "op": "gen",
+    "type": "tree",
+    "style": "pine"
+   },
+   "seed": 24
+  },
+  {
+   "op": "scatter",
+   "count": 20,
+   "area": [
+    76,
+    30,
+    100,
+    100
+   ],
+   "item": {
+    "op": "gen",
+    "type": "bush"
+   },
+   "seed": 25
+  },
+  {
+   "op": "scatter",
+   "count": 30,
+   "area": [
+    14,
+    14,
+    100,
+    100
+   ],
+   "item": {
+    "op": "gen",
+    "type": "rock"
+   },
+   "seed": 26
+  },
+  {
+   "op": "scatter",
+   "count": 16,
+   "area": [
+    30,
+    30,
+    70,
+    70
+   ],
+   "item": {
+    "op": "gen",
+    "type": "rock",
+    "mat": "coal"
+   },
+   "seed": 27
+  }
+ ],
+ "meta": {
+  "title": "Volcano island",
+  "prompt": "Build an active volcano island at dusk. A tall volcano with a glowing crater and lava rivers running down its sides into the sea, a small village and a harbor at the safe end of the island, drifting ash and embers, dark water. Use the volcano generator and glow materials for the lava. Under 100 ops."
+ }
+}

@@ -1,0 +1,1755 @@
+{
+ "size": [
+  128,
+  56,
+  112
+ ],
+ "style": "medieval",
+ "look": "noon",
+ "time": 12,
+ "autofix": true,
+ "camera": {
+  "mode": "turntable",
+  "elevation": 28
+ },
+ "weather": {
+  "moss": 0.15
+ },
+ "light": {
+  "fog": 0.004,
+  "bloom": 0.45,
+  "clouds": 0.4,
+  "particles": "none",
+  "vignette": 0.25
+ },
+ "prefabs": {
+  "frame": [
+   {
+    "op": "box",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     9,
+     0
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 5
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     5,
+     0
+    ],
+    "to": [
+     10,
+     5,
+     0
+    ],
+    "mat": "wood"
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     9,
+     0
+    ],
+    "to": [
+     10,
+     9,
+     0
+    ],
+    "mat": "wood"
+   },
+   {
+    "op": "box",
+    "from": [
+     3,
+     6,
+     0
+    ],
+    "to": [
+     3,
+     8,
+     0
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 5
+   },
+   {
+    "op": "line",
+    "from": [
+     0,
+     5,
+     0
+    ],
+    "to": [
+     3,
+     9,
+     0
+    ],
+    "r": 0,
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 5
+   },
+   {
+    "op": "box",
+    "from": [
+     3,
+     0,
+     0
+    ],
+    "to": [
+     3,
+     4,
+     0
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 5
+   }
+  ],
+  "stall": [
+   {
+    "op": "box",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     6,
+     0
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 3
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     0,
+     3
+    ],
+    "to": [
+     0,
+     5,
+     3
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 3
+   },
+   {
+    "op": "box",
+    "from": [
+     1,
+     0,
+     3
+    ],
+    "to": [
+     5,
+     1,
+     3
+    ],
+    "mat": [
+     "plank",
+     "wood"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     1,
+     2,
+     2
+    ],
+    "to": [
+     2,
+     2,
+     3
+    ],
+    "mat": [
+     "red",
+     "red",
+     "orange"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     3,
+     2,
+     2
+    ],
+    "to": [
+     3,
+     2,
+     3
+    ],
+    "mat": [
+     "green",
+     "#6bbf4a"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     4,
+     2,
+     2
+    ],
+    "to": [
+     5,
+     2,
+     3
+    ],
+    "mat": [
+     "#d9a441",
+     "#c98a2e",
+     "yellow"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     1,
+     1,
+     0
+    ],
+    "to": [
+     5,
+     4,
+     0
+    ],
+    "mat": [
+     "#d8c9a0",
+     "#cdbb8c"
+    ]
+   }
+  ],
+  "rowboat": [
+   {
+    "op": "box",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     7,
+     1,
+     3
+    ],
+    "mat": [
+     "wood",
+     "plank",
+     "wood"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     1,
+     1,
+     1
+    ],
+    "to": [
+     6,
+     1,
+     2
+    ],
+    "mat": "air"
+   },
+   {
+    "op": "box",
+    "from": [
+     3,
+     1,
+     0
+    ],
+    "to": [
+     3,
+     1,
+     3
+    ],
+    "mat": "plank"
+   }
+  ],
+  "villager": [
+   {
+    "op": "box",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1,
+     0
+    ],
+    "mat": "#4b3b2e"
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     2,
+     0
+    ],
+    "to": [
+     1,
+     3,
+     0
+    ],
+    "mat": [
+     "#b03030",
+     "#2f5fa8",
+     "#c9a227",
+     "#3a8a4a",
+     "#7a3fa0"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     4,
+     0
+    ],
+    "to": [
+     1,
+     4,
+     0
+    ],
+    "mat": "#e8b98c"
+   }
+  ]
+ },
+ "ops": [
+  {
+   "op": "box",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    127,
+    0,
+    111
+   ],
+   "mat": [
+    "sand",
+    "sand",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "to": [
+    127,
+    2,
+    66
+   ],
+   "mat": [
+    "dirt",
+    "dirt",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    0,
+    3,
+    0
+   ],
+   "to": [
+    127,
+    3,
+    66
+   ],
+   "mat": [
+    "grass",
+    "grass",
+    "grass",
+    "moss"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    0,
+    1,
+    67
+   ],
+   "to": [
+    127,
+    2,
+    111
+   ],
+   "mat": "water"
+  },
+  {
+   "op": "box",
+   "from": [
+    0,
+    4,
+    0
+   ],
+   "to": [
+    127,
+    10,
+    2
+   ],
+   "mat": [
+    "stone",
+    "stone",
+    "gray"
+   ],
+   "crenels": {
+    "h": 2,
+    "step": 3,
+    "w": 2
+   }
+  },
+  {
+   "op": "gen",
+   "type": "tower",
+   "at": [
+    4,
+    3
+   ],
+   "r": 4,
+   "h": 14
+  },
+  {
+   "op": "gen",
+   "type": "tower",
+   "at": [
+    123,
+    3
+   ],
+   "r": 4,
+   "h": 14
+  },
+  {
+   "op": "box",
+   "from": [
+    4,
+    1,
+    60
+   ],
+   "to": [
+    123,
+    2,
+    70
+   ],
+   "mat": [
+    "stone",
+    "stone",
+    "gray",
+    "#8d8a82"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    4,
+    3,
+    60
+   ],
+   "to": [
+    123,
+    3,
+    70
+   ],
+   "mat": [
+    "#8a8780",
+    "#9b968c",
+    "#77736b",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    2,
+    3,
+    49
+   ],
+   "to": [
+    125,
+    3,
+    59
+   ],
+   "mat": [
+    "#8a8780",
+    "#9b968c",
+    "#77736b",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    58,
+    3,
+    23
+   ],
+   "to": [
+    66,
+    3,
+    59
+   ],
+   "mat": [
+    "#938e84",
+    "#85817a",
+    "stone",
+    "#a39d90"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    40,
+    3,
+    24
+   ],
+   "to": [
+    84,
+    3,
+    38
+   ],
+   "mat": [
+    "#9a958a",
+    "#8a8780",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    2,
+    3,
+    33
+   ],
+   "to": [
+    39,
+    3,
+    38
+   ],
+   "mat": [
+    "#8a8780",
+    "#938e84",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    85,
+    3,
+    33
+   ],
+   "to": [
+    125,
+    3,
+    38
+   ],
+   "mat": [
+    "#8a8780",
+    "#938e84",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    2,
+    3,
+    19
+   ],
+   "to": [
+    56,
+    3,
+    22
+   ],
+   "mat": [
+    "#8a8780",
+    "#938e84",
+    "stone"
+   ]
+  },
+  {
+   "op": "hill",
+   "at": [
+    106,
+    13
+   ],
+   "r": 14,
+   "h": 10,
+   "topMat": [
+    "grass",
+    "grass",
+    "moss"
+   ],
+   "mat": [
+    "dirt",
+    "stone"
+   ],
+   "noise": 0.04,
+   "seed": 5
+  },
+  {
+   "op": "path",
+   "points": [
+    [
+     86,
+     25
+    ],
+    [
+     92,
+     21
+    ],
+    [
+     99,
+     16
+    ],
+    [
+     105,
+     13
+    ]
+   ],
+   "width": 3,
+   "mat": [
+    "dirt",
+    "#a08a62"
+   ]
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "building",
+    "at": [
+     4,
+     4,
+     40
+    ],
+    "w": 11,
+    "d": 9,
+    "floors": 2,
+    "fh": 5,
+    "wall": [
+     "#ece2c6",
+     "#ece2c6",
+     "#e2d4b0"
+    ],
+    "trim": "wood",
+    "window": "glass",
+    "roof": "gable",
+    "roofMat": "roof",
+    "door": "+z"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "building",
+    "at": [
+     70,
+     4,
+     40
+    ],
+    "w": 11,
+    "d": 9,
+    "floors": 2,
+    "fh": 5,
+    "wall": [
+     "#e6d6b0",
+     "#f0e6cc",
+     "#e6d6b0"
+    ],
+    "trim": "wood",
+    "window": "glass",
+    "roof": "gable",
+    "roofMat": "#9b4a2e",
+    "door": "+z"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 3,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "building",
+    "at": [
+     4,
+     4,
+     24
+    ],
+    "w": 11,
+    "d": 9,
+    "floors": 2,
+    "fh": 5,
+    "wall": [
+     "#efe5cb",
+     "#e3d3ab"
+    ],
+    "trim": "wood",
+    "window": "glass",
+    "roof": "gable",
+    "roofMat": "#7a7f86",
+    "door": "+z"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 3,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "building",
+    "at": [
+     90,
+     4,
+     24
+    ],
+    "w": 11,
+    "d": 9,
+    "floors": 2,
+    "fh": 5,
+    "wall": [
+     "#e9dcb8",
+     "#f1e8d0"
+    ],
+    "trim": "wood",
+    "window": "glass",
+    "roof": "hip",
+    "roofMat": "#a8472b",
+    "door": "+z"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 3,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "building",
+    "at": [
+     4,
+     4,
+     10
+    ],
+    "w": 11,
+    "d": 9,
+    "floors": 3,
+    "fh": 5,
+    "wall": [
+     "white",
+     "#f3ecd8",
+     "#e0d3b0"
+    ],
+    "trim": "wood",
+    "window": "glass",
+    "roof": "hip",
+    "roofMat": "#6b4f3a",
+    "door": "+z"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "frame",
+    "at": [
+     4,
+     4,
+     49
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "frame",
+    "at": [
+     70,
+     4,
+     49
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 3,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "frame",
+    "at": [
+     4,
+     4,
+     33
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 3,
+   "step": [
+    12,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "frame",
+    "at": [
+     90,
+     4,
+     33
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "stall",
+    "at": [
+     43,
+     4,
+     26
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "stall",
+    "at": [
+     68,
+     4,
+     26
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "stall",
+    "at": [
+     43,
+     4,
+     33
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "stall",
+    "at": [
+     68,
+     4,
+     33
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "wedge",
+    "from": [
+     42,
+     9,
+     25
+    ],
+    "to": [
+     50,
+     11,
+     30
+    ],
+    "dir": "-z",
+    "mat": [
+     "red",
+     "white"
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "wedge",
+    "from": [
+     67,
+     9,
+     25
+    ],
+    "to": [
+     75,
+     11,
+     30
+    ],
+    "dir": "-z",
+    "mat": [
+     "#2f6fcf",
+     "white"
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "wedge",
+    "from": [
+     42,
+     9,
+     32
+    ],
+    "to": [
+     50,
+     11,
+     37
+    ],
+    "dir": "-z",
+    "mat": [
+     "#f2c230",
+     "white"
+    ]
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    8,
+    0,
+    0
+   ],
+   "item": {
+    "op": "wedge",
+    "from": [
+     67,
+     9,
+     32
+    ],
+    "to": [
+     75,
+     11,
+     37
+    ],
+    "dir": "-z",
+    "mat": [
+     "#2e9e4a",
+     "white"
+    ]
+   }
+  },
+  {
+   "op": "cyl",
+   "at": [
+    62,
+    4,
+    31
+   ],
+   "r": 3,
+   "h": 2,
+   "mat": [
+    "stone",
+    "stone",
+    "gray"
+   ],
+   "hollow": true
+  },
+  {
+   "op": "cyl",
+   "at": [
+    62,
+    4,
+    31
+   ],
+   "r": 2,
+   "h": 1,
+   "mat": "water"
+  },
+  {
+   "op": "cyl",
+   "at": [
+    62,
+    4,
+    31
+   ],
+   "r": 0,
+   "h": 5,
+   "mat": "stone"
+  },
+  {
+   "op": "sphere",
+   "at": [
+    62,
+    9,
+    31
+   ],
+   "r": 1,
+   "mat": "gold"
+  },
+  {
+   "op": "box",
+   "from": [
+    57,
+    3,
+    13
+   ],
+   "to": [
+    67,
+    5,
+    23
+   ],
+   "mat": [
+    "stone",
+    "gray"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    58,
+    4,
+    14
+   ],
+   "to": [
+    66,
+    32,
+    22
+   ],
+   "mat": [
+    "stone",
+    "stone",
+    "#b8b2a4",
+    "stone",
+    "gray"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    57,
+    31,
+    13
+   ],
+   "to": [
+    67,
+    32,
+    23
+   ],
+   "mat": [
+    "#a8a294",
+    "stone"
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    60,
+    26,
+    13
+   ],
+   "to": [
+    64,
+    30,
+    23
+   ],
+   "mat": "air"
+  },
+  {
+   "op": "box",
+   "from": [
+    57,
+    26,
+    16
+   ],
+   "to": [
+    67,
+    30,
+    20
+   ],
+   "mat": "air"
+  },
+  {
+   "op": "sphere",
+   "at": [
+    62,
+    29,
+    18
+   ],
+   "r": 1,
+   "mat": "gold"
+  },
+  {
+   "op": "pyramid",
+   "at": [
+    62,
+    33,
+    18
+   ],
+   "r": 6,
+   "h": 12,
+   "mat": "roof"
+  },
+  {
+   "op": "line",
+   "from": [
+    62,
+    45,
+    18
+   ],
+   "to": [
+    62,
+    49,
+    18
+   ],
+   "r": 0,
+   "mat": "gold"
+  },
+  {
+   "op": "sphere",
+   "at": [
+    62,
+    47,
+    18
+   ],
+   "r": 1,
+   "mat": "gold"
+  },
+  {
+   "op": "box",
+   "from": [
+    61,
+    4,
+    22
+   ],
+   "to": [
+    63,
+    6,
+    22
+   ],
+   "mat": "#5a3a1f"
+  },
+  {
+   "op": "repeat",
+   "count": 2,
+   "step": [
+    0,
+    5,
+    0
+   ],
+   "item": {
+    "op": "box",
+    "from": [
+     62,
+     9,
+     22
+    ],
+    "to": [
+     62,
+     11,
+     22
+    ],
+    "mat": "#222831"
+   }
+  },
+  {
+   "op": "sprite",
+   "at": [
+    58,
+    17,
+    23
+   ],
+   "depth": 1,
+   "legend": {
+    "G": "gold",
+    "W": "#f6f0d8",
+    "K": "black",
+    ".": "air"
+   },
+   "rows": [
+    "..GGGGG..",
+    ".GWWWWWG.",
+    "GWWWKWWWG",
+    "GWWWKWWWG",
+    "GWWWKKKWG",
+    "GWWWWWWWG",
+    "GWWWWWWWG",
+    ".GWWWWWG.",
+    "..GGGGG.."
+   ]
+  },
+  {
+   "op": "sprite",
+   "at": [
+    58,
+    17,
+    13
+   ],
+   "depth": 1,
+   "legend": {
+    "G": "gold",
+    "W": "#f6f0d8",
+    "K": "black",
+    ".": "air"
+   },
+   "rows": [
+    "..GGGGG..",
+    ".GWWWWWG.",
+    "GWWWKWWWG",
+    "GWWWKWWWG",
+    "GWWWKKKWG",
+    "GWWWWWWWG",
+    "GWWWWWWWG",
+    ".GWWWWWG.",
+    "..GGGGG.."
+   ]
+  },
+  {
+   "op": "sprite",
+   "at": [
+    57,
+    17,
+    14
+   ],
+   "depth": 1,
+   "plane": "zy",
+   "legend": {
+    "G": "gold",
+    "W": "#f6f0d8",
+    "K": "black",
+    ".": "air"
+   },
+   "rows": [
+    "..GGGGG..",
+    ".GWWWWWG.",
+    "GWWWKWWWG",
+    "GWWWKWWWG",
+    "GWWWKKKWG",
+    "GWWWWWWWG",
+    "GWWWWWWWG",
+    ".GWWWWWG.",
+    "..GGGGG.."
+   ]
+  },
+  {
+   "op": "sprite",
+   "at": [
+    67,
+    17,
+    14
+   ],
+   "depth": 1,
+   "plane": "zy",
+   "legend": {
+    "G": "gold",
+    "W": "#f6f0d8",
+    "K": "black",
+    ".": "air"
+   },
+   "rows": [
+    "..GGGGG..",
+    ".GWWWWWG.",
+    "GWWWKWWWG",
+    "GWWWKWWWG",
+    "GWWWKKKWG",
+    "GWWWWWWWG",
+    "GWWWWWWWG",
+    ".GWWWWWG.",
+    "..GGGGG.."
+   ]
+  },
+  {
+   "op": "windmill",
+   "at": [
+    106,
+    13
+   ]
+  },
+  {
+   "op": "ship",
+   "at": [
+    20,
+    1,
+    76
+   ],
+   "rot": 0,
+   "seed": 2
+  },
+  {
+   "op": "ship",
+   "at": [
+    74,
+    1,
+    80
+   ],
+   "rot": 0,
+   "seed": 5
+  },
+  {
+   "op": "sailboat",
+   "at": [
+    14,
+    1,
+    98
+   ],
+   "rot": 0,
+   "seed": 3
+  },
+  {
+   "op": "sailboat",
+   "at": [
+    46,
+    1,
+    100
+   ],
+   "rot": 1,
+   "seed": 4
+  },
+  {
+   "op": "sailboat",
+   "at": [
+    102,
+    1,
+    96
+   ],
+   "rot": 0,
+   "seed": 6
+  },
+  {
+   "op": "use",
+   "name": "rowboat",
+   "at": [
+    8,
+    2,
+    73
+   ]
+  },
+  {
+   "op": "use",
+   "name": "rowboat",
+   "at": [
+    50,
+    2,
+    72
+   ]
+  },
+  {
+   "op": "use",
+   "name": "rowboat",
+   "at": [
+    106,
+    2,
+    73
+   ]
+  },
+  {
+   "op": "box",
+   "from": [
+    64,
+    3,
+    71
+   ],
+   "to": [
+    68,
+    3,
+    92
+   ],
+   "mat": [
+    "plank",
+    "wood",
+    "plank"
+   ]
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    0,
+    0,
+    6
+   ],
+   "item": {
+    "op": "cyl",
+    "at": [
+     64,
+     1,
+     72
+    ],
+    "r": 0,
+    "h": 4,
+    "mat": "wood"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 4,
+   "step": [
+    0,
+    0,
+    6
+   ],
+   "item": {
+    "op": "cyl",
+    "at": [
+     68,
+     1,
+     72
+    ],
+    "r": 0,
+    "h": 4,
+    "mat": "wood"
+   }
+  },
+  {
+   "op": "repeat",
+   "count": 9,
+   "step": [
+    13,
+    0,
+    0
+   ],
+   "item": {
+    "op": "box",
+    "from": [
+     8,
+     4,
+     68
+    ],
+    "to": [
+     8,
+     5,
+     68
+    ],
+    "mat": "iron"
+   }
+  },
+  {
+   "op": "box",
+   "from": [
+    112,
+    4,
+    62
+   ],
+   "to": [
+    113,
+    17,
+    63
+   ],
+   "mat": [
+    "wood",
+    "plank"
+   ]
+  },
+  {
+   "op": "line",
+   "from": [
+    112,
+    17,
+    62
+   ],
+   "to": [
+    112,
+    16,
+    75
+   ],
+   "r": 0.5,
+   "mat": "wood"
+  },
+  {
+   "op": "line",
+   "from": [
+    112,
+    16,
+    74
+   ],
+   "to": [
+    112,
+    9,
+    74
+   ],
+   "r": 0,
+   "mat": "#c8b27a"
+  },
+  {
+   "op": "box",
+   "from": [
+    112,
+    8,
+    74
+   ],
+   "to": [
+    112,
+    8,
+    74
+   ],
+   "mat": "iron"
+  },
+  {
+   "op": "scatter",
+   "count": 16,
+   "area": [
+    6,
+    60,
+    120,
+    67
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "barrel"
+    },
+    {
+     "op": "gen",
+     "type": "crate"
+    }
+   ],
+   "seed": 9,
+   "on": "any"
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     57,
+     40
+    ],
+    [
+     57,
+     58
+    ]
+   ],
+   "item": {
+    "op": "gen",
+    "type": "lamp"
+   },
+   "every": 8
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     67,
+     40
+    ],
+    [
+     67,
+     58
+    ]
+   ],
+   "item": {
+    "op": "gen",
+    "type": "lamp"
+   },
+   "every": 8
+  },
+  {
+   "op": "scatter",
+   "count": 28,
+   "area": [
+    40,
+    24,
+    84,
+    38
+   ],
+   "item": "villager",
+   "seed": 11,
+   "on": "any"
+  },
+  {
+   "op": "scatter",
+   "count": 22,
+   "area": [
+    2,
+    4,
+    124,
+    8
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "oak"
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "pine"
+    }
+   ],
+   "seed": 4,
+   "on": "grass"
+  },
+  {
+   "op": "scatter",
+   "count": 8,
+   "area": [
+    68,
+    4,
+    90,
+    17
+   ],
+   "item": {
+    "op": "gen",
+    "type": "tree",
+    "style": "oak"
+   },
+   "seed": 8,
+   "on": "grass"
+  },
+  {
+   "op": "scatter",
+   "count": 36,
+   "area": [
+    2,
+    4,
+    124,
+    60
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "flower"
+    },
+    {
+     "op": "gen",
+     "type": "bush"
+    }
+   ],
+   "seed": 12,
+   "on": "grass"
+  },
+  {
+   "op": "gen",
+   "type": "cloud",
+   "at": [
+    20,
+    48,
+    30
+   ]
+  },
+  {
+   "op": "gen",
+   "type": "cloud",
+   "at": [
+    90,
+    50,
+    60
+   ]
+  }
+ ],
+ "meta": {
+  "title": "Medieval port",
+  "prompt": "(prompt not recorded)"
+ }
+}

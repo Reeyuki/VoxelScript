@@ -51,6 +51,8 @@ Scenes are listed in [`gallery/index.json`](gallery/index.json) with the model t
 | ![](docs/img/desert-oasis.png) **Desert oasis** | Qwen4-35B-A3B IQ2_XXS (local, llama.cpp, low thinking) | Desert oasis with an ancient sun temple at sunset. The raw output had broken ops; 20 were removed by hand (106 -> 86 ops) (listed in the scene's `meta.note`). |
 | ![](docs/img/japanese-shrine.png) **Japanese mountain shrine** | Claude Sonnet 5 (medium effort) | Build a serene Japanese mountain shrine at dawn. Use style:japanese. A stepped hillside with a long stone staircase, red torii gates, a pagoda and shrine hall with glowing lanterns, cherry trees, a stream with a wooden bridge, mist in the valley. Under 120 ops. |
 | ![](docs/img/tropical-lagoon.png) **Tropical island village** | Claude Sonnet 5 (medium effort) | Build a tropical island village at golden hour. Use style:tropical. A turquoise lagoon, white sand beach, palm trees, stilt huts on a pier with lit windows, sailboats, a lighthouse on a rock, a campfire. Under 120 ops. |
+| ![](docs/img/volcano-island.png) **Volcano island** | Claude Sonnet 5.5 (medium effort) | Build an active volcano island at dusk. A tall volcano with a glowing crater and lava rivers into the sea, a village and harbor at the safe end, drifting ash and embers, dark water. Use the volcano generator and glow materials. Under 100 ops. (Murky: lava is hard to see.) |
+| ![](docs/img/medieval-port.png) **Medieval port** | Claude (version not recorded) | prompt not recorded |
 
 To add your own: put the scene in `scenes/`, make a thumbnail, and add an entry:
 
