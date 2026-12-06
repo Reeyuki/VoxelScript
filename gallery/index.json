@@ -1,0 +1,29 @@
+[
+ {
+  "id": "gothic-castle",
+  "title": "Gothic castle",
+  "file": "scenes/gothic_castle.json",
+  "thumb": "gallery/thumbs/gothic-castle.jpg",
+  "model": "Kimi K3.1 Pro",
+  "provider": "NVIDIA NIM via opencode",
+  "prompt": "A Gothic vampire island at night, with a moonlit cliff-top castle, blood-red windows, a crypt-filled graveyard, a fenced lantern road, a small harbor boat, dead trees, bats, low fog and drifting embers."
+ },
+ {
+  "id": "mars-outpost",
+  "title": "Mars outpost",
+  "file": "scenes/mars_base.json",
+  "thumb": "gallery/thumbs/mars-outpost.jpg",
+  "model": "unknown",
+  "provider": "",
+  "prompt": "Mars surface outpost with habitat modules, landing pad, rover and boulders under a dusty sky."
+ },
+ {
+  "id": "desert-oasis",
+  "title": "Desert oasis",
+  "file": "scenes/desert_oasis.json",
+  "thumb": "gallery/thumbs/desert-oasis.jpg",
+  "model": "Qwen4-35B-A3B (IQ2_XXS, local)",
+  "provider": "llama.cpp, low thinking",
+  "prompt": "Desert oasis with an ancient sun temple at sunset: dunes, a pond ringed by palms and reeds, a stepped sandstone pyramid with a glowing doorway and torches, broken obelisks, long warm shadows."
+ }
+]

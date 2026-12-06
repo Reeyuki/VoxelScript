@@ -1,0 +1,718 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Voxel scene",
+  "description": "Scene JSON for voxel-engine.html. The engine is forgiving; this schema is for validation and editor autocomplete.",
+  "type": "object",
+  "properties": {
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 4,
+        "maximum": 256
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Grid [x,y,z]. The grid also grows automatically up to 320 per axis."
+    },
+    "look": {
+      "description": "A look name, or two names to blend (use with mix).",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/look"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/look"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "mix": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Blend amount when look is an array. Default 0.5."
+    },
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24,
+      "description": "Time of day in hours."
+    },
+    "autofix": {
+      "type": "boolean",
+      "description": "Drop floating parts straight down until they rest on something."
+    },
+    "weather": {
+      "type": "object",
+      "properties": {
+        "snow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moss": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "palette": {
+      "description": "Named or numbered material aliases.",
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "prefabs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/op"
+        }
+      }
+    },
+    "ops": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/op"
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "turntable",
+            "orbit"
+          ]
+        },
+        "distance": {
+          "type": "number"
+        },
+        "azimuth": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number"
+        },
+        "fov": {
+          "type": "number"
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "properties": {
+        "top": {
+          "type": "string"
+        },
+        "horizon": {
+          "type": "string"
+        },
+        "sun": {
+          "type": "string"
+        },
+        "sunIntensity": {
+          "type": "number"
+        },
+        "ambient": {
+          "type": "number"
+        },
+        "fog": {
+          "type": "number"
+        },
+        "exposure": {
+          "type": "number"
+        },
+        "bloom": {
+          "type": "number"
+        },
+        "stars": {
+          "type": "number"
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0
+        },
+        "clouds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "aurora": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moonPhase": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "particles": {
+          "type": "string",
+          "enum": [
+            "snow",
+            "rain",
+            "fireflies",
+            "embers",
+            "dust",
+            "bubbles",
+            "none"
+          ]
+        },
+        "tiltshift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "contrast": {
+          "type": "number"
+        },
+        "saturation": {
+          "type": "number"
+        },
+        "tint": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "vignette": {
+          "type": "number"
+        },
+        "grain": {
+          "type": "number"
+        },
+        "wind": {
+          "type": "number",
+          "minimum": 0
+        },
+        "flicker": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "var": {
+      "type": "object",
+      "description": "Variables. Use \"$name\" or expressions like \"$w+2\" in any value. Inside repeat, $i $j $k $n are the indices.",
+      "additionalProperties": true
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "lowpoly",
+        "medieval",
+        "scifi",
+        "cyberpunk",
+        "japanese",
+        "desert",
+        "arctic",
+        "tropical"
+      ],
+      "description": "Style pack: sets palette aliases (wall, roof, trim, floor, accent, glow, ground, window), default look and light."
+    }
+  },
+  "definitions": {
+    "look": {
+      "type": "string",
+      "enum": [
+        "noon",
+        "miniature",
+        "sunset",
+        "dawn",
+        "night",
+        "neon",
+        "snow",
+        "space",
+        "desert",
+        "underwater"
+      ]
+    },
+    "material": {
+      "description": "Material name, CSS color, #hex (add |g for glow, |t0.5 for transparency), palette key, or number.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "op": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "box",
+            "rbox",
+            "sphere",
+            "cyl",
+            "cone",
+            "pyramid",
+            "line",
+            "tube",
+            "torus",
+            "wedge",
+            "define",
+            "use",
+            "repeat",
+            "scatter",
+            "group",
+            "terrain",
+            "water",
+            "sprite",
+            "layers",
+            "voxels",
+            "replace",
+            "gen",
+            "tree",
+            "house",
+            "rock",
+            "cloud",
+            "lamp",
+            "tower",
+            "car",
+            "character",
+            "bush",
+            "flower",
+            "fence",
+            "bridge",
+            "stairs",
+            "spiral",
+            "roof",
+            "arch",
+            "dome",
+            "column",
+            "lathe",
+            "extrude",
+            "polygon",
+            "radial",
+            "text",
+            "outline",
+            "boolean",
+            "building",
+            "vault",
+            "loft",
+            "fractal",
+            "coral",
+            "lightning",
+            "path",
+            "road",
+            "river",
+            "fill",
+            "smooth",
+            "noise3d",
+            "mountain",
+            "volcano",
+            "cactus",
+            "mushroom",
+            "bamboo",
+            "lighthouse",
+            "windmill",
+            "castle",
+            "pagoda",
+            "igloo",
+            "ship",
+            "sailboat",
+            "rocket",
+            "snowman",
+            "robot",
+            "table",
+            "chair",
+            "bed",
+            "barrel",
+            "crate",
+            "campfire",
+            "tent",
+            "tombstone",
+            "chest",
+            "sword",
+            "skyscraper",
+            "barn",
+            "greenhouse",
+            "ruins"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "Generator name when op is gen."
+        },
+        "from": {
+          "$ref": "#/definitions/vec3"
+        },
+        "to": {
+          "$ref": "#/definitions/vec3"
+        },
+        "at": {
+          "$ref": "#/definitions/vec3"
+        },
+        "r": {
+          "type": [
+            "number",
+            "array"
+          ]
+        },
+        "h": {
+          "type": "number"
+        },
+        "mat": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/material"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/material"
+              }
+            }
+          ]
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "dir": {
+          "type": "string"
+        },
+        "hollow": {
+          "type": "boolean"
+        },
+        "noise": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "number"
+        },
+        "mirror": {
+          "type": "string"
+        },
+        "mirrorAt": {
+          "type": "number"
+        },
+        "count": {
+          "type": "number"
+        },
+        "area": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "item": {
+          "$ref": "#/definitions/op"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/op"
+          }
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/op"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layers": {
+          "type": "array"
+        },
+        "legend": {
+          "type": "object"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "plane": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array"
+        },
+        "style": {
+          "type": "string"
+        },
+        "size": {
+          "type": "number"
+        },
+        "steps": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "run": {
+          "type": "number"
+        },
+        "solid": {
+          "type": "boolean"
+        },
+        "turn": {
+          "type": "number",
+          "description": "Degrees per step for spiral"
+        },
+        "overhang": {
+          "type": "number"
+        },
+        "ridge": {
+          "type": "string",
+          "enum": [
+            "x",
+            "z"
+          ]
+        },
+        "thick": {
+          "type": "number"
+        },
+        "core": {
+          "$ref": "#/definitions/material"
+        },
+        "profile": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Lathe profile as [radius,y] points"
+        },
+        "wall": {
+          "type": "number"
+        },
+        "floor": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Polygon outline for extrude or polygon"
+        },
+        "shell": {
+          "type": "boolean"
+        },
+        "n": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string"
+        },
+        "with": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/op"
+          }
+        },
+        "a": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/op"
+          }
+        },
+        "b": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/op"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "union",
+            "subtract",
+            "intersect"
+          ]
+        },
+        "color": {
+          "$ref": "#/definitions/material"
+        },
+        "clipY": {
+          "type": "number"
+        },
+        "floors": {
+          "type": "number"
+        },
+        "fh": {
+          "type": "number",
+          "description": "Floor height for building"
+        },
+        "door": {
+          "type": "string",
+          "enum": [
+            "+x",
+            "-x",
+            "+z",
+            "-z"
+          ]
+        },
+        "roofMat": {
+          "$ref": "#/definitions/material"
+        },
+        "window": {
+          "$ref": "#/definitions/material"
+        },
+        "chimney": {
+          "type": "boolean"
+        },
+        "bottom": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "description": "Loft start outline [[x,z],...]"
+        },
+        "top": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "description": "Loft end outline, same point count"
+        },
+        "branches": {
+          "type": "number"
+        },
+        "spread": {
+          "type": "number"
+        },
+        "shrink": {
+          "type": "number"
+        },
+        "leaf": {
+          "$ref": "#/definitions/material"
+        },
+        "leafR": {
+          "type": "number"
+        },
+        "len": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "edge": {
+          "$ref": "#/definitions/material"
+        },
+        "mark": {
+          "$ref": "#/definitions/material"
+        },
+        "bed": {
+          "$ref": "#/definitions/material"
+        },
+        "flatten": {
+          "type": "boolean"
+        },
+        "smooth": {
+          "type": [
+            "boolean",
+            "object"
+          ]
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "passes": {
+          "type": "number"
+        },
+        "remove": {
+          "type": "number"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "bias": {
+          "type": "number"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "blob",
+            "asteroid",
+            "island",
+            "cloud"
+          ]
+        },
+        "scale": {
+          "type": [
+            "number",
+            "array"
+          ]
+        },
+        "tiers": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

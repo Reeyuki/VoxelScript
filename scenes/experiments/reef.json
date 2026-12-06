@@ -1,0 +1,504 @@
+{
+  "size": [128, 96, 128],
+  "look": "underwater",
+  "time": 12,
+  "autofix": true,
+  "light": {
+    "fog": 0.015,
+    "bloom": 1.4,
+    "glow": 2.0,
+    "particles": "bubbles",
+    "sunIntensity": 0.6,
+    "ambient": 0.25,
+    "exposure": 1.15,
+    "contrast": 0.18,
+    "saturation": 1.25,
+    "tint": [0.88, 0.98, 1.18]
+  },
+  "weather": { "moss": 0.35 },
+  "camera": { "mode": "turntable", "distance": 180, "azimuth": 35, "elevation": 20 },
+  "var": {
+    "wreckX": 64,
+    "wreckZ": 64,
+    "wreckBaseY": 2,
+    "wreckLen": 52,
+    "wreckW": 18,
+    "wreckH": 14,
+    "seaFloorY": 0,
+    "lightShaftX": 30,
+    "lightShaftZ": 30
+  },
+  "prefabs": {
+    "branchingCoralRed": [
+      { "op": "fractal", "style": "coral", "depth": 5, "len": 8, "spread": 0.6, "shrink": 0.7, "branches": 3, "seed": 1, "mat": ["#ff6b6b", "#ff8e8e", "#ffb3b3", "#e84d4d"], "leaf": "glow" },
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 6, "spread": 0.5, "shrink": 0.65, "branches": 2, "seed": 2, "mat": ["#ff9f43", "#ffbe76", "#ffda79", "#e8a838"], "leaf": "#ffcc00|g" }
+    ],
+    "branchingCoralPink": [
+      { "op": "fractal", "style": "coral", "depth": 5, "len": 7, "spread": 0.65, "shrink": 0.68, "branches": 3, "seed": 11, "mat": ["#ff6b9d", "#ff8fc4", "#ffb3d9", "#e84d7a"], "leaf": "neon_pink" },
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 5, "spread": 0.55, "shrink": 0.62, "branches": 2, "seed": 12, "mat": ["#ff9fbf", "#ffb3cc", "#ffcce0", "#d47aa8"], "leaf": "#ff88cc|g" }
+    ],
+    "branchingCoralBlue": [
+      { "op": "fractal", "style": "coral", "depth": 5, "len": 9, "spread": 0.55, "shrink": 0.72, "branches": 3, "seed": 21, "mat": ["#00b4d8", "#48cae4", "#90e0ef", "#0077b6"], "leaf": "neon_blue" },
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 6, "spread": 0.5, "shrink": 0.65, "branches": 2, "seed": 22, "mat": ["#0096c7", "#57ccff", "#a8e6ff", "#005f8a"], "leaf": "#00ccff|g" }
+    ],
+    "fanCoralPurple": [
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 7, "spread": 0.8, "shrink": 0.75, "branches": 4, "seed": 3, "mat": ["#c44dff", "#d67cff", "#e8abff", "#b030e8"], "leaf": "neon_purple" }
+    ],
+    "fanCoralOrange": [
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 6, "spread": 0.85, "shrink": 0.7, "branches": 4, "seed": 13, "mat": ["#ff7b00", "#ff9500", "#ffaa33", "#e86b00"], "leaf": "glow" }
+    ],
+    "fanCoralTeal": [
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 8, "spread": 0.75, "shrink": 0.78, "branches": 3, "seed": 23, "mat": ["#00ccaa", "#33ddbb", "#66eecc", "#00aa88"], "leaf": "neon_green" }
+    ],
+    "tubeSpongePink": [
+      { "op": "cyl", "at": [0, 0, 0], "r": [3, 1], "h": 10, "axis": "y", "hollow": true, "mat": ["#ff6b9d", "#ff8fab", "#c44d7a"], "noise": 0.15 },
+      { "op": "cyl", "at": [0, 0, 0], "r": [2, 0.5], "h": 8, "axis": "y", "hollow": true, "mat": ["#ff3366", "#ff668c"], "noise": 0.1 }
+    ],
+    "tubeSpongeYellow": [
+      { "op": "cyl", "at": [0, 0, 0], "r": [2.5, 1], "h": 12, "axis": "y", "hollow": true, "mat": ["#ffd600", "#ffe64d", "#ccaa00"], "noise": 0.12 },
+      { "op": "cyl", "at": [0, 0, 0], "r": [1.8, 0.5], "h": 9, "axis": "y", "hollow": true, "mat": ["#ccaa00", "#e6c300"], "noise": 0.08 }
+    ],
+    "tubeSpongePurple": [
+      { "op": "cyl", "at": [0, 0, 0], "r": [3.5, 1.5], "h": 14, "axis": "y", "hollow": true, "mat": ["#8b00ff", "#a833ff", "#6600cc"], "noise": 0.18 },
+      { "op": "cyl", "at": [0, 0, 0], "r": [2.5, 0.8], "h": 11, "axis": "y", "hollow": true, "mat": ["#6600aa", "#8833cc"], "noise": 0.1 }
+    ],
+    "brainCoralPurple": [
+      { "op": "noise3d", "from": [-4, 0, -4], "to": [4, 5, 4], "scale": 0.25, "threshold": 0.45, "seed": 10, "shape": "blob", "mat": ["#8b4dff", "#a87cff", "#c4abff"] },
+      { "op": "sphere", "at": [0, 2, 0], "r": [4, 2, 4], "mat": ["#7a3de8", "#966ae8"], "noise": 0.12 }
+    ],
+    "brainCoralGreen": [
+      { "op": "noise3d", "from": [-5, 0, -5], "to": [5, 6, 5], "scale": 0.22, "threshold": 0.48, "seed": 30, "shape": "blob", "mat": ["#00aa66", "#33cc88", "#66ddaa"] },
+      { "op": "sphere", "at": [0, 3, 0], "r": [5, 2.5, 5], "mat": ["#008855", "#22aa77"], "noise": 0.1 }
+    ],
+    "brainCoralYellow": [
+      { "op": "noise3d", "from": [-3, 0, -3], "to": [3, 4, 3], "scale": 0.28, "threshold": 0.42, "seed": 40, "shape": "blob", "mat": ["#ffcc00", "#ffdd44", "#ffee88"] },
+      { "op": "sphere", "at": [0, 2, 0], "r": [3, 1.5, 3], "mat": ["#e8b800", "#ffcc22"], "noise": 0.15 }
+    ],
+    "kelpStalkTall": [
+      { "op": "tube", "points": [[0, 0, 0], [0, 3, 1], [0, 8, 0], [0, 12, -1], [0, 18, 0], [0, 24, 1], [0, 30, 0]], "r": [1, 0.4], "mat": ["#006633", "#008844", "#00aa55"], "noise": 0.08 }
+    ],
+    "kelpStalkShort": [
+      { "op": "tube", "points": [[0, 0, 0], [0, 2, 0.5], [0, 5, 0], [0, 7, -0.5], [0, 10, 0], [0, 13, 0.5], [0, 15, 0]], "r": [0.6, 0.2], "mat": ["#005522", "#007733", "#009944"], "noise": 0.1 }
+    ],
+    "kelpForestDense": [
+      { "op": "repeat", "count": [10, 1, 10], "step": [2.5, 0, 2.5], "item": { "op": "use", "name": "kelpStalkTall", "at": ["$i*2.5", 0, "$k*2.5"], "rotate": [0, "$i*12+$k*12", 0] } }
+    ],
+    "kelpForestSparse": [
+      { "op": "repeat", "count": [6, 1, 6], "step": [4, 0, 4], "item": { "op": "use", "name": "kelpStalkShort", "at": ["$i*4", 0, "$k*4"], "rotate": [0, "$i*18+$k*18", 0] } }
+    ],
+    "anemonePink": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 4, "spread": 0.9, "shrink": 0.6, "branches": 5, "seed": 5, "mat": ["#ff33aa", "#ff66cc", "#ff99dd", "#ff0088|g"], "leaf": "neon_pink" }
+    ],
+    "anemoneBlue": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 5, "spread": 0.85, "shrink": 0.62, "branches": 4, "seed": 15, "mat": ["#0088ff", "#33aaff", "#66ccff", "#0066dd|g"], "leaf": "neon_blue" }
+    ],
+    "anemoneGreen": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 4, "spread": 0.88, "shrink": 0.58, "branches": 5, "seed": 25, "mat": ["#00ff88", "#44ffaa", "#88ffcc", "#00cc66|g"], "leaf": "neon_green" }
+    ],
+    "seaFanOrange": [
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 6, "spread": 0.7, "shrink": 0.7, "branches": 3, "seed": 6, "mat": ["#ff6600", "#ff8833", "#ffaa55"], "leaf": "glow" },
+      { "op": "rotate", "value": [90, 0, 0] }
+    ],
+    "seaFanRed": [
+      { "op": "fractal", "style": "coral", "depth": 5, "len": 7, "spread": 0.65, "shrink": 0.72, "branches": 3, "seed": 16, "mat": ["#cc0033", "#dd3355", "#ee6688"], "leaf": "#ff3366|g" },
+      { "op": "rotate", "value": [90, 0, 0] }
+    ],
+    "seaFanWhite": [
+      { "op": "fractal", "style": "coral", "depth": 4, "len": 8, "spread": 0.6, "shrink": 0.75, "branches": 4, "seed": 26, "mat": ["#eeeeee", "#dddddd", "#cccccc"], "leaf": "#ffffff|g" },
+      { "op": "rotate", "value": [90, 0, 0] }
+    ],
+    "shipHull": [
+      { "op": "loft", "bottom": [[-2, 0], [2, 0], [3, 2], [3, 8], [2, 10], [-2, 10], [-3, 8], [-3, 2]], "top": [[-1, 0], [1, 0], [1.5, 2], [1.5, 8], [1, 10], [-1, 10], [-1.5, 8], [-1.5, 2]], "h": 26, "shell": true, "mat": ["#3d2b1f", "#4a3728", "#2d1f15"] },
+      { "op": "loft", "bottom": [[-2, 0], [2, 0], [3, 2], [3, 8], [2, 10], [-2, 10], [-3, 8], [-3, 2]], "top": [[-1, 0], [1, 0], [1.5, 2], [1.5, 8], [1, 10], [-1, 10], [-1.5, 8], [-1.5, 2]], "h": 26, "shell": true, "mat": ["#3d2b1f", "#4a3728", "#2d1f15"], "mirror": "x", "mirrorAt": 0 }
+    ],
+    "shipDeck": [
+      { "op": "box", "from": [-8, 10, -12], "to": [8, 11, 12], "mat": ["#5d4037", "#4e342e", "#3e2723"], "noise": 0.08 }
+    ],
+    "shipDeckPlanks": [
+      { "op": "repeat", "count": 17, "step": [0, 0, 1.5], "item": { "op": "box", "from": [-8, 10.2, -12], "to": [8, 10.3, -10.5], "mat": ["#4a3728", "#3d2b1f"], "noise": 0.05 } }
+    ],
+    "mastMain": [
+      { "op": "cyl", "at": [0, 11, -4], "r": 1, "h": 20, "axis": "y", "mat": ["#2d1f15", "#1a120d"] },
+      { "op": "cyl", "at": [0, 31, -4], "r": 0.8, "h": 10, "axis": "y", "mat": ["#2d1f15", "#1a120d"] }
+    ],
+    "mastFore": [
+      { "op": "cyl", "at": [0, 11, 4], "r": 0.8, "h": 16, "axis": "y", "mat": ["#2d1f15", "#1a120d"] },
+      { "op": "cyl", "at": [0, 27, 4], "r": 0.6, "h": 8, "axis": "y", "mat": ["#2d1f15", "#1a120d"] }
+    ],
+    "rigging": [
+      { "op": "repeat", "count": 8, "step": [0, 3, 0], "item": { "op": "line", "from": [-8, 14, -4], "to": [0, "$i*3+14", 4], "r": 0.2, "mat": "#3d2b1f" } },
+      { "op": "repeat", "count": 8, "step": [0, 3, 0], "item": { "op": "line", "from": [8, 14, -4], "to": [0, "$i*3+14", 4], "r": 0.2, "mat": "#3d2b1f" } }
+    ],
+    "cannon": [
+      { "op": "cyl", "at": [0, 0, 0], "r": 1.5, "h": 6, "axis": "x", "mat": ["#1a1a1a", "#2d2d2d", "#0f0f0f"] },
+      { "op": "sphere", "at": [3, 0, 0], "r": 1.5, "mat": ["#1a1a1a", "#2d2d2d"] }
+    ],
+    "cannonPort": [
+      { "op": "box", "from": [-11, 5, -10], "to": [-9, 7, -8], "mat": "air" },
+      { "op": "box", "from": [-11, 5, -4], "to": [-9, 7, -2], "mat": "air" },
+      { "op": "box", "from": [-11, 5, 2], "to": [-9, 7, 4], "mat": "air" },
+      { "op": "box", "from": [-11, 5, 8], "to": [-9, 7, 10], "mat": "air" }
+    ],
+    "lantern": [
+      { "op": "box", "from": [-1, -2, -1], "to": [1, 0, 1], "mat": "#ffaa00|g" },
+      { "op": "box", "from": [-1, -2, -1], "to": [1, -2, 1], "mat": "#ff8800|g" },
+      { "op": "cyl", "at": [0, -1, 0], "r": 1, "h": 2, "axis": "y", "hollow": true, "mat": "#ffcc00|g" }
+    ],
+    "lanternHanging": [
+      { "op": "line", "from": [0, 0, 0], "to": [0, -4, 0], "r": 0.15, "mat": "#3d2b1f" },
+      { "op": "use", "name": "lantern", "at": [0, -4, 0] }
+    ],
+    "fishSmallBlue": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [1.5, 0.8, 0.8], "mat": ["#00ffff", "#00ccff", "#66ffff"] },
+      { "op": "cone", "at": [2, 0, 0], "r": 0.8, "h": 2, "axis": "x", "mat": ["#00aaee", "#0088cc"] }
+    ],
+    "fishSmallYellow": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [1.3, 0.7, 0.7], "mat": ["#ffcc00", "#ffdd44", "#ffee88"] },
+      { "op": "cone", "at": [1.8, 0, 0], "r": 0.7, "h": 1.8, "axis": "x", "mat": ["#e8b800", "#cc9900"] }
+    ],
+    "fishSmallPink": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [1.4, 0.75, 0.75], "mat": ["#ff66aa", "#ff88cc", "#ffaaee"] },
+      { "op": "cone", "at": [1.9, 0, 0], "r": 0.75, "h": 1.9, "axis": "x", "mat": ["#e85599", "#cc4488"] }
+    ],
+    "fishMediumGold": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [3, 1.5, 1.5], "mat": ["#ffaa00", "#ffcc33", "#ffdd66"] },
+      { "op": "cone", "at": [4, 0, 0], "r": 1.5, "h": 3, "axis": "x", "mat": ["#ee9900", "#cc8800"] },
+      { "op": "wedge", "from": [-1, -1.5, -1.5], "to": [0, 1.5, 1.5], "dir": "-x", "mat": ["#ffaa00", "#ffcc33"] }
+    ],
+    "fishMediumSilver": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [3.5, 1.8, 1.8], "mat": ["#cccccc", "#dddddd", "#eeeeee"] },
+      { "op": "cone", "at": [4.5, 0, 0], "r": 1.8, "h": 3.5, "axis": "x", "mat": ["#aaaaaa", "#bbbbbb"] },
+      { "op": "wedge", "from": [-1, -1.8, -1.8], "to": [0, 1.8, 1.8], "dir": "-x", "mat": ["#cccccc", "#dddddd"] }
+    ],
+    "fishMediumBlue": [
+      { "op": "sphere", "at": [0, 0, 0], "r": [3.2, 1.6, 1.6], "mat": ["#0088ff", "#33aaff", "#66ccff"] },
+      { "op": "cone", "at": [4.2, 0, 0], "r": 1.6, "h": 3.2, "axis": "x", "mat": ["#0066cc", "#0055aa"] },
+      { "op": "wedge", "from": [-1, -1.6, -1.6], "to": [0, 1.6, 1.6], "dir": "-x", "mat": ["#0088ff", "#33aaff"] }
+    ],
+    "mantaRay": [
+      { "op": "box", "from": [-12, 0, -3], "to": [12, 1, 3], "mat": ["#1a1a2e", "#0f0f1e", "#2d2d4a"] },
+      { "op": "wedge", "from": [-12, 0, -3], "to": [0, 1, 3], "dir": "+x", "mat": ["#1a1a2e", "#0f0f1e"] },
+      { "op": "wedge", "from": [0, 0, -3], "to": [12, 1, 3], "dir": "-x", "mat": ["#1a1a2e", "#0f0f1e"] },
+      { "op": "line", "from": [0, 0, 0], "to": [0, 0, 18], "r": [0.5, 0], "mat": "#1a1a2e" }
+    ],
+    "mantaRaySmall": [
+      { "op": "box", "from": [-7, 0, -2], "to": [7, 0.5, 2], "mat": ["#1a1a2e", "#0f0f1e", "#2d2d4a"] },
+      { "op": "wedge", "from": [-7, 0, -2], "to": [0, 0.5, 2], "dir": "+x", "mat": ["#1a1a2e", "#0f0f1e"] },
+      { "op": "wedge", "from": [0, 0, -2], "to": [7, 0.5, 2], "dir": "-x", "mat": ["#1a1a2e", "#0f0f1e"] },
+      { "op": "line", "from": [0, 0, 0], "to": [0, 0, 10], "r": [0.3, 0], "mat": "#1a1a2e" }
+    ],
+    "jellyfishLarge": [
+      { "op": "dome", "at": [0, 0, 0], "r": 4, "thick": 1.5, "hollow": true, "mat": ["#ff00ff|g", "#ff66ff|g", "#cc00cc|g", "#aa00aa|g"] },
+      { "op": "fractal", "style": "lightning", "depth": 4, "len": 10, "spread": 0.85, "shrink": 0.55, "branches": 5, "seed": 20, "mat": ["#ff00ff|g", "#ff66ff|g", "#00ffff|g", "#ff00aa|g"], "leaf": "neon_pink" },
+      { "op": "sphere", "at": [0, -1.5, 0], "r": 1.5, "mat": "#ffffff|g" }
+    ],
+    "jellyfishMedium": [
+      { "op": "dome", "at": [0, 0, 0], "r": 3, "thick": 1, "hollow": true, "mat": ["#ff00ff|g", "#ff66ff|g", "#cc00cc|g", "#aa00aa|g"] },
+      { "op": "fractal", "style": "lightning", "depth": 3, "len": 8, "spread": 0.8, "shrink": 0.6, "branches": 4, "seed": 21, "mat": ["#ff00ff|g", "#ff66ff|g", "#00ffff|g", "#ff00aa|g"], "leaf": "neon_pink" },
+      { "op": "sphere", "at": [0, -1, 0], "r": 1, "mat": "#ffffff|g" }
+    ],
+    "jellyfishSmall": [
+      { "op": "dome", "at": [0, 0, 0], "r": 2, "thick": 0.8, "hollow": true, "mat": ["#ff00aa|g", "#ff66cc|g", "#cc00aa|g", "#aa0088|g"] },
+      { "op": "fractal", "style": "lightning", "depth": 2, "len": 5, "spread": 0.9, "shrink": 0.5, "branches": 3, "seed": 22, "mat": ["#ff00aa|g", "#ff66cc|g", "#00ccff|g"], "leaf": "neon_pink" },
+      { "op": "sphere", "at": [0, -0.5, 0], "r": 0.6, "mat": "#ffffff|g" }
+    ],
+    "jellyfishBlue": [
+      { "op": "dome", "at": [0, 0, 0], "r": 3, "thick": 1, "hollow": true, "mat": ["#0088ff|g", "#33aaff|g", "#66ccff|g", "#0066dd|g"] },
+      { "op": "fractal", "style": "lightning", "depth": 3, "len": 8, "spread": 0.8, "shrink": 0.6, "branches": 4, "seed": 23, "mat": ["#0088ff|g", "#33aaff|g", "#00ffff|g", "#00aaff|g"], "leaf": "neon_blue" },
+      { "op": "sphere", "at": [0, -1, 0], "r": 1, "mat": "#ffffff|g" }
+    ],
+    "rockArchLarge": [
+      { "op": "arch", "w": 10, "h": 8, "depth": 5, "thick": 3, "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a"] },
+      { "op": "noise3d", "from": [-6, 0, -4], "to": [6, 10, 4], "scale": 0.18, "threshold": 0.28, "seed": 50, "shape": "asteroid", "mat": ["#3a3a4a", "#4a4a5a"] }
+    ],
+    "rockArchMedium": [
+      { "op": "arch", "w": 8, "h": 6, "depth": 4, "thick": 2, "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a"] },
+      { "op": "noise3d", "from": [-5, 0, -3], "to": [5, 8, 3], "scale": 0.2, "threshold": 0.3, "seed": 51, "shape": "asteroid", "mat": ["#3a3a4a", "#4a4a5a"] }
+    ],
+    "rockArchSmall": [
+      { "op": "arch", "w": 5, "h": 4, "depth": 3, "thick": 1.5, "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a"] },
+      { "op": "noise3d", "from": [-3, 0, -2], "to": [3, 5, 2], "scale": 0.25, "threshold": 0.35, "seed": 52, "shape": "asteroid", "mat": ["#3a3a4a", "#4a4a5a"] }
+    ],
+    "rockPileLarge": [
+      { "op": "noise3d", "from": [-6, 0, -6], "to": [6, 8, 6], "scale": 0.15, "threshold": 0.38, "seed": 53, "shape": "blob", "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a", "#3d3d4d"] }
+    ],
+    "rockPileMedium": [
+      { "op": "noise3d", "from": [-4, 0, -4], "to": [4, 6, 4], "scale": 0.18, "threshold": 0.4, "seed": 54, "shape": "blob", "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a"] }
+    ],
+    "rockPileSmall": [
+      { "op": "noise3d", "from": [-2, 0, -2], "to": [2, 4, 2], "scale": 0.22, "threshold": 0.45, "seed": 55, "shape": "blob", "mat": ["#4a4a5a", "#3d3d4d", "#5a5a6a"] }
+    ],
+    "sandRipple": [
+      { "op": "wedge", "from": [0, 0, 0], "to": [8, 1, 8], "dir": "+y", "mat": ["#e8dcc8", "#d4c8b0", "#c4b8a0"] }
+    ],
+    "sandRippleLarge": [
+      { "op": "wedge", "from": [0, 0, 0], "to": [12, 1.5, 12], "dir": "+y", "mat": ["#e0d4c0", "#ccc4b0", "#bcb4a0"] }
+    ],
+    "pebble": [
+      { "op": "sphere", "at": [0, 0, 0], "r": 1, "mat": ["#8a8a9a", "#7a7a8a", "#9a9aaa"] }
+    ],
+    "pebbleLarge": [
+      { "op": "sphere", "at": [0, 0, 0], "r": 2, "mat": ["#7a7a8a", "#6a6a7a", "#8a8a9a"] }
+    ],
+    "shell": [
+      { "op": "lathe", "profile": [[0, 0], [1, 0.5], [1.5, 1], [1, 1.5], [0.5, 1.8], [0, 2]], "wall": 0.5, "floor": 1, "mat": ["#ffeedd", "#ffddcc", "#eeccaa"] }
+    ],
+    "treasureChest": [
+      { "op": "box", "from": [-3, 0, -2], "to": [3, 3, 2], "mat": ["#3d2b1f", "#2d1f15"] },
+      { "op": "box", "from": [-3, 3, -2], "to": [3, 4, 2], "mat": "#c49a2a|g" },
+      { "op": "box", "from": [-2, 4, -1], "to": [2, 5, 1], "mat": "#ffd700|g" }
+    ],
+    "treasureChestOpen": [
+      { "op": "box", "from": [-3, 0, -2], "to": [3, 3, 2], "mat": ["#3d2b1f", "#2d1f15"] },
+      { "op": "box", "from": [-3, 3, -2], "to": [3, 4, 2], "mat": "#c49a2a|g" },
+      { "op": "box", "from": [-2.5, 3.5, -1.5], "to": [2.5, 5.5, 1.5], "mat": "#ffd700|g" },
+      { "op": "box", "from": [-2, 4, -1], "to": [2, 5, 1], "mat": "#ffcc00|g" }
+    ],
+    "cargoBarrel": [
+      { "op": "cyl", "at": [0, 0, 0], "r": 1.5, "h": 4, "axis": "y", "mat": ["#3d2b1f", "#4a3728"] },
+      { "op": "cyl", "at": [0, 4, 0], "r": 1.8, "h": 0.5, "axis": "y", "mat": "#2d1f15" },
+      { "op": "cyl", "at": [0, 0, 0], "r": 1.8, "h": 0.5, "axis": "y", "mat": "#2d1f15" }
+    ],
+    "cargoCrate": [
+      { "op": "box", "from": [-2, 0, -2], "to": [2, 4, 2], "mat": ["#4a3728", "#3d2b1f"], "noise": 0.05 },
+      { "op": "box", "from": [-2, 4, -2], "to": [2, 4.5, 2], "mat": "#2d1f15" }
+    ],
+    "brokenMast": [
+      { "op": "cyl", "at": [0, 0, 0], "r": 1, "h": 12, "axis": "y", "mat": ["#1a120d", "#0d0805"] },
+      { "op": "rotate", "value": [15, 0, 20] }
+    ],
+    "shipWheel": [
+      { "op": "torus", "at": [0, 0, 0], "R": 2, "r": 0.5, "axis": "y", "mat": ["#3d2b1f", "#2d1f15"] },
+      { "op": "radial", "n": 8, "axis": "y", "item": { "op": "line", "from": [0, 0, 0], "to": [2, 0, 0], "r": 0.3, "mat": "#3d2b1f" } }
+    ],
+    "seaUrchin": [
+      { "op": "sphere", "at": [0, 0, 0], "r": 2, "mat": "#4a004a" },
+      { "op": "radial", "n": 16, "axis": "y", "item": { "op": "line", "from": [0, 0, 0], "to": [4, 0, 0], "r": 0.3, "mat": "#660066" } }
+    ],
+    "seaUrchinSmall": [
+      { "op": "sphere", "at": [0, 0, 0], "r": 1.2, "mat": "#4a004a" },
+      { "op": "radial", "n": 12, "axis": "y", "item": { "op": "line", "from": [0, 0, 0], "to": [2.5, 0, 0], "r": 0.2, "mat": "#660066" } }
+    ],
+    "starfish": [
+      { "op": "radial", "n": 5, "axis": "y", "item": { "op": "cone", "at": [0, 0, 0], "r": 1.5, "h": 4, "axis": "z", "mat": ["#cc4444", "#aa3333", "#ee6666"] } },
+      { "op": "sphere", "at": [0, 0.5, 0], "r": 1.5, "mat": ["#cc4444", "#aa3333"] }
+    ],
+    "starfishLarge": [
+      { "op": "radial", "n": 5, "axis": "y", "item": { "op": "cone", "at": [0, 0, 0], "r": 2.5, "h": 6, "axis": "z", "mat": ["#aa3333", "#882222", "#cc5555"] } },
+      { "op": "sphere", "at": [0, 1, 0], "r": 2, "mat": ["#aa3333", "#882222"] }
+    ],
+    "lightShaft": [
+      { "op": "cone", "at": ["$lightShaftX", 90, "$lightShaftZ"], "r": [18, 10], "h": 90, "axis": "y", "mat": "#ffffff|t.025", "hollow": false }
+    ],
+    "lightShaftNarrow": [
+      { "op": "cone", "at": ["$lightShaftX", 90, "$lightShaftZ"], "r": [10, 5], "h": 90, "axis": "y", "mat": "#ffffff|t.02", "hollow": false }
+    ],
+    "bubbleTrail": [
+      { "op": "repeat", "count": 12, "step": [0, 2.5, 0], "item": { "op": "sphere", "at": [0, "$i*2.5", 0], "r": 0.4, "mat": "#aaddff|t.3" } }
+    ],
+    "bubbleTrailLarge": [
+      { "op": "repeat", "count": 8, "step": [0, 4, 0], "item": { "op": "sphere", "at": [0, "$i*4", 0], "r": 0.8, "mat": "#aaddff|t.25" } }
+    ],
+    "wreckCoralRed": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 4, "spread": 0.7, "shrink": 0.6, "branches": 2, "seed": 101, "mat": ["#cc4444", "#dd6666", "#ee8888"], "leaf": "glow" }
+    ],
+    "wreckCoralPink": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 3, "spread": 0.75, "shrink": 0.55, "branches": 2, "seed": 102, "mat": ["#cc4488", "#dd66aa", "#ee88cc"], "leaf": "neon_pink" }
+    ],
+    "wreckCoralOrange": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 5, "spread": 0.65, "shrink": 0.62, "branches": 2, "seed": 103, "mat": ["#cc6622", "#dd8844", "#eeaa66"], "leaf": "glow" }
+    ],
+    "wreckCoralPurple": [
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 4, "spread": 0.7, "shrink": 0.6, "branches": 2, "seed": 104, "mat": ["#8844cc", "#aa66dd", "#cc88ee"], "leaf": "neon_purple" }
+    ],
+    "wreckAnemone": [
+      { "op": "fractal", "style": "coral", "depth": 2, "len": 3, "spread": 0.8, "shrink": 0.5, "branches": 4, "seed": 105, "mat": ["#ff3388|g", "#ff66aa|g"], "leaf": "neon_pink" }
+    ],
+    "wreckSponge": [
+      { "op": "cyl", "at": [0, 0, 0], "r": [2, 0.8], "h": 6, "axis": "y", "hollow": true, "mat": ["#aa3366", "#cc5588"], "noise": 0.15 }
+    ],
+    "captainCabin": [
+      { "op": "box", "from": [-4, 11, 4], "to": [4, 16, 12], "mat": ["#3d2b1f", "#2d1f15"], "hollow": true },
+      { "op": "box", "from": [-4, 16, 4], "to": [4, 17, 12], "mat": ["#2d1f15", "#1a120d"] },
+      { "op": "box", "from": [-3, 11, 11], "to": [-1, 15, 12], "mat": "glass", "hollow": true },
+      { "op": "box", "from": [1, 11, 11], "to": [3, 15, 12], "mat": "glass", "hollow": true },
+      { "op": "use", "name": "lantern", "at": [0, 14, 8] },
+      { "op": "use", "name": "treasureChestOpen", "at": [-2, 11.5, 8] }
+    ],
+    "crowNest": [
+      { "op": "cyl", "at": [0, 30, -4], "r": 2.5, "h": 3, "axis": "y", "mat": ["#2d1f15", "#1a120d"] },
+      { "op": "box", "from": [-2.5, 33, -6.5], "to": [2.5, 34, -1.5], "mat": ["#3d2b1f", "#2d1f15"] }
+    ],
+    "anchor": [
+      { "op": "box", "from": [-1, 0, -3], "to": [1, 8, -1], "mat": ["#1a1a1a", "#2d2d2d"] },
+      { "op": "torus", "at": [0, 8, -2], "R": 2.5, "r": 0.5, "axis": "x", "mat": ["#1a1a1a", "#2d2d2d"] },
+      { "op": "line", "from": [0, 0, -2], "to": [0, -10, -2], "r": 0.3, "mat": "#1a1a1a" }
+    ],
+    "debrisPlank": [
+      { "op": "box", "from": [-0.5, 0, -4], "to": [0.5, 1, 4], "mat": ["#3d2b1f", "#2d1f15", "#4a3728"], "noise": 0.1 }
+    ],
+    "debrisBarrel": [
+      { "op": "cyl", "at": [0, 0, 0], "r": 1.2, "h": 3, "axis": "y", "mat": ["#3d2b1f", "#4a3728"] },
+      { "op": "cyl", "at": [0, 3, 0], "r": 1.4, "h": 0.4, "axis": "y", "mat": "#2d1f15" },
+      { "op": "cyl", "at": [0, 0, 0], "r": 1.4, "h": 0.4, "axis": "y", "mat": "#2d1f15" }
+    ],
+    "seaweed": [
+      { "op": "tube", "points": [[0, 0, 0], [0.5, 2, 0.3], [0, 4, -0.2], [0.3, 6, 0.4], [0, 8, 0]], "r": [0.4, 0.1], "mat": ["#004422", "#006633", "#008844"], "noise": 0.12 }
+    ],
+    "coralTable": [
+      { "op": "cyl", "at": [0, 0, 0], "r": [5, 5], "h": 1, "axis": "y", "mat": ["#cc8844", "#ddaa66", "#eecc88"] },
+      { "op": "fractal", "style": "coral", "depth": 3, "len": 3, "spread": 0.8, "shrink": 0.5, "branches": 4, "seed": 110, "at": [0, 1, 0], "mat": ["#cc6622", "#dd8844"], "leaf": "glow" }
+    ]
+  },
+  "ops": [
+    { "op": "terrain", "style": "flat", "base": 0, "height": 4, "seed": 42, "water": 0, "top": ["sand", "sand", "#e8dcc8"], "mid": ["#d4c8b0", "#c4b8a0", "#b4a890"], "base": ["#8a7a6a", "#7a6a5a"] },
+    { "op": "water", "level": 85 },
+    { "op": "noise3d", "from": [0, 0, 0], "to": [127, 10, 127], "scale": 0.08, "threshold": 0.35, "seed": 100, "shape": "island", "mat": ["#e8dcc8", "#d4c8b0", "#c4b8a0", "#b4a890"] },
+    { "op": "smooth", "from": [0, 0, 0], "to": [127, 10, 127], "mode": "both", "passes": 3 },
+    { "op": "scatter", "count": 300, "area": [0, 0, 127, 127], "seed": 200, "on": "sand", "item": { "op": "use", "name": "sandRipple" }, "scale": [1, 0.5, 1] },
+    { "op": "scatter", "count": 200, "area": [0, 0, 127, 127], "seed": 2001, "on": "sand", "item": { "op": "use", "name": "sandRippleLarge" }, "scale": [1, 0.5, 1] },
+    { "op": "scatter", "count": 800, "area": [0, 0, 127, 127], "seed": 201, "on": "sand", "item": { "op": "use", "name": "pebble" } },
+    { "op": "scatter", "count": 150, "area": [0, 0, 127, 127], "seed": 2011, "on": "sand", "item": { "op": "use", "name": "pebbleLarge" } },
+    { "op": "scatter", "count": 100, "area": [0, 0, 127, 127], "seed": 2012, "on": "sand", "item": { "op": "use", "name": "shell" } },
+    { "op": "scatter", "count": 40, "area": [10, 10, 50, 50], "seed": 202, "on": "sand", "items": [{ "op": "use", "name": "rockArchLarge" }, { "op": "use", "name": "rockPileLarge" }], "scale": [1.3, 1.1, 1.3] },
+    { "op": "scatter", "count": 30, "area": [70, 70, 118, 118], "seed": 203, "on": "sand", "items": [{ "op": "use", "name": "rockArchMedium" }, { "op": "use", "name": "rockPileMedium" }], "scale": [1.1, 1.2, 1.1] },
+    { "op": "scatter", "count": 20, "area": [10, 70, 50, 118], "seed": 204, "on": "sand", "items": [{ "op": "use", "name": "rockArchSmall" }, { "op": "use", "name": "rockPileSmall" }], "scale": [0.9, 0.9, 0.9] },
+    { "op": "scatter", "count": 15, "area": [60, 10, 70, 50], "seed": 205, "on": "sand", "items": [{ "op": "use", "name": "rockArchMedium" }, { "op": "use", "name": "rockPileMedium" }], "scale": [1, 1, 1] },
+    { "op": "scatter", "count": 15, "area": [10, 60, 50, 70], "seed": 206, "on": "sand", "items": [{ "op": "use", "name": "rockArchSmall" }, { "op": "use", "name": "rockPileSmall" }], "scale": [0.8, 0.8, 0.8] },
+    { "op": "scatter", "count": 50, "area": [20, 20, 55, 55], "seed": 300, "on": "sand", "item": { "op": "use", "name": "branchingCoralRed" } },
+    { "op": "scatter", "count": 35, "area": [20, 20, 55, 55], "seed": 3001, "on": "sand", "item": { "op": "use", "name": "branchingCoralPink" } },
+    { "op": "scatter", "count": 40, "area": [70, 20, 110, 55], "seed": 301, "on": "sand", "item": { "op": "use", "name": "fanCoralPurple" } },
+    { "op": "scatter", "count": 25, "area": [70, 20, 110, 55], "seed": 3011, "on": "sand", "item": { "op": "use", "name": "fanCoralOrange" } },
+    { "op": "scatter", "count": 30, "area": [20, 70, 55, 110], "seed": 302, "on": "sand", "item": { "op": "use", "name": "tubeSpongePink" } },
+    { "op": "scatter", "count": 20, "area": [20, 70, 55, 110], "seed": 3021, "on": "sand", "item": { "op": "use", "name": "tubeSpongeYellow" } },
+    { "op": "scatter", "count": 25, "area": [70, 70, 110, 110], "seed": 303, "on": "sand", "item": { "op": "use", "name": "brainCoralPurple" } },
+    { "op": "scatter", "count": 15, "area": [70, 70, 110, 110], "seed": 3031, "on": "sand", "item": { "op": "use", "name": "brainCoralGreen" } },
+    { "op": "scatter", "count": 10, "area": [30, 30, 50, 50], "seed": 304, "on": "sand", "item": { "op": "use", "name": "anemonePink" } },
+    { "op": "scatter", "count": 8, "area": [30, 30, 50, 50], "seed": 3041, "on": "sand", "item": { "op": "use", "name": "anemoneBlue" } },
+    { "op": "scatter", "count": 12, "area": [75, 75, 100, 100], "seed": 305, "on": "sand", "item": { "op": "use", "name": "seaFanOrange" } },
+    { "op": "scatter", "count": 8, "area": [75, 75, 100, 100], "seed": 3051, "on": "sand", "item": { "op": "use", "name": "seaFanRed" } },
+    { "op": "scatter", "count": 10, "area": [15, 15, 40, 40], "seed": 306, "on": "sand", "item": { "op": "use", "name": "seaUrchin" } },
+    { "op": "scatter", "count": 8, "area": [15, 15, 40, 40], "seed": 3061, "on": "sand", "item": { "op": "use", "name": "seaUrchinSmall" } },
+    { "op": "scatter", "count": 12, "area": [85, 85, 115, 115], "seed": 307, "on": "sand", "item": { "op": "use", "name": "starfish" } },
+    { "op": "scatter", "count": 6, "area": [85, 85, 115, 115], "seed": 3071, "on": "sand", "item": { "op": "use", "name": "starfishLarge" } },
+    { "op": "scatter", "count": 15, "area": [40, 40, 80, 80], "seed": 308, "on": "sand", "item": { "op": "use", "name": "coralTable" } },
+    { "op": "scatter", "count": 20, "area": [5, 5, 30, 30], "seed": 309, "on": "sand", "item": { "op": "use", "name": "branchingCoralBlue" } },
+    { "op": "scatter", "count": 15, "area": [95, 95, 120, 120], "seed": 310, "on": "sand", "item": { "op": "use", "name": "fanCoralTeal" } },
+    { "op": "scatter", "count": 10, "area": [5, 95, 30, 120], "seed": 311, "on": "sand", "item": { "op": "use", "name": "tubeSpongePurple" } },
+    { "op": "scatter", "count": 8, "area": [95, 5, 120, 30], "seed": 312, "on": "sand", "item": { "op": "use", "name": "brainCoralYellow" } },
+    { "op": "scatter", "count": 12, "area": [45, 45, 85, 85], "seed": 313, "on": "sand", "item": { "op": "use", "name": "anemoneGreen" } },
+    { "op": "scatter", "count": 10, "area": [45, 45, 85, 85], "seed": 314, "on": "sand", "item": { "op": "use", "name": "seaFanWhite" } },
+    { "op": "use", "name": "kelpForestDense", "at": [10, 0, 10] },
+    { "op": "use", "name": "kelpForestDense", "at": [80, 0, 10] },
+    { "op": "use", "name": "kelpForestDense", "at": [10, 0, 80] },
+    { "op": "use", "name": "kelpForestDense", "at": [80, 0, 80] },
+    { "op": "use", "name": "kelpForestSparse", "at": [30, 0, 30] },
+    { "op": "use", "name": "kelpForestSparse", "at": [60, 0, 60] },
+    { "op": "use", "name": "kelpForestSparse", "at": [30, 0, 60] },
+    { "op": "use", "name": "kelpForestSparse", "at": [60, 0, 30] },
+    { "op": "scatter", "count": 50, "area": [15, 15, 45, 45], "seed": 320, "on": "sand", "item": { "op": "use", "name": "seaweed" } },
+    { "op": "scatter", "count": 40, "area": [80, 80, 115, 115], "seed": 321, "on": "sand", "item": { "op": "use", "name": "seaweed" } },
+    { "op": "scatter", "count": 30, "area": [15, 80, 45, 115], "seed": 322, "on": "sand", "item": { "op": "use", "name": "seaweed" } },
+    { "op": "scatter", "count": 30, "area": [80, 15, 115, 45], "seed": 323, "on": "sand", "item": { "op": "use", "name": "seaweed" } },
+    { "op": "group", "at": ["$wreckX", "$wreckBaseY", "$wreckZ"], "ops": [
+      { "op": "use", "name": "shipHull" },
+      { "op": "use", "name": "shipDeck" },
+      { "op": "use", "name": "shipDeckPlanks" },
+      { "op": "use", "name": "mastMain" },
+      { "op": "use", "name": "mastFore" },
+      { "op": "use", "name": "rigging" },
+      { "op": "use", "name": "brokenMast", "at": [-6, 11, -8] },
+      { "op": "use", "name": "brokenMast", "at": [6, 11, 8] },
+      { "op": "use", "name": "cannonPort" },
+      { "op": "repeat", "count": 6, "step": [0, 0, 4], "item": { "op": "use", "name": "cannon", "at": [-10, 6, -10] } },
+      { "op": "repeat", "count": 6, "step": [0, 0, 4], "item": { "op": "use", "name": "cannon", "at": [10, 6, -10], "rotate": [0, 180, 0] } },
+      { "op": "use", "name": "lantern", "at": [-6, 6, -8] },
+      { "op": "use", "name": "lantern", "at": [6, 6, -8] },
+      { "op": "use", "name": "lantern", "at": [-6, 6, 8] },
+      { "op": "use", "name": "lantern", "at": [6, 6, 8] },
+      { "op": "use", "name": "lantern", "at": [0, 8, 0] },
+      { "op": "use", "name": "lantern", "at": [-4, 8, -4] },
+      { "op": "use", "name": "lantern", "at": [4, 8, -4] },
+      { "op": "use", "name": "lantern", "at": [-4, 8, 4] },
+      { "op": "use", "name": "lantern", "at": [4, 8, 4] },
+      { "op": "use", "name": "lanternHanging", "at": [-8, 15, -8] },
+      { "op": "use", "name": "lanternHanging", "at": [8, 15, -8] },
+      { "op": "use", "name": "lanternHanging", "at": [-8, 15, 8] },
+      { "op": "use", "name": "lanternHanging", "at": [8, 15, 8] },
+      { "op": "use", "name": "shipWheel", "at": [0, 12, -2] },
+      { "op": "use", "name": "treasureChest", "at": [-4, 11, 0] },
+      { "op": "use", "name": "treasureChest", "at": [4, 11, 0] },
+      { "op": "use", "name": "treasureChestOpen", "at": [0, 11.5, -6] },
+      { "op": "repeat", "count": 4, "step": [3, 0, 0], "item": { "op": "use", "name": "cargoBarrel", "at": [-6, 11, -6] } },
+      { "op": "repeat", "count": 4, "step": [3, 0, 0], "item": { "op": "use", "name": "cargoBarrel", "at": [-6, 11, 3] } },
+      { "op": "repeat", "count": 3, "step": [3, 0, 0], "item": { "op": "use", "name": "cargoCrate", "at": [-6, 11, -10] } },
+      { "op": "repeat", "count": 3, "step": [3, 0, 0], "item": { "op": "use", "name": "cargoCrate", "at": [-6, 11, 7] } },
+      { "op": "box", "from": [-8, 11, -2], "to": [-6, 13, 2], "mat": "glass", "hollow": true },
+      { "op": "box", "from": [6, 11, -2], "to": [8, 13, 2], "mat": "glass", "hollow": true },
+      { "op": "box", "from": [-2, 11, -2], "to": [2, 13, 2], "mat": "glass", "hollow": true },
+      { "op": "wedge", "from": [-8, 13, -12], "to": [8, 14, -10], "dir": "+y", "mat": ["#3d2b1f", "#2d1f15"] },
+      { "op": "wedge", "from": [-8, 13, 10], "to": [8, 14, 12], "dir": "+y", "mat": ["#3d2b1f", "#2d1f15"] },
+      { "op": "use", "name": "captainCabin" },
+      { "op": "use", "name": "crowNest" },
+      { "op": "use", "name": "anchor", "at": [-12, 2, 0], "rotate": [0, 0, -30] },
+      { "op": "scatter", "count": 8, "area": [-10, -10, 10, 10], "seed": 400, "item": { "op": "use", "name": "wreckCoralRed" } },
+      { "op": "scatter", "count": 6, "area": [-10, -10, 10, 10], "seed": 401, "item": { "op": "use", "name": "wreckCoralPink" } },
+      { "op": "scatter", "count": 7, "area": [-10, -10, 10, 10], "seed": 402, "item": { "op": "use", "name": "wreckCoralOrange" } },
+      { "op": "scatter", "count": 5, "area": [-10, -10, 10, 10], "seed": 403, "item": { "op": "use", "name": "wreckCoralPurple" } },
+      { "op": "scatter", "count": 10, "area": [-10, -10, 10, 10], "seed": 404, "item": { "op": "use", "name": "wreckAnemone" } },
+      { "op": "scatter", "count": 6, "area": [-10, -10, 10, 10], "seed": 405, "item": { "op": "use", "name": "wreckSponge" } }
+    ]},
+    { "op": "scatter", "count": 5, "area": [55, 55, 75, 75], "seed": 500, "on": "sand", "item": { "op": "use", "name": "bubbleTrail", "at": [0, 5, 0] } },
+    { "op": "scatter", "count": 4, "area": [45, 45, 85, 85], "seed": 501, "on": "sand", "item": { "op": "use", "name": "bubbleTrail", "at": [0, 10, 0] } },
+    { "op": "scatter", "count": 3, "area": [30, 30, 50, 50], "seed": 502, "on": "sand", "item": { "op": "use", "name": "bubbleTrailLarge", "at": [0, 8, 0] } },
+    { "op": "scatter", "count": 3, "area": [80, 80, 100, 100], "seed": 503, "on": "sand", "item": { "op": "use", "name": "bubbleTrailLarge", "at": [0, 12, 0] } },
+    { "op": "repeat", "count": 12, "step": [3, 0, 0], "item": { "op": "use", "name": "fishSmallBlue", "at": [15, 15, 25], "rotate": [0, "$i*15", 0] } },
+    { "op": "repeat", "count": 12, "step": [3, 0, 0], "item": { "op": "use", "name": "fishSmallBlue", "at": [15, 20, 30], "rotate": [0, "$i*15", 0] } },
+    { "op": "repeat", "count": 12, "step": [3, 0, 0], "item": { "op": "use", "name": "fishSmallBlue", "at": [15, 25, 25], "rotate": [0, "$i*15", 0] } },
+    { "op": "repeat", "count": 10, "step": [0, 2, 2], "item": { "op": "use", "name": "fishSmallYellow", "at": [20, 18, 35], "rotate": [0, "$i*18", "$i*10"] } },
+    { "op": "repeat", "count": 10, "step": [0, 2, -2], "item": { "op": "use", "name": "fishSmallYellow", "at": [20, 23, 45], "rotate": [0, "$i*18", "$i*10"] } },
+    { "op": "repeat", "count": 8, "step": [2, 1, 0], "item": { "op": "use", "name": "fishSmallPink", "at": [18, 16, 40], "rotate": [0, "$i*22", 0] } },
+    { "op": "repeat", "count": 8, "step": [-2, 1, 0], "item": { "op": "use", "name": "fishSmallPink", "at": [22, 21, 50], "rotate": [0, "$i*22", 0] } },
+    { "op": "repeat", "count": 8, "step": [-3, 0, 2], "item": { "op": "use", "name": "fishMediumGold", "at": [85, 20, 45], "rotate": [0, "$i*20", 0] } },
+    { "op": "repeat", "count": 8, "step": [-3, 0, -2], "item": { "op": "use", "name": "fishMediumGold", "at": [85, 25, 70], "rotate": [0, "$i*20", 0] } },
+    { "op": "repeat", "count": 7, "step": [2, 1, 0], "item": { "op": "use", "name": "fishMediumSilver", "at": [40, 30, 80], "rotate": [0, "$i*25", 0] } },
+    { "op": "repeat", "count": 7, "step": [-2, 1, 0], "item": { "op": "use", "name": "fishMediumSilver", "at": [90, 35, 40], "rotate": [0, "$i*25", 0] } },
+    { "op": "repeat", "count": 6, "step": [2, -1, 1], "item": { "op": "use", "name": "fishMediumBlue", "at": [50, 35, 55], "rotate": [0, "$i*30", "$i*10"] } },
+    { "op": "repeat", "count": 6, "step": [-2, -1, -1], "item": { "op": "use", "name": "fishMediumBlue", "at": [75, 40, 65], "rotate": [0, "$i*30", "$i*10"] } },
+    { "op": "use", "name": "mantaRay", "at": [50, 40, 20], "rotate": [0, 45, 5] },
+    { "op": "use", "name": "mantaRay", "at": [70, 35, 90], "rotate": [0, -30, -5] },
+    { "op": "use", "name": "mantaRaySmall", "at": [30, 45, 30], "rotate": [0, 60, 0] },
+    { "op": "use", "name": "mantaRaySmall", "at": [95, 50, 95], "rotate": [0, -45, 0] },
+    { "op": "use", "name": "jellyfishLarge", "at": [25, 55, 25], "scale": 1.5 },
+    { "op": "use", "name": "jellyfishMedium", "at": [28, 58, 27], "scale": 1.2 },
+    { "op": "use", "name": "jellyfishMedium", "at": [23, 56, 23], "scale": 1.3 },
+    { "op": "use", "name": "jellyfishSmall", "at": [30, 54, 26], "scale": 1.1 },
+    { "op": "use", "name": "jellyfishSmall", "at": [26, 59, 24], "scale": 1.4 },
+    { "op": "use", "name": "jellyfishSmall", "at": [27, 57, 28], "scale": 1.0 },
+    { "op": "use", "name": "jellyfishBlue", "at": [100, 50, 100] },
+    { "op": "use", "name": "jellyfishBlue", "at": [103, 52, 98] },
+    { "op": "use", "name": "jellyfishBlue", "at": [98, 48, 102] },
+    { "op": "use", "name": "jellyfishBlue", "at": [105, 51, 105] },
+    { "op": "use", "name": "jellyfishBlue", "at": [95, 53, 99] },
+    { "op": "use", "name": "jellyfishBlue", "at": [102, 49, 103] },
+    { "op": "use", "name": "lightShaft" },
+    { "op": "use", "name": "lightShaft", "at": [90, 90, 90] },
+    { "op": "use", "name": "lightShaft", "at": [20, 90, 100] },
+    { "op": "use", "name": "lightShaft", "at": [100, 90, 20] },
+    { "op": "use", "name": "lightShaftNarrow", "at": [40, 90, 40] },
+    { "op": "use", "name": "lightShaftNarrow", "at": [85, 90, 85] },
+    { "op": "use", "name": "lightShaftNarrow", "at": [15, 90, 80] },
+    { "op": "use", "name": "lightShaftNarrow", "at": [110, 90, 15] },
+    { "op": "noise3d", "from": [58, 2, 58], "to": [70, 10, 70], "scale": 0.3, "threshold": 0.5, "seed": 600, "shape": "blob", "mat": "air" },
+    { "op": "smooth", "from": [55, 0, 55], "to": [73, 12, 73], "mode": "erode", "passes": 2 },
+    { "op": "scatter", "count": 30, "area": [58, 58, 70, 70], "seed": 601, "on": "sand", "item": { "op": "use", "name": "pebble" } },
+    { "op": "scatter", "count": 15, "area": [58, 58, 70, 70], "seed": 602, "on": "sand", "item": { "op": "use", "name": "branchingCoralRed" } },
+    { "op": "scatter", "count": 10, "area": [58, 58, 70, 70], "seed": 603, "on": "sand", "item": { "op": "use", "name": "tubeSpongePink" } },
+    { "op": "scatter", "count": 200, "area": [54, 54, 74, 74], "seed": 604, "item": { "op": "sphere", "at": [0, 0, 0], "r": 0.2, "mat": "#aaddff|t.3" } },
+    { "op": "scatter", "count": 40, "area": [58, 58, 70, 70], "seed": 605, "on": "sand", "item": { "op": "use", "name": "debrisPlank" } },
+    { "op": "scatter", "count": 20, "area": [58, 58, 70, 70], "seed": 606, "on": "sand", "item": { "op": "use", "name": "debrisBarrel" } },
+    { "op": "box", "from": [0, 0, 0], "to": [127, 0, 127], "mat": ["#a89888", "#988878", "#887868"] },
+    { "op": "scatter", "count": 200, "area": [0, 0, 127, 127], "seed": 700, "item": { "op": "sphere", "at": [0, 0, 0], "r": 0.3, "mat": "#ffffff|t.2" } },
+    { "op": "scatter", "count": 50, "area": [0, 0, 127, 127], "seed": 701, "item": { "op": "sphere", "at": [0, 0, 0], "r": 0.5, "mat": "#88ccff|t.15" } }
+  ]
+}
