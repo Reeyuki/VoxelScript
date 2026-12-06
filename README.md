@@ -14,6 +14,10 @@ python3 -m http.server 8000
 
 The gallery needs a web server (it uses `fetch`). You can also drag a scene `.json` onto the page, use **Paste JSON** / **Open**, or load one by URL: `voxel-engine.html?scene=scenes/gothic_castle.json`. Links like `voxel-engine.html#gothic-castle` open a gallery scene directly.
 
+### GitHub Pages
+
+It is static, so Pages works as is: Settings, Pages, deploy from the `main` branch root. `index.html` redirects to the engine and keeps `?scene=` and `#id`. Pages on a private repo needs a paid GitHub plan; make the repo public for the free tier.
+
 ## Have an AI write a scene
 
 1. Give the agent [`SKILL.md`](SKILL.md) (instructions) and [`scene.schema.json`](scene.schema.json) (schema).
