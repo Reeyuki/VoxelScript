@@ -105,7 +105,7 @@ body.cinema #cutcap{display:flex}
 <div id="scene" class="glass"><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="#7c9cff" fill-opacity=".25" stroke="#7c9cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" stroke="#b48cff" stroke-width="1.6" fill="none"/></svg></div><div class="txt"><h1 id="sTitle"><span id="sName">Voxelscript</span><b id="mchip"></b></h1><p id="sPrompt" title="Click to expand"></p></div></div>
 <div id="tools">
 <div class="grp glass"><button class="ib" id="bGal" title="Gallery (G)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="t">Gallery</span></button><div class="sep"></div><button class="ib" id="bPaste" title="Paste JSON"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><span class="t">Paste</span></button><button class="ib" id="bFile" title="Open file"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t">Open</span></button></div>
-<div class="grp glass"><select id="sLook" title="Look" aria-label="Look"></select><div class="sep"></div><button class="ib" id="bPlay" title="Animate time of day"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t">Day-night</span></button><div id="tm"><svg class="i" viewBox="0 0 24 24" style="color:var(--mut)"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><input id="rTime" type="range" min="0" max="24" step="0.1" value="12" title="time of day" aria-label="time of day"></div><div class="sep"></div><button class="ib" id="bSpin" title="Auto-rotate (S)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="t">Spin</span><kbd>S</kbd></button></div>
+<div class="grp glass"><select id="sRes" title="Voxel resolution (smoothing)" aria-label="Resolution"><option value="0">Standard</option><option value="2">Fine 2×</option><option value="3">Ultra 3×</option><option value="4">Smooth 4×</option></select><button class="ib" id="bOut" title="Black outlines on every edge" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span class="t">Outline</span></button><div class="sep"></div><select id="sLook" title="Look" aria-label="Look"></select><div class="sep"></div><button class="ib" id="bPlay" title="Animate time of day"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t">Day-night</span></button><div id="tm"><svg class="i" viewBox="0 0 24 24" style="color:var(--mut)"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><input id="rTime" type="range" min="0" max="24" step="0.1" value="12" title="time of day" aria-label="time of day"></div><div class="sep"></div><button class="ib" id="bSpin" title="Auto-rotate (S)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="t">Spin</span><kbd>S</kbd></button></div>
 <div class="grp glass"><button class="ib" id="bCrit" title="Critique (C)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="t">Critique</span></button><button class="ib" id="bShot" title="Save screenshot (P)"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="t">Shot</span></button><button class="ib" id="bCut" title="Play cinematic camera (V)"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="t">Cinema</span></button><button class="ib" id="bRec" title="Play cinematic and download as video"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span class="t">Record</span></button><a class="ib" id="bGit" href="https://github.com/Reeyuki/VoxelScript" target="_blank" rel="noopener" title="View on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="t">GitHub</span></a><button class="ib" id="bHelp" title="Help (?)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg><span class="t">Help</span></button></div>
 </div></div>
 <div id="bottom">
@@ -954,15 +954,33 @@ if(glowMesh)glowMesh.material.color.setScalar(1+FA*(.05*Math.sin(T*9)*Math.sin(T
 PL.forEach(l=>l.intensity=l.userData.b*LS*(1+FA*.15*Math.sin(T*8+l.userData.ph)*Math.sin(T*3.1+l.userData.ph*2)));
 if(pts){const u=pts.material.uniforms;u.t.value=T;u.sc.value=renderer.domElement.height/(2*Math.tan(cam.fov*Math.PI/360))}
 tilt.uniforms.res.value.set(renderer.domElement.width,renderer.domElement.height)}
+const UI={scale:0,outline:/^(1|true)$/.test(new URLSearchParams(location.search).get('outline')||'')};
+function upscale(g,X,Y,Z,s,rd){
+const fx=X*s,fy=Y*s,fz=Z*s,o=new Uint16Array(fx*fy*fz);
+const sol=(x,y,z)=>{if(x<0||y<0||z<0||x>=X||y>=Y||z>=Z)return 0;const m=g[(y*Z+z)*X+x];return m&&!mats[m].t?1:0};
+for(let y=0;y<Y;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++){
+const m=g[(y*Z+z)*X+x];if(!m)continue;const M=mats[m];
+const er=rd>0&&!M.g&&!M.t&&sol(x-1,y,z)+sol(x+1,y,z)+sol(x,y-1,z)+sol(x,y+1,z)+sol(x,y,z-1)+sol(x,y,z+1)>=3;
+for(let ly=0;ly<s;ly++)for(let lz=0;lz<s;lz++)for(let lx=0;lx<s;lx++){
+if(er){const ex=lx==0?-1:lx==s-1?1:0,ey=ly==0?-1:ly==s-1?1:0,ez=lz==0?-1:lz==s-1?1:0;
+let k=0;if(ex&&!sol(x+ex,y,z))k++;if(ey&&!sol(x,y+ey,z))k++;if(ez&&!sol(x,y,z+ez))k++;
+if(k>=3||(k==2&&H(x*s+lx,y*s+ly,z*s+lz,21)<rd))continue}
+o[((y*s+ly)*fz+(z*s+lz))*fx+x*s+lx]=m}}
+return o}
 function build(){
 if(grp){scene.remove(grp);grp.children.forEach(m=>m.geometry.dispose())}
 grp=new THREE.Group();glowMesh=null;
-const mk=k=>({p:[],n:[],c:[],i:[],w:[],k}),B={s:mk(3),g:mk(3),t:mk(4)};
-N0=[1e9,1e9,1e9];N1=[-1e9,-1e9,-1e9];let vox=0,faces=0;const HX=new Int32Array(sx),HY=new Int32Array(sy),HZ=new Int32Array(sz);const hasL=lightPass();
+const mk=k=>({p:[],n:[],c:[],i:[],w:[],k}),B={s:mk(3),g:mk(3),t:mk(4)},OL={p:[],i:[]};
+N0=[1e9,1e9,1e9];N1=[-1e9,-1e9,-1e9];let vox=0,faces=0;let HX,HY,HZ;const hasL=lightPass();
+// resolution multiplier: scene.scale (or ?scale=) subdivides every voxel into s^3 and meshes the finer grid in the original coordinate units
+const gB=G,sxB=sx,syB=sy,szB=sz;let SCL=Math.round(+(new URLSearchParams(location.search).get('scale')||UI.scale||curScene.scale||1))||1;SCL=Math.max(1,Math.min(4,SCL));
+while(SCL>1&&sxB*syB*szB*SCL**3>4e7){SCL--;warn('scale reduced to '+SCL+' to fit the voxel budget','SCALE_REDUCED','Use a smaller size or scale')}
+if(SCL>1){const rd=curScene.round!=null?Math.max(0,Math.min(1,+curScene.round)):[0,0,.4,.55,.8][SCL];G=upscale(gB,sxB,syB,szB,SCL,rd);sx=sxB*SCL;sy=syB*SCL;sz=szB*SCL}
+HX=new Int32Array(sx);HY=new Int32Array(sy);HZ=new Int32Array(sz);
 const wx=curScene.weather||{},wxS=Nv(wx.snow,0),wxM=Nv(wx.moss,0),TOP=new Int16Array(sx*sz).fill(-1);
 if(wxS>0)for(let i=0;i<G.length;i++)if(G[i]&&!mats[G[i]].t){const x=i%sx,z=F(i/sx)%sz,y=F(i/(sx*sz));if(y>TOP[z*sx+x])TOP[z*sx+x]=y}
 const S=(x,y,z)=>{const m=at(x,y,z);return m&&!mats[m].t?1:0};
-const LL=(c,a)=>{if(c[0]<0||c[1]<0||c[2]<0||c[0]>=sx||c[1]>=sy||c[2]>=sz)return;const i=(c[1]*sz+c[2])*sx+c[0],l=LV[i];if(l){const k=(l/14)**1.7*LS*.9,col=mats[LC[i]].c;a[0]+=col.r*k;a[1]+=col.g*k;a[2]+=col.b*k}};
+const LL=(c,a)=>{if(SCL>1)c=[F(c[0]/SCL),F(c[1]/SCL),F(c[2]/SCL)];if(c[0]<0||c[1]<0||c[2]<0||c[0]>=sxB||c[1]>=syB||c[2]>=szB)return;const i=(c[1]*szB+c[2])*sxB+c[0],l=LV[i];if(l){const k=(l/14)**1.7*LS*.9,col=mats[LC[i]].c;a[0]+=col.r*k;a[1]+=col.g*k;a[2]+=col.b*k}};
 for(let y=0;y<sy;y++)for(let z=0;z<sz;z++)for(let x=0;x<sx;x++){
 const m=G[(y*sz+z)*sx+x];if(!m)continue;
 vox++;const M=mats[m],b=M.g?B.g:M.t?B.t:B.s,vr=.93+H(x,y,z,1)*.14;if(!M.t){HX[x]++;HY[y]++;HZ[z]++}
@@ -990,20 +1008,30 @@ b.c.push(cr*f+lt[0]*(.3+.7*cr)+gw,cg*f+lt[1]*(.3+.7*cg)+gw,cb*f+lt[2]*(.3+.7*cb)
 if(b.k==4)b.c.push(M.t)}
 const fl=ao[0]+ao[2]>ao[1]+ao[3];
 const ix=sg>0?(fl?[0,1,2,0,2,3]:[1,2,3,1,3,0]):(fl?[0,2,1,0,3,2]:[1,3,2,1,0,3]);
-ix.forEach(i=>b.i.push(vi+i))}}
+ix.forEach(i=>b.i.push(vi+i));
+if(UI.outline&&!M.g&&!M.t){const wd=.055*SCL,lift=.004*SCL;
+for(const w of[u,v])for(let t=-1;t<=1;t+=2){const A=[x,y,z],Bq=[x,y,z];A[w]+=t;Bq[w]+=t;Bq[a]+=sg;const sA=S(A[0],A[1],A[2]),sB=S(Bq[0],Bq[1],Bq[2]);
+if(sB||(!sA&&!sB)){const o=w===u?v:u,k0=OL.p.length/3;
+for(const[s1,s2]of[[-.5,0],[.5,0],[.5,1],[-.5,1]]){const P=[x,y,z];P[a]+=sg*(.5+lift);P[w]+=t*(.5-wd*s2);P[o]+=s1;OL.p.push(P[0],P[1],P[2])}
+OL.i.push(k0,k0+1,k0+2,k0,k0+2,k0+3,k0,k0+2,k0+1,k0,k0+3,k0+2)}}}}}
+if(SCL>1){for(const k in B){const p=B[k].p;for(let i=0;i<p.length;i++)p[i]=(p[i]+.5)/SCL-.5}for(let i=0;i<OL.p.length;i++)OL.p[i]=(OL.p[i]+.5)/SCL-.5
+N0=N0.map(v=>F(v/SCL));N1=N1.map(v=>Math.ceil(v/SCL))}
 const defsM={s:windMat(),g:new THREE.MeshBasicMaterial({vertexColors:true}),t:new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false})};
 for(const key in B){const b=B[key];if(!b.p.length)continue;
 const g=new THREE.BufferGeometry();
 g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(b.c,b.k));g.setIndex(b.i);g.setAttribute('wd',new THREE.Float32BufferAttribute(b.w,1));
 const me=new THREE.Mesh(g,defsM[key]);me.castShadow=key!='t';me.receiveShadow=key!='g';if(key==='g')glowMesh=me;grp.add(me)}
+if(OL.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(OL.p,3));g.setIndex(OL.i);
+const me=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));me.userData.outline=true;grp.add(me)}
 scene.add(grp);
 PL.forEach(l=>scene.remove(l));PL=[];
 if(hasL){const cl=new Map();
 for(let i=0;i<G.length;i++){const m=G[i];if(m&&mats[m].g){const x=i%sx,z=F(i/sx)%sz,y=F(i/(sx*sz)),k=((x>>3)*64+(z>>3))*64+(y>>3),c=cl.get(k)||{n:0,x:0,y:0,z:0,r:0,g:0,b:0};c.n++;c.x+=x;c.y+=y;c.z+=z;c.r+=mats[m].c.r;c.g+=mats[m].c.g;c.b+=mats[m].c.b;cl.set(k,c)}}
 [...cl.values()].sort((a,b)=>b.n-a.n).slice(0,8).forEach((c,i)=>{const l=new THREE.PointLight(new THREE.Color(c.r/c.n,c.g/c.n,c.b/c.n),0,24,2);l.position.set(c.x/c.n,c.y/c.n+.5,c.z/c.n);l.userData={b:Math.min(7,2.5+c.n*.25),ph:i*1.7};scene.add(l);PL.push(l)})}
-{const pr=H=>{let t=0;for(const v of H)t+=v;if(!t)return[0,H.length];let c=0,lo=-1,hi=H.length;const a=t*.02,b=t*.98;for(let i=0;i<H.length;i++){c+=H[i];if(lo<0&&c>a)lo=i;if(c>=b){hi=i+1;break}}return[Math.max(0,lo),hi]};const px_=pr(HX),py_=pr(HY),pz_=pr(HZ);DN0=[px_[0],py_[0],pz_[0]];DN1=[px_[1],py_[1],pz_[1]]}
+{const pr=H=>{let t=0;for(const v of H)t+=v;if(!t)return[0,H.length];let c=0,lo=-1,hi=H.length;const a=t*.02,b=t*.98;for(let i=0;i<H.length;i++){c+=H[i];if(lo<0&&c>a)lo=i;if(c>=b){hi=i+1;break}}return[Math.max(0,lo),hi]};const px_=pr(HX),py_=pr(HY),pz_=pr(HZ);DN0=[px_[0],py_[0],pz_[0]];DN1=[px_[1],py_[1],pz_[1]];if(SCL>1){DN0=DN0.map(v=>F(v/SCL));DN1=DN1.map(v=>Math.ceil(v/SCL))}}
+if(SCL>1){G=gB;sx=sxB;sy=syB;sz=szB}
 if(!vox){N0=[0,0,0];N1=[sx,sy,sz];warn('scene is empty: no voxels were produced','EMPTY_SCENE','Check op coordinates and materials; air removes voxels')}
-document.getElementById('stat').textContent=vox+' voxels, '+faces+' faces, grid '+sx+'x'+sy+'x'+sz}
+document.getElementById('stat').textContent=vox+' voxels, '+faces+' faces, grid '+sx+'x'+sy+'x'+sz+(SCL>1?' @'+SCL+'x':'')}
 
 // ---- cinematic cutscenes: scene.cutscene={duration,shots:[{t,azimuth,elevation,distance,target,fov}]} or an automatic tour ----
 let CUT0=null;const cut={on:false,dur:20,keys:null,t0:0,rec:null,loop:false};
@@ -1326,6 +1354,10 @@ let dragN=0;addEventListener('dragenter',e=>{e.preventDefault();dragN++;$('drop'
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dragN=0;$('drop').style.display='none';setChip(null);readFile(e.dataTransfer.files[0])});
 $('rTime').oninput=e=>{curTime=+e.target.value;applyLook()};$('bSpin').onclick=()=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=1.5;syncSpin()};$('bCrit').onclick=()=>{const c=critique();paintWarn(['Score '+c.score+'/100'].concat(c.issues.map(i=>'- '+i.code+': '+i.msg+' -> '+i.fix)).concat(c.issues.length?[]:['No measurable problems.']),'Critique')};$('bPlay').onclick=()=>{playing=!playing;if(playing&&curTime==null)curTime=+$('rTime').value};
+const rebuild=()=>{if(!curScene)return;const t=controls.target.clone(),p=cam.position.clone();build();cam.position.copy(p);controls.target.copy(t);controls.update()};
+$('sRes').onchange=e=>{UI.scale=+e.target.value;rebuild();toast(UI.scale>1?'Resolution '+UI.scale+'×':'Standard resolution')};
+$('bOut').classList.toggle('on',UI.outline);$('bOut').setAttribute('aria-pressed',UI.outline);
+$('bOut').onclick=()=>{UI.outline=!UI.outline;$('bOut').classList.toggle('on',UI.outline);$('bOut').setAttribute('aria-pressed',UI.outline);rebuild()};
 $('bCut').onclick=()=>cut.on?cutStop():cutPlay();$('bRec').onclick=()=>{if(cut.on)cutStop();cutPlay(true)};
 ['pointerdown','wheel'].forEach(e=>renderer.domElement.addEventListener(e,()=>cutStop(),{passive:true}));addEventListener('keydown',e=>{if(e.key==='Escape')cutStop();else if(e.key==='v'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))cut.on?cutStop():cutPlay()});
 $('bShot').onclick=()=>{comp.render();const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='voxel-scene.png';a.click();toast('Screenshot saved')};
