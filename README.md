@@ -2,7 +2,9 @@
 
 **Describe a 3D world in one sentence, let an AI write it as a single JSON file, and watch it render in your browser.** Lighting, shadows, glow, weather and a day-night cycle come built in. No build step, no install. Just one HTML file.
 
-**[Try it live](https://reeyuki.github.io/voxelscript/)** · [Quick start](#quick-start) · [Have an AI write a scene](#have-an-ai-write-a-scene) · [Add your own scene](#add-your-own-scene)
+**[Try it live](https://reeyuki.github.io/voxelscript/)** · [Gallery](#gallery) · [Contribute](#contribute) · [Quick start](#quick-start) · [Have an AI write a scene](#have-an-ai-write-a-scene)
+
+> **Contributions welcome.** Add a scene made by *your* favourite model, sharpen [`SKILL.md`](SKILL.md), improve the engine, or just tell us which scene looks bad. See [Contribute](#contribute) and [CONTRIBUTING.md](CONTRIBUTING.md). Small PRs and rough issues are both fine.
 
 ## Gallery
 
@@ -193,6 +195,14 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 <!-- GALLERY:END -->
 
+## Contribute
+
+Voxelscript gets better when more models write more scenes and more people point at what breaks.
+
+- **Add a scene.** Run any model with `SKILL.md`, render it, add it to the gallery. Steps are in [Add your own scene](#add-your-own-scene) and [CONTRIBUTING.md](CONTRIBUTING.md). Always credit the model that wrote it.
+- **Improve `SKILL.md` or the engine.** If a model keeps making the same mistake, fix the instructions or add a warning/generator so the Issues panel catches it. Include a before/after scene.
+- **Report a bad scene or a bug.** [Open an issue](https://github.com/Reeyuki/voxelscript/issues/new) with the scene JSON (or gallery id), your browser, and a screenshot. "It looks wrong" with a screenshot is enough.
+
 ## Quick start
 
 ```bash
@@ -204,9 +214,13 @@ python3 -m http.server 8000
 
 The gallery needs a web server because it uses `fetch`. You can also drag any scene `.json` onto the page, use **Paste JSON** or **Open**, load one by URL (`voxel-engine.html?scene=scenes/gothic_castle.json`), or link to a gallery scene (`voxel-engine.html#gothic-castle`).
 
-Keys: `G` gallery, `S` spin, `P` screenshot, `C` critique, `?` help, `Esc` close.
+Keys: `G` show/hide gallery, `←` `→` previous/next scene, `S` spin (off by default), `P` screenshot, `C` critique, `?` help, `Esc` close.
 
-![Gallery drawer](docs/img/ui-gallery.png)
+![Voxelscript UI: scene title and model chip, look and time-of-day controls, filmstrip gallery](docs/img/ui-gallery.png)
+
+On a phone the same UI collapses to icons:
+
+<img src="docs/img/ui-mobile.png" alt="Mobile layout" width="260">
 
 ## Have an AI write a scene
 
