@@ -954,7 +954,26 @@ if(glowMesh)glowMesh.material.color.setScalar(1+FA*(.05*Math.sin(T*9)*Math.sin(T
 PL.forEach(l=>l.intensity=l.userData.b*LS*(1+FA*.15*Math.sin(T*8+l.userData.ph)*Math.sin(T*3.1+l.userData.ph*2)));
 if(pts){const u=pts.material.uniforms;u.t.value=T;u.sc.value=renderer.domElement.height/(2*Math.tan(cam.fov*Math.PI/360))}
 tilt.uniforms.res.value.set(renderer.domElement.width,renderer.domElement.height)}
-const UI={scale:0,outline:/^(1|true)$/.test(new URLSearchParams(location.search).get('outline')||'')};
+const UI={scale:0,outline:!/^(0|false|off)$/.test(new URLSearchParams(location.search).get('outline')||'1')};
+const OLU={pxw:{value:.001},wmin:{value:.035},wcap:{value:.3}};
+// Outline shader: wind-synced with foliage, screen-space minimum width (no sub-pixel flicker), distance fade by screen-door dither, depth pull to avoid z-fighting, fog-aware
+function outlineMat(){
+const m=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{tm:WT,wa:WA,pxw:OLU.pxw,wmin:OLU.wmin,wcap:OLU.wcap}]),fog:true,side:THREE.DoubleSide,
+vertexShader:`attribute float wd;attribute vec3 dir;uniform float tm,wa,pxw,wmin,wcap;varying float vA;
+#include <fog_pars_vertex>
+void main(){vec3 p=position;float wv=wd*.07*wa;
+p.x+=sin(tm*1.7+position.x*.8+position.z*.6)*wv;p.z+=cos(tm*1.3+position.z*.7+position.y*.5)*wv;p.y+=sin(tm*2.1+position.x+position.z)*wv*.4;
+float dist=-(modelViewMatrix*vec4(p,1.)).z;float w=clamp(dist*pxw,wmin,wcap);p+=dir*w;
+vec4 mvPosition=modelViewMatrix*vec4(p,1.);float d0=wcap/max(pxw,1e-6);vA=1.-smoothstep(d0,d0*1.7,dist);
+gl_Position=projectionMatrix*mvPosition;gl_Position.z-=gl_Position.w*3e-4;
+#include <fog_vertex>
+}`,
+fragmentShader:`varying float vA;
+#include <fog_pars_fragment>
+void main(){if(vA<.999){float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);if(d>vA)discard;}
+gl_FragColor=vec4(0.,0.,0.,1.);
+#include <fog_fragment>
+}`});return m}
 function upscale(g,X,Y,Z,s,rd){
 const fx=X*s,fy=Y*s,fz=Z*s,o=new Uint16Array(fx*fy*fz);
 const sol=(x,y,z)=>{if(x<0||y<0||z<0||x>=X||y>=Y||z>=Z)return 0;const m=g[(y*Z+z)*X+x];return m&&!mats[m].t?1:0};
@@ -968,9 +987,9 @@ if(k>=3||(k==2&&H(x*s+lx,y*s+ly,z*s+lz,21)<rd))continue}
 o[((y*s+ly)*fz+(z*s+lz))*fx+x*s+lx]=m}}
 return o}
 function build(){
-if(grp){scene.remove(grp);grp.children.forEach(m=>m.geometry.dispose())}
+if(grp){scene.remove(grp);grp.children.forEach(m=>{m.geometry.dispose();if(m.userData.outline)m.material.dispose()})}
 grp=new THREE.Group();glowMesh=null;
-const mk=k=>({p:[],n:[],c:[],i:[],w:[],k}),B={s:mk(3),g:mk(3),t:mk(4)},OL={p:[],i:[]};
+const mk=k=>({p:[],n:[],c:[],i:[],w:[],k}),B={s:mk(3),g:mk(3),t:mk(4)},OL={p:[],i:[],w:[],d:[]};
 N0=[1e9,1e9,1e9];N1=[-1e9,-1e9,-1e9];let vox=0,faces=0;let HX,HY,HZ;const hasL=lightPass();
 // resolution multiplier: scene.scale (or ?scale=) subdivides every voxel into s^3 and meshes the finer grid in the original coordinate units
 const gB=G,sxB=sx,syB=sy,szB=sz;let SCL=Math.round(+(new URLSearchParams(location.search).get('scale')||UI.scale||curScene.scale||1))||1;SCL=Math.max(1,Math.min(4,SCL));
@@ -1009,11 +1028,11 @@ if(b.k==4)b.c.push(M.t)}
 const fl=ao[0]+ao[2]>ao[1]+ao[3];
 const ix=sg>0?(fl?[0,1,2,0,2,3]:[1,2,3,1,3,0]):(fl?[0,2,1,0,3,2]:[1,3,2,1,0,3]);
 ix.forEach(i=>b.i.push(vi+i));
-if(UI.outline&&!M.g&&!M.t){const wd=.055*SCL,lift=.004*SCL;
+if(UI.outline&&!M.g&&!M.t){const lift=.004*SCL;
 for(const w of[u,v])for(let t=-1;t<=1;t+=2){const A=[x,y,z],Bq=[x,y,z];A[w]+=t;Bq[w]+=t;Bq[a]+=sg;const sA=S(A[0],A[1],A[2]),sB=S(Bq[0],Bq[1],Bq[2]);
 if(sB||(!sA&&!sB)){const o=w===u?v:u,k0=OL.p.length/3;
-for(const[s1,s2]of[[-.5,0],[.5,0],[.5,1],[-.5,1]]){const P=[x,y,z];P[a]+=sg*(.5+lift);P[w]+=t*(.5-wd*s2);P[o]+=s1;OL.p.push(P[0],P[1],P[2])}
-OL.i.push(k0,k0+1,k0+2,k0,k0+2,k0+3,k0,k0+2,k0+1,k0,k0+3,k0+2)}}}}}
+for(const[s1,s2]of[[-.5,0],[.5,0],[.5,1],[-.5,1]]){const P=[x,y,z];P[a]+=sg*(.5+lift);P[w]+=t*.5;P[o]+=s1;OL.p.push(P[0],P[1],P[2]);OL.w.push(WN[M.n]||0);const dv=[0,0,0];if(s2)dv[w]=-t;OL.d.push(dv[0],dv[1],dv[2])}
+OL.i.push(k0,k0+1,k0+2,k0,k0+2,k0+3)}}}}}
 if(SCL>1){for(const k in B){const p=B[k].p;for(let i=0;i<p.length;i++)p[i]=(p[i]+.5)/SCL-.5}for(let i=0;i<OL.p.length;i++)OL.p[i]=(OL.p[i]+.5)/SCL-.5
 N0=N0.map(v=>F(v/SCL));N1=N1.map(v=>Math.ceil(v/SCL))}
 const defsM={s:windMat(),g:new THREE.MeshBasicMaterial({vertexColors:true}),t:new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false})};
@@ -1021,8 +1040,9 @@ for(const key in B){const b=B[key];if(!b.p.length)continue;
 const g=new THREE.BufferGeometry();
 g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(b.c,b.k));g.setIndex(b.i);g.setAttribute('wd',new THREE.Float32BufferAttribute(b.w,1));
 const me=new THREE.Mesh(g,defsM[key]);me.castShadow=key!='t';me.receiveShadow=key!='g';if(key==='g')glowMesh=me;grp.add(me)}
-if(OL.i.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(OL.p,3));g.setIndex(OL.i);
-const me=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));me.userData.outline=true;grp.add(me)}
+if(OL.i.length){if(OL.p.length/3>6e6){warn('outlines skipped: too many edges for this scene/scale','OUTLINE_SKIPPED','Lower the resolution or turn outlines off')}else{
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(OL.p,3));g.setAttribute('wd',new THREE.Float32BufferAttribute(OL.w,1));g.setAttribute('dir',new THREE.Float32BufferAttribute(OL.d,3));g.setIndex(OL.i);OLU.wcap.value=.3/SCL;
+const me=new THREE.Mesh(g,outlineMat());me.userData.outline=true;me.frustumCulled=false;grp.add(me)}}
 scene.add(grp);
 PL.forEach(l=>scene.remove(l));PL=[];
 if(hasL){const cl=new Map();
@@ -1362,7 +1382,7 @@ $('bCut').onclick=()=>cut.on?cutStop():cutPlay();$('bRec').onclick=()=>{if(cut.o
 ['pointerdown','wheel'].forEach(e=>renderer.domElement.addEventListener(e,()=>cutStop(),{passive:true}));addEventListener('keydown',e=>{if(e.key==='Escape')cutStop();else if(e.key==='v'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))cut.on?cutStop():cutPlay()});
 $('bShot').onclick=()=>{comp.render();const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='voxel-scene.png';a.click();toast('Screenshot saved')};
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight)});
-(function loop(){requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;T=window.__T!=null?window.__T:TF!=null?+TF:T+dt;cutTick();if(playing){curTime=((curTime??12)+dt*.6)%24;$('rTime').value=curTime;applyLook()}syncSpin();tick();controls.update();dome.position.copy(cam.position);comp.render()})();
+(function loop(){requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;T=window.__T!=null?window.__T:TF!=null?+TF:T+dt;cutTick();OLU.pxw.value=1.3*2*Math.tan(cam.fov*Math.PI/360)/innerHeight;if(playing){curTime=((curTime??12)+dt*.6)%24;$('rTime').value=curTime;applyLook()}syncSpin();tick();controls.update();dome.position.copy(cam.position);comp.render()})();
 
 window.describe=()=>{
 const sym={},al='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let ni=0;
