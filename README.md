@@ -27,7 +27,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 [![Mars outpost](docs/img/mars-outpost.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mars-outpost)
 
-**Made by unknown** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mars-outpost) · [scene JSON](scenes/mars_base.json)
+**Made by GPT-6 Luna** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mars-outpost) · [scene JSON](scenes/mars_base.json)
 
 <details><summary>Prompt</summary>
 
@@ -89,7 +89,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 [![Medieval port](docs/img/medieval-port.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#medieval-port)
 
-**Made by Claude (version not recorded)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#medieval-port) · [scene JSON](scenes/medieval_port.json)
+**Made by Claude Sonnet 5.5** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#medieval-port) · [scene JSON](scenes/medieval_port.json)
 
 <details><summary>Prompt</summary>
 

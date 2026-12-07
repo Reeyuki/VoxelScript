@@ -13,7 +13,7 @@
   "title": "Mars outpost",
   "file": "scenes/mars_base.json",
   "thumb": "gallery/thumbs/mars-outpost.jpg",
-  "model": "unknown",
+  "model": "GPT-6 Luna",
   "provider": "",
   "prompt": "Mars surface outpost with habitat modules, landing pad, rover and boulders under a dusty sky."
  },
@@ -59,7 +59,7 @@
   "title": "Medieval port",
   "file": "scenes/medieval_port.json",
   "thumb": "gallery/thumbs/medieval-port.jpg",
-  "model": "Claude (version not recorded)",
+  "model": "Claude Sonnet 5.5",
   "provider": "Anthropic",
   "prompt": "Build a medieval port town at noon. Use style:medieval. Cobbled streets, half-timbered houses, market stalls with colored awnings, a stone quay, two ships and a few boats, a clock tower, a windmill on the hill. Use the building, ship and windmill generators. Under 120 ops."
  },
