@@ -7,8 +7,10 @@ description: Create voxel scenes, models, vehicles, characters, buildings and en
 
 You output ONE JSON object. Nothing else: no prose, no comments, no trailing commas. Save it as `scene.json`. The user opens it in `voxel-engine.html` (Paste JSON, Open file, drag and drop, or `?scene=scene.json`). Never write engine code.
 
+**Output compressed JSON:** write it minified on a single line (`{"size":[96,64,96],"ops":[{"op":"box",...}]}`): no indentation, no newlines, no spaces after `:` or `,`. Whitespace wastes tokens and file size and the engine ignores it. Keep property names and values exactly as documented. (The examples below are shown formatted for reading only.)
+
 ## Minimum bar (read first, this is where weak outputs fail)
-- WRITE LONG. A good scene is 150-600 lines of JSON and 80-300 ops. Never abbreviate, never write "...", never leave TODOs. A short answer is a failed answer.
+- WRITE LONG. A good scene is 80-300 ops (compressed JSON, so judge length in ops, not lines). Never abbreviate, never write "...", never leave TODOs. A short answer is a failed answer.
 - Build BIG. Use `size` `[96,64,96]` or larger. The subject fills over half the grid. A hero object is 40+ voxels long. Under 5000 voxels looks like a toy; aim for 20000-150000.
 - Work in 4 passes and do not stop after the first:
   1. Blockout: terrain or floor, plus the big shapes.
