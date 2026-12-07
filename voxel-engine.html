@@ -524,10 +524,11 @@ const src=f=>new Set([...f.toString().matchAll(/\bo\.([A-Za-z_]\w*)/g)].map(m=>m
 const F2={};
 for(const k in SH){const set=src(SH[k]);if(/SH\.box\(o\)/.test(SH[k].toString()))src(SH.box).forEach(f=>set.add(f));F2[k]=new Set([...COMMON,...SHAPE_COMMON,...set])}
 F2.box.add('crenels');
-const ex={scatter:'area count seed on items item of rotate scale avoid',repeat:'count step item ops',use:'name',group:'ops',terrain:'style seed base baseHeight height scale top mid water waterMat radius mats',water:'level',replace:'from to',voxels:'data',sprite:'rows legend depth plane',layers:'layers legend',define:'ops body',path:'points width edge mark depth flatten bed fill smooth',road:'points width edge mark depth flatten bed fill smooth',river:'points width edge mark depth flatten bed fill smooth',fill:'limit open',smooth:'from to passes remove fill',boolean:'ops a b with mode color',outline:'ops a color',hill:'r h to flat topMat',flatten:'r blend topMat',along:'points every item items face',bridge:'from to width rails supports arch railMat supportMat',lake:'r rx rz shape depth level edge bed',harbor:'boats depth'};
-for(const k in ex)F2[k]=new Set([...COMMON,...SHAPE_COMMON,...ex[k].split(' ')]);
-F2.fill.add('mat');
+const ex={scatter:'area count seed on items item of rotate scale avoid',repeat:'count step item ops',use:'name',group:'ops',terrain:'style seed base baseHeight height scale top mid water waterMat radius mats',water:'level',replace:'from to',voxels:'data',sprite:'rows legend depth plane',layers:'layers legend',define:'ops body',path:'points width edge mark depth flatten bed fill smooth',road:'points width edge mark depth flatten bed fill smooth',river:'points width edge mark depth flatten bed fill smooth',fill:'limit open',smooth:'from to passes remove fill',boolean:'ops a b with mode color',outline:'ops a color',hill:'r h to flat topMat',flatten:'r blend topMat',along:'points every item items face',bridge:'from to width rails supports arch railMat supportMat',lake:'r rx rz shape depth level edge bed',harbor:'boats depth dock level edge bed shape rx rz'};
+F2.fill=new Set();
 for(const g in GEN){const t=GEN[g].toString();if(/\.\.\.o\b|\bGEN\.\w+\(o\)/.test(t))continue;F2[g]=new Set([...COMMON,...SHAPE_COMMON,...src(GEN[g])])}
+for(const k in ex)F2[k]=new Set([...(F2[k]||[]),...COMMON,...SHAPE_COMMON,...ex[k].split(' ')]);
+F2.fill.add('mat');
 return FIELDS=F2}
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
 function checkFields(o,k){
@@ -747,7 +748,7 @@ if(k==='group'){runT(o.ops||[],s,o,d);return}
 if(k==='repeat'){
 const ar=Array.isArray(o.count),cn=ar?o.count.map(v=>Math.max(1,Math.min(200,v|0))):[Math.min(500,o.count|0||2),1,1],st=V(o.step,[1,0,0]),it=o.item?[o.item]:o.ops||[];
 const total=cn[0]*(cn[1]||1)*(cn[2]||1);
-if(total>1&&st.every(v=>!v))warn('repeat has count>1 but step is [0,0,0]; items will overlap','REPEAT_NO_STEP','Set "step" like [dx,dy,dz] or use different count');
+if(total>1&&st.every(v=>!v)&&!/\$[A-Za-z_]/.test(JSON.stringify(o.item||o.ops||'')))warn('repeat has count>1 but step is [0,0,0]; items will overlap','REPEAT_NO_STEP','Set "step" like [dx,dy,dz] or use different count');
 for(let i=0;i<cn[0];i++)for(let j=0;j<(cn[1]||1);j++)for(let l=0;l<(cn[2]||1);l++){
 const f=ar?[st[0]*i,st[1]*j,st[2]*l]:[st[0]*i,st[1]*i,st[2]*i];
 run(it.map(q=>subst(q,{...VARS,i,j,k:l,n:cn[0]})),xf(s,f,0,1),d+1)}return}

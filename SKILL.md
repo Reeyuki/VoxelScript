@@ -288,7 +288,7 @@ Rule of thumb for scale: a person-sized prop is 3 voxels, a door is 2 high, a ho
 - Do not hard-code heights from guesses. Either use `at:[x,z]`, or read the value off `TERRAIN_INFO` after the first load.
 
 ### Fields that do NOT exist (agents invent these)
-`harbor`: `dock` is ignored. `repeat` needs `step`. `terrain` takes `baseHeight`/`mats`, not `base`. Run `voxelDocs()` in the page console for the exact accepted fields of every op and generator; any other field is silently ignored with an UNKNOWN_FIELD warning.
+`skyscraper` takes `h` in voxels (default 30), `w`, `d`, `mat`, `window`; it has no `floors` (only `building` does). `harbor`: `dock:false` removes the dock; it also takes `boats`, `level`, `edge`, `bed`. `repeat` needs `step`, or `$i` expressions inside its item (e.g. `"at":["10+6*$i",0]"`). `terrain` takes `baseHeight`/`mats`, not `base`. `scene.schema.json` is strict and generated from the engine (`python3 tools/gen_schema.py`): an unknown top-level key, op name or op field is a schema error, so validate with it (`jsonschema`, or your editor) if you have no render loop. Use canonical op names (`cyl`, `box`, `sphere`), not aliases like `cylinder`. `voxelDocs()` in the page console lists the same fields.
 
 ### Lighting recipes (so scenes are not murky)
 - Dusk with glowing subject: `look` sunset, `time` ~18, **low fog**, add 6 to 10 `glow` materials (lava, windows, lanterns) and keep the sky colour clearly different from the subject colour. A red sky plus dark red rock plus red fog hides everything.

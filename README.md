@@ -20,7 +20,7 @@ It is static, so Pages works as is: Settings, Pages, deploy from the `main` bran
 
 ## Have an AI write a scene
 
-1. Give the agent [`SKILL.md`](SKILL.md) (instructions) and [`scene.schema.json`](scene.schema.json) (schema).
+1. Give the agent [`SKILL.md`](SKILL.md) (instructions) and [`scene.schema.json`](scene.schema.json) (strict schema, generated from the engine by `tools/gen_schema.py`).
 2. Ask for a scene: *"Build a gothic vampire island at night with a castle on a cliff, a graveyard, a lantern path and a harbor. Use style:gothic."*
 3. Save its JSON output and open it in the engine.
 
@@ -53,6 +53,12 @@ Scenes are listed in [`gallery/index.json`](gallery/index.json) with the model t
 | ![](docs/img/tropical-lagoon.png) **Tropical island village** | Claude Sonnet 5 (medium effort) | Build a tropical island village at golden hour. Use style:tropical. A turquoise lagoon, white sand beach, palm trees, stilt huts on a pier with lit windows, sailboats, a lighthouse on a rock, a campfire. Under 120 ops. |
 | ![](docs/img/volcano-island.png) **Volcano island** | Claude Sonnet 5.5 (medium effort) | Build an active volcano island at dusk. A tall volcano with a glowing crater and lava rivers into the sea, a village and harbor at the safe end, drifting ash and embers, dark water. Use the volcano generator and glow materials. Under 100 ops. (Murky: lava is hard to see.) |
 | ![](docs/img/medieval-port.png) **Medieval port** | Claude (version not recorded) | prompt not recorded |
+| ![](docs/img/forest.png) **Enchanted forest** | Claude Sonnet 5.5 (medium effort) | prompt not recorded |
+| ![](docs/img/ice-castle.png) **Fairytale ice castle** | Claude Sonnet 5.5 (medium effort) | prompt not recorded |
+| ![](docs/img/desert-canyon-sunset.png) **Desert canyon at sunset** | DeepSeek V4.1 Flash (max effort) | prompt not recorded |
+| ![](docs/img/space-station.png) **Space station** | Claude Sonnet 5.5 (medium effort) | prompt not recorded |
+| ![](docs/img/cyberpunk-city.png) **Cyberpunk city** | Claude Sonnet 5.5 (medium effort) | prompt not recorded |
+| ![](docs/img/desert-canyon.png) **Desert canyon** | Claude Sonnet 5.5 (medium effort) | prompt not recorded |
 
 To add your own: put the scene in `scenes/`, make a thumbnail, and add an entry:
 

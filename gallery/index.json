@@ -62,5 +62,59 @@
   "model": "Claude (version not recorded)",
   "provider": "Anthropic",
   "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "forest",
+  "title": "Enchanted forest",
+  "file": "scenes/forest.json",
+  "thumb": "gallery/thumbs/forest.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "ice-castle",
+  "title": "Fairytale ice castle",
+  "file": "scenes/ice_castle.json",
+  "thumb": "gallery/thumbs/ice-castle.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "desert-canyon-sunset",
+  "title": "Desert canyon at sunset",
+  "file": "scenes/desert_canyon_sunset.json",
+  "thumb": "gallery/thumbs/desert-canyon-sunset.jpg",
+  "model": "DeepSeek V4.1 Flash (max effort)",
+  "provider": "DeepSeek",
+  "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "space-station",
+  "title": "Space station",
+  "file": "scenes/space_station.json",
+  "thumb": "gallery/thumbs/space-station.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "cyberpunk-city",
+  "title": "Cyberpunk city",
+  "file": "scenes/cyberpunk_city.json",
+  "thumb": "gallery/thumbs/cyberpunk-city.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
+ },
+ {
+  "id": "desert-canyon",
+  "title": "Desert canyon",
+  "file": "scenes/desert_canyon.json",
+  "thumb": "gallery/thumbs/desert-canyon.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "(prompt not recorded)"
  }
 ]

@@ -1,0 +1,1546 @@
+{
+ "size": [
+  112,
+  64,
+  112
+ ],
+ "look": [
+  "sunset",
+  "night"
+ ],
+ "mix": 0.7,
+ "time": 19,
+ "autofix": true,
+ "camera": {
+  "mode": "orbit",
+  "azimuth": 12,
+  "elevation": 24,
+  "target": [
+   56,
+   12,
+   56
+  ]
+ },
+ "weather": {
+  "moss": 0.5
+ },
+ "light": {
+  "ambient": 1.15,
+  "sunIntensity": 0.5,
+  "fog": 0.012,
+  "exposure": 1.15,
+  "bloom": 1.3,
+  "glow": 1.8,
+  "stars": 1,
+  "particles": "fireflies",
+  "moonPhase": 0.85,
+  "clouds": 0.25,
+  "vignette": 0.4,
+  "saturation": 1.15,
+  "tint": [
+   0.97,
+   0.97,
+   1.08
+  ]
+ },
+ "prefabs": {
+  "ancient": [
+   {
+    "op": "cyl",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": [
+     9,
+     6
+    ],
+    "h": 30,
+    "hollow": true,
+    "mat": [
+     "bark",
+     "bark",
+     "wood"
+    ],
+    "noise": 0.05,
+    "seed": 3
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      6,
+      4,
+      0
+     ],
+     [
+      11,
+      1,
+      1
+     ],
+     [
+      16,
+      0,
+      2
+     ]
+    ],
+    "r": [
+     3,
+     1
+    ],
+    "mat": [
+     "bark",
+     "wood"
+    ],
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      0,
+      4,
+      6
+     ],
+     [
+      1,
+      1,
+      11
+     ],
+     [
+      2,
+      0,
+      16
+     ]
+    ],
+    "r": [
+     3,
+     1
+    ],
+    "mat": [
+     "bark",
+     "wood"
+    ]
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      9,
+      1,
+      9
+     ],
+     [
+      13,
+      0,
+      12
+     ]
+    ],
+    "r": [
+     3,
+     1
+    ],
+    "mat": [
+     "bark",
+     "wood"
+    ],
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      5,
+      4,
+      -5
+     ],
+     [
+      9,
+      1,
+      -9
+     ],
+     [
+      13,
+      0,
+      -12
+     ]
+    ],
+    "r": [
+     3,
+     1
+    ],
+    "mat": [
+     "bark",
+     "wood"
+    ],
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      4,
+      24,
+      0
+     ],
+     [
+      10,
+      28,
+      0
+     ],
+     [
+      16,
+      31,
+      0
+     ]
+    ],
+    "r": [
+     2,
+     1
+    ],
+    "mat": "bark",
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "tube",
+    "points": [
+     [
+      0,
+      24,
+      4
+     ],
+     [
+      0,
+      28,
+      -10
+     ],
+     [
+      0,
+      31,
+      -16
+     ]
+    ],
+    "r": [
+     2,
+     1
+    ],
+    "mat": "bark"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     34,
+     0
+    ],
+    "r": [
+     17,
+     8,
+     17
+    ],
+    "mat": [
+     "leaves",
+     "leaves",
+     "moss",
+     "#2f7a5a"
+    ],
+    "noise": 0.12,
+    "seed": 5
+   },
+   {
+    "op": "sphere",
+    "at": [
+     -11,
+     30,
+     3
+    ],
+    "r": [
+     9,
+     6,
+     9
+    ],
+    "mat": [
+     "leaves",
+     "moss"
+    ],
+    "noise": 0.1,
+    "seed": 6
+   },
+   {
+    "op": "sphere",
+    "at": [
+     11,
+     31,
+     -3
+    ],
+    "r": [
+     9,
+     6,
+     9
+    ],
+    "mat": [
+     "leaves",
+     "moss"
+    ],
+    "noise": 0.1,
+    "seed": 7
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     41,
+     0
+    ],
+    "r": [
+     10,
+     5,
+     10
+    ],
+    "mat": [
+     "leaves",
+     "leaves",
+     "#3a8a6a"
+    ],
+    "noise": 0.12,
+    "seed": 8
+   },
+   {
+    "op": "box",
+    "from": [
+     -2,
+     1,
+     7
+    ],
+    "to": [
+     2,
+     7,
+     10
+    ],
+    "mat": "air"
+   },
+   {
+    "op": "box",
+    "from": [
+     -2,
+     1,
+     8
+    ],
+    "to": [
+     2,
+     6,
+     8
+    ],
+    "mat": "plank"
+   },
+   {
+    "op": "box",
+    "from": [
+     -1,
+     3,
+     8
+    ],
+    "to": [
+     1,
+     5,
+     8
+    ],
+    "mat": "#ffcc66|g"
+   },
+   {
+    "op": "box",
+    "from": [
+     -3,
+     1,
+     8
+    ],
+    "to": [
+     -3,
+     8,
+     9
+    ],
+    "mat": "#4a2e16",
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "box",
+    "from": [
+     -3,
+     8,
+     8
+    ],
+    "to": [
+     3,
+     8,
+     9
+    ],
+    "mat": "#4a2e16"
+   },
+   {
+    "op": "box",
+    "from": [
+     -4,
+     0,
+     9
+    ],
+    "to": [
+     4,
+     0,
+     12
+    ],
+    "mat": [
+     "stone",
+     "stone",
+     "moss"
+    ]
+   },
+   {
+    "op": "box",
+    "from": [
+     -2,
+     1,
+     9
+    ],
+    "to": [
+     2,
+     1,
+     10
+    ],
+    "mat": "#ffcc66|g"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     3,
+     0
+    ],
+    "r": 2,
+    "mat": "#ffaa33|g"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     15,
+     7
+    ],
+    "r": 1,
+    "mat": "#ffdd88|g"
+   },
+   {
+    "op": "line",
+    "from": [
+     6,
+     0,
+     12
+    ],
+    "to": [
+     6,
+     5,
+     12
+    ],
+    "mat": "wood",
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "box",
+    "from": [
+     6,
+     6,
+     12
+    ],
+    "to": [
+     6,
+     7,
+     12
+    ],
+    "mat": "#ffcc66|g",
+    "mirror": "x",
+    "mirrorAt": 0
+   },
+   {
+    "op": "sphere",
+    "at": [
+     7,
+     12,
+     5
+    ],
+    "r": [
+     3,
+     1,
+     3
+    ],
+    "mat": "#66ffee|g"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     -6,
+     17,
+     6
+    ],
+    "r": [
+     3,
+     1,
+     3
+    ],
+    "mat": "#66ffee|g"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     8,
+     21,
+     -2
+    ],
+    "r": [
+     3,
+     1,
+     3
+    ],
+    "mat": "#b266ff|g"
+   }
+  ],
+  "shroom_a": [
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     19,
+     0
+    ],
+    "r": [
+     14,
+     8,
+     14
+    ],
+    "mat": [
+     "#3fd7ff|g",
+     "#3fd7ff|g",
+     "#2a7fff|g",
+     "#8affff|g"
+    ],
+    "noise": 0.04,
+    "seed": 2
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     15,
+     0
+    ],
+    "r": [
+     12,
+     5,
+     12
+    ],
+    "mat": "air"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     14,
+     0
+    ],
+    "r": [
+     8,
+     1,
+     8
+    ],
+    "mat": "#bffcff|g"
+   },
+   {
+    "op": "cyl",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": [
+     4,
+     3
+    ],
+    "h": 20,
+    "mat": [
+     "#e8dcc8",
+     "#d8c9ad",
+     "white"
+    ]
+   },
+   {
+    "op": "torus",
+    "at": [
+     0,
+     12,
+     0
+    ],
+    "R": 4,
+    "r": 1,
+    "axis": "y",
+    "mat": "white"
+   },
+   {
+    "op": "voxels",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "data": [
+     [
+      0,
+      27,
+      0,
+      "white"
+     ],
+     [
+      6,
+      26,
+      3,
+      "white"
+     ],
+     [
+      -6,
+      26,
+      3,
+      "white"
+     ],
+     [
+      3,
+      26,
+      -7,
+      "white"
+     ],
+     [
+      -5,
+      25,
+      -7,
+      "white"
+     ],
+     [
+      9,
+      25,
+      0,
+      "white"
+     ],
+     [
+      -9,
+      25,
+      -2,
+      "white"
+     ]
+    ]
+   }
+  ],
+  "shroom_b": [
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     11,
+     0
+    ],
+    "r": [
+     8,
+     5,
+     8
+    ],
+    "mat": [
+     "neon_pink",
+     "#ff66cc|g",
+     "#ff2e93|g"
+    ],
+    "noise": 0.04,
+    "seed": 4
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     9,
+     0
+    ],
+    "r": [
+     7,
+     3,
+     7
+    ],
+    "mat": "air"
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     8,
+     0
+    ],
+    "r": [
+     5,
+     1,
+     5
+    ],
+    "mat": "#ffd0ee|g"
+   },
+   {
+    "op": "cyl",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": [
+     3,
+     2
+    ],
+    "h": 12,
+    "mat": [
+     "#f3e5ee",
+     "white"
+    ]
+   },
+   {
+    "op": "voxels",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "data": [
+     [
+      0,
+      16,
+      0,
+      "white"
+     ],
+     [
+      4,
+      15,
+      0,
+      "white"
+     ],
+     [
+      -3,
+      15,
+      3,
+      "white"
+     ],
+     [
+      2,
+      15,
+      -5,
+      "white"
+     ]
+    ]
+   }
+  ],
+  "shroom_c": [
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     9,
+     0
+    ],
+    "r": [
+     6,
+     4,
+     6
+    ],
+    "mat": [
+     "#b266ff|g",
+     "neon_purple",
+     "#d9a0ff|g"
+    ],
+    "noise": 0.04,
+    "seed": 9
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     7,
+     0
+    ],
+    "r": [
+     5,
+     2,
+     5
+    ],
+    "mat": "air"
+   },
+   {
+    "op": "cyl",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": 2,
+    "h": 10,
+    "mat": [
+     "#efe6f5",
+     "white"
+    ]
+   }
+  ],
+  "shroom_s": [
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "r": [
+     3,
+     2,
+     3
+    ],
+    "mat": [
+     "neon_green",
+     "#ffff66|g",
+     "#88ff88|g"
+    ]
+   },
+   {
+    "op": "cyl",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": 1,
+    "h": 5,
+    "mat": "white"
+   }
+  ],
+  "bloom": [
+   {
+    "op": "line",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     4,
+     0
+    ],
+    "mat": "green"
+   },
+   {
+    "op": "box",
+    "from": [
+     -1,
+     3,
+     -1
+    ],
+    "to": [
+     1,
+     3,
+     1
+    ],
+    "mat": [
+     "green",
+     "moss"
+    ]
+   },
+   {
+    "op": "sphere",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "r": 1,
+    "mat": [
+     "#66ffff|g",
+     "neon_pink",
+     "#ffffff|g"
+    ]
+   }
+  ],
+  "flower_s": [
+   {
+    "op": "line",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     2,
+     0
+    ],
+    "mat": "green"
+   },
+   {
+    "op": "box",
+    "from": [
+     0,
+     3,
+     0
+    ],
+    "to": [
+     0,
+     3,
+     0
+    ],
+    "mat": [
+     "#ffe066|g",
+     "neon_pink",
+     "#66ffee|g",
+     "neon_blue"
+    ]
+   }
+  ],
+  "menhir": [
+   {
+    "op": "box",
+    "from": [
+     -2,
+     0,
+     -1
+    ],
+    "to": [
+     1,
+     5,
+     1
+    ],
+    "mat": [
+     "stone",
+     "stone",
+     "moss",
+     "moss"
+    ],
+    "noise": 0.08,
+    "seed": 1
+   },
+   {
+    "op": "box",
+    "from": [
+     -1,
+     6,
+     -1
+    ],
+    "to": [
+     0,
+     7,
+     1
+    ],
+    "mat": [
+     "stone",
+     "moss"
+    ]
+   },
+   {
+    "op": "voxels",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "data": [
+     [
+      -2,
+      3,
+      0,
+      "neon_blue"
+     ],
+     [
+      -2,
+      4,
+      0,
+      "neon_blue"
+     ],
+     [
+      1,
+      3,
+      0,
+      "neon_blue"
+     ],
+     [
+      1,
+      4,
+      0,
+      "neon_blue"
+     ],
+     [
+      0,
+      3,
+      1,
+      "neon_blue"
+     ],
+     [
+      -1,
+      3,
+      1,
+      "neon_blue"
+     ]
+    ]
+   }
+  ],
+  "altar": [
+   {
+    "op": "rbox",
+    "from": [
+     -3,
+     0,
+     -3
+    ],
+    "to": [
+     3,
+     2,
+     3
+    ],
+    "radius": 1,
+    "mat": [
+     "stone",
+     "marble",
+     "moss"
+    ]
+   },
+   {
+    "op": "torus",
+    "at": [
+     0,
+     3,
+     0
+    ],
+    "R": 2,
+    "r": 0.5,
+    "axis": "y",
+    "mat": "#88ddff|g"
+   },
+   {
+    "op": "pyramid",
+    "at": [
+     0,
+     3,
+     0
+    ],
+    "r": 2,
+    "h": 7,
+    "mat": "#7fe8ff|g"
+   }
+  ],
+  "lantern": [
+   {
+    "op": "line",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     5,
+     0
+    ],
+    "mat": "wood"
+   },
+   {
+    "op": "box",
+    "from": [
+     -1,
+     6,
+     -1
+    ],
+    "to": [
+     1,
+     7,
+     1
+    ],
+    "mat": "#ffcc66|g"
+   },
+   {
+    "op": "box",
+    "from": [
+     -1,
+     8,
+     -1
+    ],
+    "to": [
+     1,
+     8,
+     1
+    ],
+    "mat": "iron"
+   }
+  ]
+ },
+ "ops": [
+  {
+   "op": "terrain",
+   "style": "hills",
+   "seed": 11,
+   "baseHeight": 5,
+   "height": 5,
+   "mats": {
+    "top": "moss",
+    "mid": "dirt",
+    "bottom": "stone"
+   }
+  },
+  {
+   "op": "flatten",
+   "at": [
+    60,
+    66
+   ],
+   "r": 26,
+   "blend": 10,
+   "topMat": "moss"
+  },
+  {
+   "op": "hill",
+   "at": [
+    56,
+    28
+   ],
+   "r": 16,
+   "h": 3,
+   "flat": 10,
+   "topMat": "moss",
+   "mat": "dirt",
+   "noise": 0.1,
+   "seed": 2
+  },
+  {
+   "op": "flatten",
+   "at": [
+    36,
+    78
+   ],
+   "r": 15,
+   "blend": 6,
+   "topMat": "moss"
+  },
+  {
+   "op": "lake",
+   "at": [
+    36,
+    78
+   ],
+   "r": 11,
+   "depth": 3,
+   "edge": "sand",
+   "bed": "dirt"
+  },
+  {
+   "op": "path",
+   "points": [
+    [
+     56,
+     106
+    ],
+    [
+     56,
+     80
+    ],
+    [
+     56,
+     50
+    ],
+    [
+     56,
+     38
+    ]
+   ],
+   "width": 3,
+   "mat": [
+    "dirt",
+    "dirt",
+    "moss"
+   ],
+   "edge": "moss"
+  },
+  {
+   "op": "use",
+   "name": "ancient",
+   "at": [
+    56,
+    28
+   ]
+  },
+  {
+   "op": "repeat",
+   "count": 9,
+   "step": [
+    0,
+    0,
+    0
+   ],
+   "item": {
+    "op": "use",
+    "name": "menhir",
+    "at": [
+     "60+14*cos($i*2*PI/9)",
+     "66+14*sin($i*2*PI/9)"
+    ]
+   }
+  },
+  {
+   "op": "use",
+   "name": "altar",
+   "at": [
+    60,
+    66
+   ]
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     52,
+     100
+    ],
+    [
+     52,
+     44
+    ]
+   ],
+   "every": 12,
+   "item": "lantern"
+  },
+  {
+   "op": "along",
+   "points": [
+    [
+     60,
+     100
+    ],
+    [
+     60,
+     44
+    ]
+   ],
+   "every": 12,
+   "item": "lantern"
+  },
+  {
+   "op": "use",
+   "name": "shroom_a",
+   "at": [
+    20,
+    54
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_a",
+   "at": [
+    96,
+    70
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_b",
+   "at": [
+    80,
+    40
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_b",
+   "at": [
+    30,
+    40
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_b",
+   "at": [
+    88,
+    92
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_c",
+   "at": [
+    46,
+    46
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_c",
+   "at": [
+    72,
+    50
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_c",
+   "at": [
+    16,
+    86
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_c",
+   "at": [
+    96,
+    98
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_s",
+   "at": [
+    44,
+    34
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_s",
+   "at": [
+    68,
+    34
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_s",
+   "at": [
+    47,
+    39
+   ]
+  },
+  {
+   "op": "use",
+   "name": "shroom_s",
+   "at": [
+    65,
+    39
+   ]
+  },
+  {
+   "op": "scatter",
+   "count": 26,
+   "area": [
+    20,
+    30,
+    92,
+    100
+   ],
+   "items": [
+    "shroom_s",
+    "shroom_c"
+   ],
+   "seed": 21,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 14,
+   "area": [
+    26,
+    68,
+    46,
+    88
+   ],
+   "item": {
+    "op": "use",
+    "name": "bloom"
+   },
+   "seed": 22,
+   "on": "any"
+  },
+  {
+   "op": "scatter",
+   "count": 90,
+   "area": [
+    24,
+    36,
+    92,
+    102
+   ],
+   "item": {
+    "op": "use",
+    "name": "flower_s"
+   },
+   "seed": 23,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 12,
+   "area": [
+    20,
+    30,
+    92,
+    102
+   ],
+   "item": {
+    "op": "gen",
+    "type": "rock"
+   },
+   "seed": 24,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 14,
+   "area": [
+    2,
+    2,
+    110,
+    20
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "oak",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "pine",
+     "size": 2.2
+    }
+   ],
+   "seed": 31,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 12,
+   "area": [
+    2,
+    20,
+    20,
+    110
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "oak",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "pine",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "cherry",
+     "size": 2
+    }
+   ],
+   "seed": 32,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 12,
+   "area": [
+    92,
+    20,
+    110,
+    110
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "oak",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "pine",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "cherry",
+     "size": 2
+    }
+   ],
+   "seed": 33,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 6,
+   "area": [
+    22,
+    104,
+    90,
+    110
+   ],
+   "items": [
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "pine",
+     "size": 2.2
+    },
+    {
+     "op": "gen",
+     "type": "tree",
+     "style": "oak",
+     "size": 2
+    }
+   ],
+   "seed": 34,
+   "on": "moss"
+  },
+  {
+   "op": "scatter",
+   "count": 14,
+   "area": [
+    4,
+    4,
+    108,
+    108
+   ],
+   "item": {
+    "op": "gen",
+    "type": "cloud",
+    "size": 2,
+    "mat": "#9fb0ff|t.3",
+    "float": true
+   },
+   "seed": 41,
+   "on": "any"
+  }
+ ],
+ "meta": {
+  "title": "Enchanted forest",
+  "prompt": "(prompt not recorded)"
+ }
+}
