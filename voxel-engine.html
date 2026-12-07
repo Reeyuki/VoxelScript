@@ -139,7 +139,7 @@ snow:{top:'#9fb4c9',bot:'#f2f6fa',sun:'#f0f4ff',si:1.6,d:[.4,1,.5],hs:'#dfeaff',
 space:{top:'#000004',bot:'#04040f',sun:'#ffffff',si:3,d:[.7,.5,.4],hs:'#2a2a44',hg:'#000000',hi:.4,fog:0,ex:1,bl:.5,stars:1},
 desert:{top:'#4aa0e8',bot:'#ffe3b0',sun:'#fff0c8',si:2.8,d:[.3,.9,.7],hs:'#ffe6c0',hg:'#b07a40',hi:.8,fog:.008,ex:1,bl:.15},
 underwater:{top:'#0a3d66',bot:'#1a8aa8',sun:'#8fe0ff',si:1.2,d:[.2,1,.2],hs:'#4fb8d8',hg:'#0a2a40',hi:.8,fog:.03,ex:1,bl:.3}};
-const AL={ellipsoid:'sphere',ball:'sphere',cylinder:'cyl',fill:'box',cube:'box',cuboid:'box',prefab:'use',roundbox:'rbox',rounded:'rbox',capsule:'line',curve:'tube',dock:'harbor',pier:'harbor',flatten:'flatten',level:'flatten'};
+const AL={ellipsoid:'sphere',ball:'sphere',cylinder:'cyl',fill:'box',cube:'box',cuboid:'box',prefab:'use',roundbox:'rbox',rounded:'rbox',capsule:'line',curve:'tube',dock:'harbor',pier:'harbor',flatten:'flatten',level:'flatten',animal:'creature',critter:'creature',fauna:'creature'};
 const NUMP=['stone','dirt','grass','sand','wood','plank','brick','roof','red','orange','yellow','green','cyan','blue','purple','pink','white','gray','black','gold','metal','glass','leaves','water'];
 
 let px=64,py=48,pz=64,OX=0,OY=0,OZ=0,bmin=[0,0,0],bmax=[0,0,0],sx=64,sy=48,sz=64,G=new Uint16Array(1),mats=[null],byName={},pal={},defs={},W=[],seen=new Set(),clip=0,grp=null,lookName='noon',N0=[0,0,0],N1=[1,1,1],curScene={},DN0=[0,0,0],DN1=[1,1,1];
@@ -554,7 +554,7 @@ const src=f=>new Set([...f.toString().matchAll(/\bo\.([A-Za-z_]\w*)/g)].map(m=>m
 const F2={};
 for(const k in SH){const set=src(SH[k]);if(/SH\.box\(o\)/.test(SH[k].toString()))src(SH.box).forEach(f=>set.add(f));F2[k]=new Set([...COMMON,...SHAPE_COMMON,...set])}
 F2.box.add('crenels');
-const ex={scatter:'area count seed on items item of rotate scale avoid',repeat:'count step item ops',use:'name',group:'ops',terrain:'style seed base baseHeight height scale top mid water waterMat radius mats',water:'level',replace:'from to',voxels:'data',sprite:'rows legend depth plane',layers:'layers legend',define:'ops body',path:'points width edge mark depth flatten bed fill smooth',road:'points width edge mark depth flatten bed fill smooth',river:'points width edge mark depth flatten bed fill smooth',fill:'limit open',smooth:'from to passes remove fill',boolean:'ops a b with mode color',outline:'ops a color',hill:'r h to flat topMat',flatten:'r blend topMat',along:'points every item items face',bridge:'from to width rails supports arch railMat supportMat',lake:'r rx rz shape depth level edge bed',harbor:'boats depth dock level edge bed shape rx rz'};
+const ex={creature:'species type name at rot size anim seed count area range speed alt color colors parts gaitHz walkSpeed flapHz swishHz bob',scatter:'area count seed on items item of rotate scale avoid',repeat:'count step item ops',use:'name',group:'ops',terrain:'style seed base baseHeight height scale top mid water waterMat radius mats',water:'level',replace:'from to',voxels:'data',sprite:'rows legend depth plane',layers:'layers legend',define:'ops body',path:'points width edge mark depth flatten bed fill smooth',road:'points width edge mark depth flatten bed fill smooth',river:'points width edge mark depth flatten bed fill smooth',fill:'limit open',smooth:'from to passes remove fill',boolean:'ops a b with mode color',outline:'ops a color',hill:'r h to flat topMat',flatten:'r blend topMat',along:'points every item items face',bridge:'from to width rails supports arch railMat supportMat',lake:'r rx rz shape depth level edge bed',harbor:'boats depth dock level edge bed shape rx rz'};
 F2.fill=new Set();
 for(const g in GEN){const t=GEN[g].toString();if(/\.\.\.o\b|\bGEN\.\w+\(o\)/.test(t))continue;F2[g]=new Set([...COMMON,...SHAPE_COMMON,...src(GEN[g])])}
 for(const k in ex)F2[k]=new Set([...(F2[k]||[]),...COMMON,...SHAPE_COMMON,...ex[k].split(' ')]);
@@ -594,7 +594,7 @@ checkFields(o,k);
 if((k==='gen'||!!GEN[k])&&typeof o.size==='number'&&o.size>4){warn('gen "'+(o.type||o.name||k)+'": size '+o.size+' is a scale multiplier (1 = default), not voxels; clamped to 3','GEN_SIZE_LARGE','Use size 0.5..3, or scale. For exact dimensions use shape ops (box, cyl)');o={...o,size:3}}
 const isGen=k==='gen'||!!GEN[k],gname=k==='gen'?String(o.type||o.name||'').toLowerCase():k;
 let fnd=null;
-if(SH[k]||k==='use'||k==='group'||isGen){const r=snapOp(o);if(r){o=r.o;fnd=r.f}}
+if(SH[k]||k==='use'||k==='group'||k==='creature'||isGen){const r=snapOp(o);if(r){o=r.o;fnd=r.f}}
 const prop=k==='use'||k==='scatter'||k==='along'||isGen,fm=o.mode==='fill'||(o.mode===undefined&&DEF.mode==='fill'&&prop),fl=o.float===true||o.sky===true||FLOATG.has(gname);
 if(fm)fillMode++;if(fl)floatDepth++;
 try{exec0(o,sink,d)}finally{if(fm)fillMode--;if(fl)floatDepth--}
@@ -745,7 +745,7 @@ for(const[q,c]of pr){if(k>=3)break;const cur=Math.floor(q/65536),prev=q%65536,A=
   const tA=META[top[cur]]||A,tB=META[top[prev]]||B;
   if(c>=500&&c>=.7*WR[cur]){const pv=curOp;curOp=A.p;warn('op '+A.p+' ('+A.t+') replaced '+c+' voxels that op '+B.p+' ('+B.t+') had written.','OVERWRITE','Reorder the ops, or add "mode":"fill" so the later op only fills empty space');curOp=pv;k++}}}
 function paletteHint(sc){const P=sc.palette;if(!P||Array.isArray(P))return;for(const k in P){const n=k.toLowerCase().replace(/[\s-]+/g,'_');if(!PU.has(n))warn('HINT: palette entry "'+k+'" is defined but never used','PALETTE_UNUSED','Use "'+k+'" as a material name or delete it')}}
-window.voxelDocs=()=>{if(!FIELDS)buildFields();const ops={};for(const k in FIELDS)ops[k]=[...FIELDS[k]].sort();return{ops,generators:Object.keys(GEN),materials:Object.keys(MD).map(k=>({name:k,spec:MD[k]})),looks:Object.keys(LK),styles:Object.keys(STYLES),templates:Object.keys(TEMPLATES)}};
+window.voxelDocs=()=>{if(!FIELDS)buildFields();const ops={};for(const k in FIELDS)ops[k]=[...FIELDS[k]].sort();return{ops,creatures:{species:Object.keys(SPECIES),anims:Object.keys(CANIM),clocks:['gait','flap','swish','idle','graze'],partFields:['name','boxes','pivot','parent','mirror','base','anim'],animFields:['clock','rx','ry','rz','phase','frequency','rest']},generators:Object.keys(GEN),materials:Object.keys(MD).map(k=>({name:k,spec:MD[k]})),looks:Object.keys(LK),styles:Object.keys(STYLES),templates:Object.keys(TEMPLATES)}};
 function run(ops,s,d){
 if(!Array.isArray(ops)){warn('ops must be an array','OPS_NOT_ARRAY','Make "ops" a JSON array of op objects');return}
 if(d>8)return;
@@ -760,6 +760,7 @@ function exec0(o,sink,d){
 if(!o||typeof o!=='object')throw new Error('op must be an object');
 let k=String(o.op||o.type||'').toLowerCase();k=(k==='fill'&&o.at&&!o.from)?'fill':(AL[k]||k);
 if(k==='define'){defs[o.name]=o.ops||o.body||[];return}
+if(k==='creature'){creatureOp(o);return}
 let s=sink;
 if(o.mirror){const ma=o.mirrorAt,ct=[(px-1)/2,(py-1)/2,(pz-1)/2];for(const ax of String(o.mirror).toLowerCase()){const i='xyz'.indexOf(ax);if(i<0)continue;s=mir(s,ax,+((Array.isArray(ma)?ma[i]:ma)??ct[i]))}}
 if(SH[k]){let[lo,hi,t]=SH[k](o);if(Array.isArray(o.rotate))[lo,hi,t]=rotWrap(lo,hi,t,o.rotate,o.pivot?V(o.pivot):o.at&&!o.size?V(o.at):lo.map((v,i)=>(v+hi[i])/2));fill(s,o,lo,hi,t);if(k==='box'&&o.crenels)crenelsOp(o,s);return}
@@ -949,11 +950,185 @@ vertexShader:'attribute float r;uniform vec3 o,e,v;uniform float t,sz,sc,wa;vary
 fragmentShader:'varying float vr;uniform vec3 col;uniform float a,t,tw;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,.05,d)*a;if(tw>0.)k*=.5+.5*sin(t*3.+vr*60.);gl_FragColor=vec4(col,k);}'}));
 pts.frustumCulled=false;scene.add(pts)}
 function tick(){
-WT.value=T;dome.material.uniforms.t.value=T;
+WT.value=T;creaTick();dome.material.uniforms.t.value=T;
 if(glowMesh)glowMesh.material.color.setScalar(1+FA*(.05*Math.sin(T*9)*Math.sin(T*3.7)+.02*Math.sin(T*23)));
 PL.forEach(l=>l.intensity=l.userData.b*LS*(1+FA*.15*Math.sin(T*8+l.userData.ph)*Math.sin(T*3.1+l.userData.ph*2)));
 if(pts){const u=pts.material.uniforms;u.t.value=T;u.sc.value=renderer.domElement.height/(2*Math.tan(cam.fov*Math.PI/360))}
 tilt.uniforms.res.value.set(renderer.domElement.width,renderer.domElement.height)}
+// ---- Creatures: articulated, animated voxel animals. Not part of the voxel grid: each part is its own mesh, posed every frame from T ----
+// model space: 1 unit = 1 voxel at size 1, feet at y=0, forward = +z, x = lateral, centre at x=0,z=0
+const CPAL={b:'#a86f3c',l:'#e9d3a8',d:'#4a2f1a',a:'#241610',e:'#0c0c0c',h:'#d9c9a3',t:'#a86f3c'};
+const bx=(x0,y0,z0,x1,y1,z1,c)=>[Math.min(x0,x1),Math.min(y0,y1),Math.min(z0,z1),Math.max(x0,x1),Math.max(y0,y1),Math.max(z0,z1),c||'b'];
+const sy2=bs=>bs.flatMap(b=>[b,[-b[3],b[1],b[2],-b[0],b[4],b[5],b[6]]]);
+// quadruped generator (deer horse cow sheep pig wolf fox dog cat)
+function quad(P){
+const {bw,bh,bl,ll,lw=.8,hw,hh,hl,nh=1.6,nd=1.2,tl=1.4,tw=.6,tup=0,ear=[.5,.9],sn=.5,ws=0}=P,Y=ll,hx=bw/2-lw/2-.05,zf=bl/2-lw/2-.05,zb=-zf,top=Y+bh,pt=[];
+const body=[bx(-bw/2,Y,-bl/2,bw/2,top,bl/2,'b'),bx(-bw/2+.12,Y-.02,-bl/2+.3,bw/2-.12,Y+bh*.3,bl/2-.3,'l')];
+if(P.patch)P.patch.forEach(p=>body.push(bx(p[0],p[1]+Y,p[2],p[3],p[4]+Y,p[5],'d')));
+if(P.wool)body.push(bx(-bw/2-.2,Y+.2,-bl/2-.2,bw/2+.2,top+.3,bl/2+.2,'b'));
+if(P.udder)body.push(bx(-.5,Y-.5,-bl/2+1.1,.5,Y+.2,-bl/2+1.9,'u'));
+if(P.mane)body.push(bx(-.25,top,bl/2-.4,.25,top+.5,bl/2-nd-1,'d'));
+pt.push({name:'body',boxes:body,pivot:[0,Y+bh/2,0]});
+const nz=bl/2-.5,ny=Y+bh*.55,nw=Math.min(hw*.9,bw*.7),neck=[bx(-nw/2,ny,nz,nw/2,ny+nh*.6,nz+nd*.65,P.neckc||'b'),bx(-nw/2,ny+nh*.4,nz+nd*.35,nw/2,ny+nh,nz+nd,P.neckc||'b')];
+if(P.mane)neck.push(bx(-.22,ny+nh*.3,nz-.2,.22,ny+nh+.3,nz+nd*.5,'d'));
+pt.push({name:'neck',parent:'body',boxes:neck,pivot:[0,ny,nz],anim:[{clock:'graze',rx:P.gz||30},{clock:'gait',rx:3,phase:1}]});
+const hy=ny+nh-hh*.55,hz=nz+nd*.5,hb=[bx(-hw/2,hy,hz,hw/2,hy+hh,hz+hl*.55,P.headc||'b'),bx(-hw*.36,hy,hz+hl*.5,hw*.36,hy+hh*.65,hz+hl,P.snc||P.headc||'b'),bx(-hw*.26,hy+hh*.2,hz+hl-.05,hw*.26,hy+hh*.55,hz+hl+.2,'a'),
+...sy2([bx(hw/2,hy+hh*.55,hz+hl*.42,hw/2+.12,hy+hh*.9,hz+hl*.58,'e')])];
+if(!P.droop)hb.push(...sy2([bx(hw*.25,hy+hh,hz+.1,hw*.25+ear[0],hy+hh+ear[1],hz+.1+ear[0]*.9,P.earc||P.headc||'b')]));
+else hb.push(...sy2([bx(hw/2,hy+hh*.1,hz+.1,hw/2+.25,hy+hh*.9,hz+.1+.7,'d')]));
+if(P.antler)hb.push(...sy2([bx(hw*.25,hy+hh,hz+.3,hw*.25+.2,hy+hh+1.8,hz+.5,'h'),bx(hw*.25,hy+hh+1.0,hz+.3,hw*.25+.9,hy+hh+1.25,hz+.5,'h'),bx(hw*.25+.5,hy+hh+1.8,hz+.3,hw*.25+.8,hy+hh+2.5,hz+.5,'h')]));
+if(P.horn)hb.push(...sy2([bx(hw/2-.1,hy+hh*.8,hz+.2,hw/2+.55,hy+hh*.8+.35,hz+.5,'h'),bx(hw/2+.35,hy+hh*.8,hz+.2,hw/2+.65,hy+hh*.8+.9,hz+.5,'h')]));
+pt.push({name:'head',parent:'neck',boxes:hb,pivot:[0,hy+hh*.4,hz],anim:[{clock:'graze',rx:P.gh||45},{clock:'idle',rx:3,phase:2}]});
+const tp=top-.3,tb=[bx(-tw/2,tp-tw*.5,-bl/2-tl*(1-Math.abs(tup)),tw/2,tp+tw*.5,-bl/2+.1,'t')];
+if(tup)tb.push(bx(-tw/2,tp,-bl/2-tl*(1-Math.abs(tup))-tw,tw/2,tp+tl*tup,-bl/2-tl*(1-Math.abs(tup)),'t'));
+if(P.tipc)tb.push(bx(-tw/2-.02,tp-tw*.5,-bl/2-tl-.1,tw/2+.02,tp+tw*.5+(tup>0?tl*tup:0),-bl/2-tl*.7,P.tipc));
+pt.push({name:'tail',parent:'body',boxes:tb,pivot:[0,tp,-bl/2+.1],anim:[{clock:'idle',ry:P.tw2||14,frequency:2.2},{clock:'gait',ry:6,rx:P.tx||0}]});
+[['fl',hx,zf,0],['fr',-hx,zf,Math.PI],['bl',hx,zb,Math.PI],['br',-hx,zb,0]].forEach(([n,x,z,ph])=>{pt.push({name:n,parent:'body',boxes:[bx(x-lw/2,0,z-lw/2,x+lw/2,Y+.1,z+lw/2,P.legc||'b'),bx(x-lw/2-.02,0,z-lw/2-.02,x+lw/2+.02,Math.min(.7,Y*.3),z+lw/2+.02,'a')],pivot:[x,Y-.1,z],anim:[{clock:'gait',rx:P.sw||28,phase:ph}]})});
+return{parts:pt,pal:P.pal,gait:P.gf||1.1,speed:P.spd||2,bob:[.12,0],anim:P.anim||'walk',range:6,size:P.size||1,graze:!!P.gz0}}
+const SPECIES={
+deer:quad({bw:2.2,bh:2.3,bl:4.4,ll:3.2,lw:.7,hw:1.1,hh:1.2,hl:2,nh:2.3,nd:1.3,tl:.8,tup:0,antler:1,earc:'b',gf:1,spd:2.4,pal:{b:'#a86f3c',l:'#ead9b0',d:'#6a4424',h:'#d8c9a0',t:'#e9d3a8'},anim:'walk',gz0:1}),
+horse:quad({bw:2.2,bh:2.8,bl:5.4,ll:4.6,lw:.85,hw:1.3,hh:1.6,hl:2.8,nh:3.1,nd:1.8,tl:3.4,tw:.9,tup:-.8,mane:1,tw2:10,gf:.9,spd:3.6,pal:{b:'#8b4a2a',l:'#8b4a2a',d:'#1f140d',a:'#1a1410',t:'#1f140d',h:'#1f140d'},gz0:1,anim:'walk'}),
+cow:quad({bw:2.8,bh:3,bl:5,ll:2.6,lw:1,hw:1.8,hh:1.7,hl:2,nh:1.1,nd:1.3,tl:2.6,tw:.4,tup:-.9,horn:1,tipc:'d',patch:[[-1.45,.5,-1.5,-1.3,2.8,.8],[1.3,.8,.5,1.45,2.9,2.3],[-1.2,2.9,-2,.4,3.05,0],[-.4,2.9,.8,1.3,3.05,2]],udder:1,gf:.7,spd:1.3,gz:20,gh:40,pal:{b:'#f2efe8',l:'#e8dcd0',d:'#2b2420',a:'#d9a0a0',t:'#f2efe8',u:'#f0b6b0',h:'#e8e0c0'},gz0:1,anim:'idle',legc:'b',headc:'b',snc:'u'}),
+sheep:quad({bw:3,bh:2.8,bl:3.8,ll:2.1,lw:.6,hw:1.1,hh:1.2,hl:1.5,nh:.8,nd:.9,tl:.7,tw:.7,wool:1,droop:1,legc:'d',headc:'d',snc:'d',gf:1,spd:1.5,pal:{b:'#f1ede2',l:'#f1ede2',d:'#3a3430',a:'#201a18',t:'#f1ede2'},gz0:1,anim:'idle'}),
+pig:quad({bw:2.6,bh:2.4,bl:4,ll:1.6,lw:.8,hw:1.6,hh:1.5,hl:1.6,nh:.5,nd:.9,tl:.9,tw:.3,tup:.3,droop:1,snc:'u',gf:1.3,spd:1.6,pal:{b:'#eaa3a3',l:'#f2b9b5',d:'#d58585',a:'#a85a5a',t:'#eaa3a3',u:'#f2b9b5'},anim:'walk'}),
+wolf:quad({bw:1.7,bh:2,bl:3.8,ll:2.5,lw:.6,hw:1.3,hh:1.3,hl:2.1,nh:1,nd:1.1,tl:2.2,tw:.7,tup:-.5,ear:[.5,.8],sn:.5,gf:1.2,spd:3.4,pal:{b:'#6b7077',l:'#b9bcc0',d:'#3a3d42',a:'#15171a',t:'#585d64',h:'#6b7077'},gz:15,gh:30,anim:'walk'}),
+fox:quad({bw:1.4,bh:1.6,bl:3,ll:1.9,lw:.5,hw:1.1,hh:1.1,hl:1.8,nh:.8,nd:.9,tl:2.2,tw:.9,tup:.2,tipc:'l',ear:[.5,.9],gf:1.4,spd:3,pal:{b:'#d9641e',l:'#f6ead8',d:'#2a1a12',a:'#1a1210',t:'#d9641e',h:'#d9641e'},anim:'walk'}),
+dog:quad({bw:1.5,bh:1.7,bl:3,ll:2,lw:.55,hw:1.2,hh:1.2,hl:1.9,nh:1,nd:.9,tl:1.5,tw:.5,tup:.7,droop:1,tw2:30,gf:1.5,spd:3,pal:{b:'#c58f4e',l:'#ecd9b4',d:'#6b4724',a:'#1b130e',t:'#c58f4e'},anim:'walk'}),
+cat:quad({bw:1,bh:1.1,bl:2.5,ll:1.3,lw:.4,hw:.9,hh:.8,hl:1.1,nh:.6,nd:.6,tl:2.6,tw:.35,tup:.85,ear:[.4,.5],tw2:22,gf:1.8,spd:2,pal:{b:'#5a5f66',l:'#d8d8d8',d:'#2c2f33',a:'#e8a8a8',t:'#4a4f56'},anim:'idle'}),
+bird:{parts:[
+{name:'body',boxes:[bx(-.65,.2,-1.1,.65,1.3,1.1,'b'),bx(-.5,.1,-.9,.5,.5,.9,'l')],pivot:[0,.8,0]},
+{name:'head',parent:'body',boxes:[bx(-.45,1.1,.7,.45,1.95,1.5,'b'),bx(-.12,1.35,1.5,.12,1.65,2.15,'a'),...sy2([bx(.46,1.55,1.05,.52,1.75,1.2,'e')])],pivot:[0,1.2,.8],anim:[{clock:'idle',rx:8,frequency:2}]},
+{name:'tail',parent:'body',boxes:[bx(-.45,.5,-2.3,.45,.85,-1,'d')],pivot:[0,.7,-1],anim:[{clock:'flap',rx:12,phase:1},{clock:'idle',rx:4}]},
+{name:'wing',parent:'body',mirror:1,boxes:[bx(.6,.8,-.7,2.1,1.1,.7,'b'),bx(2.1,.8,-.5,3.3,1.05,.5,'d')],pivot:[.6,.95,0],anim:[{clock:'flap',rz:42,rest:[0,0,-78]}]},
+{name:'legL',parent:'body',boxes:[bx(.25,-.5,-.1,.4,.3,.1,'a')],pivot:[.3,.3,0],anim:[{clock:'gait',rx:35}]},
+{name:'legR',parent:'body',boxes:[bx(-.4,-.5,-.1,-.25,.3,.1,'a')],pivot:[-.3,.3,0],anim:[{clock:'gait',rx:35,phase:3.14}]}],
+pal:{b:'#7a5a3c',l:'#e8dcc4',d:'#3d2c1e',a:'#e0a030',e:'#080808'},gait:2.2,speed:5,flap:4.5,bob:[.05,.25],anim:'fly',range:8,alt:7,size:.7,y0:.5},
+fish:{parts:[
+{name:'body',boxes:[bx(-.45,.1,-.2,.45,1.5,1.5,'b'),bx(-.4,.1,.5,.4,.45,1.5,'l'),...sy2([bx(.46,.9,1,.5,1.2,1.25,'e')])],pivot:[0,.8,0]},
+{name:'rear',parent:'body',boxes:[bx(-.3,.25,-1.5,.3,1.3,-.2,'b')],pivot:[0,.8,-.2],anim:[{clock:'swish',ry:14}]},
+{name:'tailfin',parent:'rear',boxes:[bx(-.07,.05,-2.7,.07,1.7,-1.4,'a')],pivot:[0,.8,-1.5],anim:[{clock:'swish',ry:24,phase:.9}]},
+{name:'dorsal',parent:'body',boxes:[bx(-.06,1.5,-.6,.06,2.2,.5,'a')],pivot:[0,1.5,0]},
+{name:'fin',parent:'body',mirror:1,boxes:[bx(.45,.4,.1,1,.55,.7,'a')],pivot:[.45,.5,.3],anim:[{clock:'swish',rz:15}]}],
+pal:{b:'#e0702a',l:'#f4e2c0',a:'#f2a050',e:'#050505'},gait:1,speed:1.6,swish:2.6,bob:[0,0],anim:'swim',range:5,alt:2,size:.9,y0:0},
+bat:{parts:[
+{name:'body',boxes:[bx(-.4,0,-.5,.4,1,.5,'b')],pivot:[0,.5,0]},
+{name:'head',parent:'body',boxes:[bx(-.35,.8,.2,.35,1.4,.8,'b'),...sy2([bx(.1,1.4,.3,.3,1.9,.45,'b'),bx(.12,1,.8,.2,1.15,.86,'a')])],pivot:[0,.9,.3]},
+{name:'wing',parent:'body',mirror:1,boxes:[bx(.35,.4,-.5,1.8,.55,.6,'d'),bx(1.8,.3,-.9,3.2,.45,.2,'d'),bx(3.2,.2,-.6,4,.35,-.1,'d')],pivot:[.35,.5,0],anim:[{clock:'flap',rz:50,rest:[0,0,-75]},{clock:'flap',ry:10,phase:.5}]}],
+pal:{b:'#2e2438',d:'#1c1626',a:'#a03040'},gait:1,speed:6,flap:5.5,bob:[0,.4],anim:'fly',range:8,alt:10,size:.7,y0:.2},
+butterfly:{parts:[
+{name:'body',boxes:[bx(-.1,0,-.6,.1,.25,.6,'d')],pivot:[0,.1,0]},
+{name:'wing',parent:'body',mirror:1,boxes:[bx(.1,.1,-.2,1.4,.14,.9,'b'),bx(.1,.1,-.9,1,.14,-.2,'b'),bx(.5,.15,.1,.9,.17,.5,'a')],pivot:[.1,.12,0],anim:[{clock:'flap',rz:62,rest:[0,0,-85]}]}],
+pal:{b:'#f0a030',a:'#fff3c8',d:'#2a1a10'},gait:1,speed:1.6,flap:9,bob:[0,.3],anim:'hover',range:3,alt:2.5,size:.6,y0:0}};
+SPECIES.hawk=SPECIES.bird;SPECIES.duck=SPECIES.bird;SPECIES.seagull=SPECIES.bird;SPECIES.puppy=SPECIES.dog;SPECIES.kitten=SPECIES.cat;
+const CPAL2={ // per-species colour overrides for aliases
+hawk:{b:'#5a4632',l:'#e8e0d0',d:'#2a2018',a:'#e8c040'},duck:{b:'#7a6a40',l:'#f0f0e8',d:'#2f5a3a',a:'#f0a020'},seagull:{b:'#f2f2f2',l:'#ffffff',d:'#8e969c',a:'#f0b020'},puppy:null,kitten:{b:'#d9b890',l:'#f3e8d8',d:'#8a6a4a',a:'#e8a8a8',t:'#d9b890'}};
+const CANIM={ // anim: movement and which clocks run (amplitude multipliers)
+idle:{mv:0,g:{idle:1}},sway:{mv:0,g:{idle:1.6}},graze:{mv:0,g:{idle:1,graze:1}},
+walk:{mv:1,sp:1,g:{gait:1,idle:.5,graze:.0}},run:{mv:1,sp:2.4,fq:1.8,g:{gait:1.15,idle:.3}},
+wander:{mv:1,sp:1,g:{gait:1,idle:.5}},
+fly:{mv:2,sp:1,g:{flap:1,gait:0,idle:.3}},glide:{mv:2,sp:.9,g:{flap:.08,idle:.3}},hover:{mv:3,sp:.5,g:{flap:1,idle:.3}},
+swim:{mv:1,sp:1,g:{swish:1,idle:.3}},perch:{mv:0,g:{idle:1,gait:0}}};
+CANIM.wander=CANIM.walk;
+let CRE=[],CUST={},CGRP=null,CMAT=null,CPEND=[];
+const cvec=(a,d)=>Array.isArray(a)&&a.length>=2&&a.every(v=>isFinite(+v))?a.map(Number):d;
+function cLookup(t){t=String(t||'').toLowerCase().replace(/[\s-]+/g,'_');return CUST[t]||SPECIES[t]||null}
+function waterAt(gx,gz){if(gx<0||gz<0||gx>=sx||gz>=sz)return-1;for(let y=sy-1;y>=0;y--){const m=G[(y*sz+gz)*sx+gx];if(m){const M=mats[m];if(M.t&&!/glass/.test(M.n))return y;return-1}}return-1}
+function creatureOp(o){
+const own=Array.isArray(o.parts)&&o.parts.length;let tn=String(o.type||o.species||o.name||'').toLowerCase().replace(/[\s-]+/g,'_');
+if(tn==='creature'||tn==='animal')tn=String(o.species||o.name||'').toLowerCase();
+if(own){ // define (and optionally place) a custom species
+if(o.name&&o.type!==undefined&&String(o.type).toLowerCase()!=='creature'&&!cLookup(o.name)){}
+const nm=String(o.name||o.type||('custom'+Object.keys(CUST).length)).toLowerCase().replace(/[\s-]+/g,'_');
+const ok=o.parts.filter(p=>p&&typeof p==='object'&&Array.isArray(p.boxes||p.voxels)&&(p.boxes||p.voxels).length);
+if(ok.length<o.parts.length)warn('creature "'+nm+'": '+(o.parts.length-ok.length)+' part(s) skipped: each part needs "boxes":[[x0,y0,z0,x1,y1,z1,"colour"],...]','CREATURE_PART','Give every part a "boxes" list');
+const seen2=new Set(),names=new Set(ok.map(p=>String(p.name||'')));
+ok.forEach(p=>{if(p.parent&&!names.has(String(p.parent)))warn('creature "'+nm+'": part "'+p.name+'" has unknown parent "'+p.parent+'"','CREATURE_PARENT','Use an existing part name as "parent", or omit it to attach to the root')});
+CUST[nm]={parts:ok.map(p=>({...p,boxes:(p.boxes||p.voxels).filter(b=>Array.isArray(b)&&b.length>=6).map(b=>bx(+b[0],+b[1],+b[2],+b[3],+b[4],+b[5],b[6]))})),pal:o.colors&&typeof o.colors==='object'?o.colors:{},gait:+o.gaitHz||1.1,speed:+o.walkSpeed||2,flap:+o.flapHz||4.5,swish:+o.swishHz||2.6,bob:cvec(o.bob,[.1,.2]),anim:o.anim||(o.at||o.area?'idle':'idle'),range:6,alt:+o.alt||0,size:1,y0:0};
+if(!o.at&&!o.area&&!(+o.count>0))return;tn=nm}
+const SP=cLookup(tn);
+if(!SP){const names=[...Object.keys(SPECIES),...Object.keys(CUST)];let best=null,bd=3;names.forEach(n=>{const d=lev(tn,n);if(d<bd){bd=d;best=n}});
+warn('creature: unknown species "'+tn+'"'+(best?' (did you mean "'+best+'"?)':''),'UNKNOWN_CREATURE',(best?'Use type "'+best+'". ':'')+'Species: '+Object.keys(SPECIES).join(', ')+'; or define your own with "parts"');return}
+let an=String(o.anim||SP.anim||'idle').toLowerCase();if(!CANIM[an]){warn('creature "'+tn+'": unknown anim "'+an+'"','UNKNOWN_ANIM','Use one of: '+Object.keys(CANIM).join(', '));an=SP.anim||'idle'}
+const n=Math.max(1,Math.min(60,+o.count|0||1));
+const pts=[];
+if(n===1){const a=cvec(o.at,null);if(!a){warn('creature "'+tn+'": needs "at":[x,z] (snaps to the ground) or [x,y,z]','CREATURE_NO_AT','Add "at":[x,z]');return}
+const x=a[0],z=a[a.length-1],y=a.length>2?a[1]:gl2(x,z)+1;if(a.length<3&&y<1&&gl2(x,z)<0)warn('creature "'+tn+'": there is no ground under x'+R(x)+' z'+R(z),'SNAP_NO_GROUND','Add terrain there or give an explicit [x,y,z]');pts.push([x,y,z])}
+else{const ar=cvec(o.area,null)||(cvec(o.at,null)?[o.at[0]-(+o.range||6),o.at[o.at.length-1]-(+o.range||6),o.at[0]+(+o.range||6),o.at[o.at.length-1]+(+o.range||6)]:[0,0,px-1,pz-1]),sd=o.seed|0,swim=an==='swim',fly=CANIM[an].mv>=2;
+for(let i=0;i<n*8&&pts.length<n;i++){const x=ar[0]+H(i,1,2,sd+5)*(ar[2]-ar[0]),z=ar[1]+H(i,3,4,sd+5)*(ar[3]-ar[1]),gx=R(x)+OX,gz=R(z)+OZ,w=waterAt(gx,gz)>=0,g=gl2(x,z);
+if(!fly&&g<0)continue;if(!swim&&!fly&&w)continue;if(swim&&!w)continue;pts.push([x,g+1,z])}
+if(pts.length<n)warn('creature "'+tn+'": placed '+pts.length+' of '+n+(swim?' (swim needs water)':'')+' in the area','CREATURE_SHORT','Widen "area" or move it onto '+(swim?'water':'land'))}
+for(let i=0;i<pts.length;i++){if(CRE.length>=200){warn('creature cap: at most 200 creatures per scene','CREATURE_CAP','Use fewer creatures');return}
+const p=pts[i],sdv=(o.seed|0)+i*13+CRE.length*7;
+CRE.push({sp:tn,SP,an,home:[p[0]+OX,p[1]+OY,p[2]+OZ],sd:sdv,rot:o.rot!=null?+o.rot:H(i,9,9,sdv)*360,size:Math.max(.25,Math.min(12,+o.size||1)),range:o.range!=null&&isFinite(+o.range)?+o.range:null,speed:+o.speed>0?+o.speed:1,alt:o.alt!=null?+o.alt:null,color:o.color,colors:o.colors,id:META[curId]?META[curId].p:''})}}
+function cColor(sp,key,SP,col,colors){
+const pal=SP.pal||{};let v=colors&&colors[key];if(v==null&&key==='b'&&typeof col==='string')v=col;if(v==null)v=pal[key];if(v==null)v=CPAL[key];if(v==null)v=key.length>1?key:CPAL.b;
+if(typeof v==='string'&&!/^(#|rgb|hsl)/i.test(v)){const m=mid(v);return mats[m].c.clone()}
+return new THREE.Color(v)}
+function partGeo(boxes,pv,cf,sd){
+const p=[],n=[],c=[],ix=[];
+const F6=[[1,0,0,[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],[-1,0,0,[[0,0,1],[0,1,1],[0,1,0],[0,0,0]]],[0,1,0,[[0,1,0],[0,1,1],[1,1,1],[1,1,0]]],[0,-1,0,[[0,0,1],[0,0,0],[1,0,0],[1,0,1]]],[0,0,1,[[1,0,1],[1,1,1],[0,1,1],[0,0,1]]],[0,0,-1,[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]]];
+boxes.forEach((b,bi)=>{const col=cf(b[6]),v=.95+H(bi,1,2,sd)*.1,sh=[1,.8,1.08,.6,.92,.7];
+F6.forEach((f,fi)=>{const vi=p.length/3;f[3].forEach(q=>{p.push((q[0]?b[3]:b[0])-pv[0],(q[1]?b[4]:b[1])-pv[1],(q[2]?b[5]:b[2])-pv[2]);n.push(f[0],f[1],f[2]);c.push(col.r*sh[fi]*v,col.g*sh[fi]*v,col.b*sh[fi]*v)});ix.push(vi,vi+1,vi+2,vi,vi+2,vi+3)})});
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);return g}
+function buildCreatures(){
+if(CGRP){scene.remove(CGRP);CGRP.traverse(m=>{if(m.geometry)m.geometry.dispose()})}
+CGRP=null;if(!CRE.length)return;
+CGRP=new THREE.Group();CMAT=CMAT||new THREE.MeshLambertMaterial({vertexColors:true});
+CRE.forEach(cr=>{const SP=cr.SP,al=CPAL2[cr.sp],spC={...SP,pal:{...(SP.pal||{}),...(al||{})}},root=new THREE.Group(),inner=new THREE.Group();root.add(inner);
+const clr=typeof cr.color==='string'?cr.color:null,cs=cr.colors&&typeof cr.colors==='object'?cr.colors:(cr.color&&typeof cr.color==='object'?cr.color:null);
+const cache={},cf=k=>cache[k]||(cache[k]=cColor(cr.sp,(k==null?'b':String(k)),spC,clr,cs));
+// butterflies / unspecified: per-creature hue
+if(cr.sp==='butterfly'&&!clr&&!(cs&&cs.b))cache.b=new THREE.Color().setHSL(H(cr.sd,1,2,3),.75,.58);
+const list=[];SP.parts.forEach(pd=>{const sides=pd.mirror?[1,-1]:[1];sides.forEach(sg=>list.push({pd,sg,nm:(pd.name||'part')+(sg<0?'_R':pd.mirror?'_L':'')}))});
+const byN={};
+list.forEach(L=>{const pd=L.pd,sg=L.sg,pv=cvec(pd.pivot,[0,0,0]);pv[1]=pv[1]??0;pv[2]=pv[2]??0;const P3=[pv[0]*sg,pv[1],pv[2]];
+const bxs=pd.boxes.map(b=>sg<0?[-b[3],b[1],b[2],-b[0],b[4],b[5],b[6]]:b);
+const g=new THREE.Group(),m=new THREE.Mesh(partGeo(bxs,P3,cf,cr.sd),CMAT);m.castShadow=true;m.receiveShadow=false;g.add(m);
+L.g=g;L.pv=P3;byN[L.nm]=L;
+const base=pd.base||[0,0,0];L.base=base.map(v=>(+v||0)*Math.PI/180);
+const ch=(Array.isArray(pd.anim)?pd.anim:pd.anim?[pd.anim]:[]).map(a=>({k:String(a.clock||a.k||'idle'),r:[(+a.rx||0)*Math.PI/180,(+a.ry||0)*Math.PI/180*sg,(+a.rz||0)*Math.PI/180*sg],ph:+a.phase||0,fq:+a.frequency||1,rs:Array.isArray(a.rest)?[(+a.rest[0]||0)*Math.PI/180,(+a.rest[1]||0)*Math.PI/180*sg,(+a.rest[2]||0)*Math.PI/180*sg]:null}));
+L.ch=ch});
+list.forEach(L=>{const sfx=L.sg<0?'_R':L.pd.mirror?'_L':'',pn=L.pd.parent?(byN[L.pd.parent+sfx]||byN[L.pd.parent]||byN[L.pd.parent+'_L']):null;
+if(pn){L.g.position.set(L.pv[0]-pn.pv[0],L.pv[1]-pn.pv[1],L.pv[2]-pn.pv[2]);pn.g.add(L.g)}else{L.g.position.set(L.pv[0],L.pv[1],L.pv[2]);inner.add(L.g)}});
+const sz=cr.size*(SP.size||1);root.scale.setScalar(sz);cr.root=root;cr.inner=inner;cr.list=list;cr.k=sz;cr.ys=NaN;cr.lt=NaN;
+// wander extents and checks
+const cfg=CANIM[cr.an],r0=cr.range!=null?cr.range:(cfg.mv===3?3:SP.range||6),r=cfg.mv?r0:0;cr.r=r;
+const gx=R(cr.home[0]),gz=R(cr.home[2]);
+if(cfg.mv===1&&cr.an!=='swim'&&r>0){let bad=0;for(let i=0;i<24;i++){const q=cpath(cr,i*.9,cfg);const gx2=R(q.x),gz2=R(q.z);if(waterAt(gx2,gz2)>=0||groundTop(gx2,gz2)<0)bad++}
+if(bad>3){const pv=curOp;curOp=cr.id;warn('creature "'+cr.sp+'" at x'+(cr.home[0]-OX)+' z'+(cr.home[2]-OZ)+': its walk range crosses water or empty ground','CREATURE_WANDER','Lower "range" or place it on a larger land area (it follows the ground height but not water edges)');curOp=pv}}
+if(cr.an==='swim'){const w=waterAt(gx,gz);if(w<0){const pv=curOp;curOp=cr.id;warn('swim creature "'+cr.sp+'" is not over water','CREATURE_NO_WATER','Place fish over water with at:[x,z]; they swim between the seabed and the surface');curOp=pv}else{cr.wy=w;cr.gy0=groundTop(gx,gz)}}
+CGRP.add(root)});
+scene.add(CGRP);creaTick(true)}
+// path: position and heading at progress u (animals walk in loops around home)
+function cpath(cr,u,cfg){const r=cr.r,s=cr.sd*.37,h=cr.home;
+if(!r||!cfg.mv)return{x:h[0],z:h[2],hd:cr.rot*Math.PI/180,roll:0};
+if(cfg.mv===2){const d=H(cr.sd,3,4,5)<.5?1:-1,th=d*u+s,x=h[0]+r*Math.cos(th),z=h[2]+r*Math.sin(th),vx=-d*Math.sin(th),vz=d*Math.cos(th);return{x,z,hd:Math.atan2(vx,vz),roll:d*.32}}
+const a=1,b=.78,p1=s,p2=s*1.7,x=h[0]+r*Math.sin(a*u+p1),z=h[2]+r*.85*Math.sin(b*u+p2),vx=r*a*Math.cos(a*u+p1),vz=r*.85*b*Math.cos(b*u+p2);return{x,z,hd:Math.atan2(vx,vz),roll:0}}
+function creaTick(force){
+if(!CGRP)return;
+for(const cr of CRE){const SP=cr.SP,cfg=CANIM[cr.an]||CANIM.idle,t=T+cr.sd*1.31;
+const spd=(SP.speed||2)*cr.speed*(cfg.sp||1)*cr.k,u=cr.r?t*spd/Math.max(1,cr.r)/(cfg.mv===2?1:.9):0,P=cpath(cr,u,cfg);
+let y=cr.home[1]-.5;const alt=cr.alt!=null?cr.alt:(cr.an==='swim'?(SP.alt||2):cfg.mv>=2?(SP.alt||6):0);
+if(cr.an==='swim'){const g0=cr.gy0!=null?cr.gy0+.5:y,wt=cr.wy!=null?cr.wy-.6:y+4;y=Math.max(g0+.4,Math.min(wt,g0+alt))+Math.sin(t*.7)*.25*cr.size}
+else if(cfg.mv>=2){y+=alt+Math.sin(t*.5)*.5*cr.k}
+else if(cfg.mv===1&&cr.r){const g=groundTop(R(P.x),R(P.z));if(g>=0)y=g+.5}
+if(!(Math.abs(T-cr.lt)<.5)||!isFinite(cr.ys))cr.ys=y;else cr.ys+=(y-cr.ys)*.35;cr.lt=T;y=cr.ys;
+const root=cr.root;root.position.set(P.x,y,P.z);
+const sw=(SP.gait||1)*(cfg.fq||1)*2*Math.PI,fl=(SP.flap||4.5)*2*Math.PI,wk=(SP.swish||2.6)*2*Math.PI;
+const mu=cfg.g,bob=SP.bob||[0,0];
+cr.inner.rotation.set(0,0,0);root.rotation.set(0,P.hd,P.roll||0);
+let by=0;if(mu.gait)by+=Math.abs(Math.sin(t*sw))*(bob[0]||0)*mu.gait;if(mu.flap)by+=Math.sin(t*fl)*(bob[1]||0)*mu.flap;
+cr.inner.position.y=by;
+const br=1+Math.sin(t*1.7+cr.sd)*.012*(mu.idle||0);cr.inner.scale.set(1,br,1);
+if(cr.an==='swim')cr.inner.rotation.y=Math.sin(t*wk)*.1;
+for(const L of cr.list){let rx=L.base[0],ry=L.base[1],rz=L.base[2];
+for(const c of L.ch){const m=mu[c.k]||0;let v;
+if(c.k==='graze')v=Math.min(1,Math.max(0,Math.sin(t*.45+cr.sd)*1.7));
+else{const w=(c.k==='gait'?sw:c.k==='flap'?fl:c.k==='swish'?wk:1.7)*c.fq;v=Math.sin(t*w+c.ph+(c.k==='idle'?cr.sd:0))}
+rx+=c.r[0]*m*v;ry+=c.r[1]*m*v;rz+=c.r[2]*m*v;
+if(c.rs){const w=1-Math.min(1,m);rx+=c.rs[0]*w;ry+=c.rs[1]*w;rz+=c.rs[2]*w}}
+L.g.rotation.set(rx,ry,rz)}}}
+window.voxelCreatures=()=>CRE.map(c=>({type:c.sp,anim:c.an,x:+c.root.position.x.toFixed(2),y:+c.root.position.y.toFixed(2),z:+c.root.position.z.toFixed(2),yaw:+c.root.rotation.y.toFixed(2),part0:c.list[c.list.length-1].g.rotation.x.toFixed(3)}));
 const UI={scale:0};
 function upscale(g,X,Y,Z,s,rd){
 const fx=X*s,fy=Y*s,fz=Z*s,o=new Uint16Array(fx*fy*fz);
@@ -1025,6 +1200,7 @@ for(let i=0;i<G.length;i++){const m=G[i];if(m&&mats[m].g){const x=i%sx,z=F(i/sx)
 {const pr=H=>{let t=0;for(const v of H)t+=v;if(!t)return[0,H.length];let c=0,lo=-1,hi=H.length;const a=t*.02,b=t*.98;for(let i=0;i<H.length;i++){c+=H[i];if(lo<0&&c>a)lo=i;if(c>=b){hi=i+1;break}}return[Math.max(0,lo),hi]};const px_=pr(HX),py_=pr(HY),pz_=pr(HZ);DN0=[px_[0],py_[0],pz_[0]];DN1=[px_[1],py_[1],pz_[1]];if(SCL>1){DN0=DN0.map(v=>F(v/SCL));DN1=DN1.map(v=>Math.ceil(v/SCL))}}
 if(SCL>1){G=gB;sx=sxB;sy=syB;sz=szB}
 if(!vox){N0=[0,0,0];N1=[sx,sy,sz];warn('scene is empty: no voxels were produced','EMPTY_SCENE','Check op coordinates and materials; air removes voxels')}
+buildCreatures();
 document.getElementById('stat').textContent=vox+' voxels, '+faces+' faces, grid '+sx+'x'+sy+'x'+sz+(SCL>1?' @'+SCL+'x':'')}
 
 // ---- cinematic cutscenes: scene.cutscene={duration,shots:[{t,azimuth,elevation,distance,target,fov}]} or an automatic tour ----
@@ -1315,7 +1491,7 @@ const bx=sx,by=sy,bz=sz;DECL=[bx,by,bz];
 DEF=sc.defaults&&typeof sc.defaults==='object'?sc.defaults:{};HASLAZY=/\b(ground|top)\s*\(/.test(typeof inp==='string'?inp:JSON.stringify(sc));
 const attempt=(X,Y,Z,a,b,c)=>{
 sx=X;sy=Y;sz=Z;OX=a;OY=b;OZ=c;px=X-a;py=Y-b;pz=Z-c;clip=0;bmin=[1e9,1e9,1e9];bmax=[-1e9,-1e9,-1e9];
-G=new Uint16Array(X*Y*Z);OWN=new Uint16Array(X*Y*Z);FLT=new Uint8Array(X*Y*Z);opSeq=0;curId=0;META=[null];WR.fill(0);OVR.fill(0);OVP.clear();floatDepth=0;fillMode=0;PU=new Set();TINFO=null;initMats();pal={};if(STYLE)Object.assign(pal,STYLE.pal);
+G=new Uint16Array(X*Y*Z);OWN=new Uint16Array(X*Y*Z);FLT=new Uint8Array(X*Y*Z);opSeq=0;curId=0;META=[null];CRE=[];CUST={};WR.fill(0);OVR.fill(0);OVP.clear();floatDepth=0;fillMode=0;PU=new Set();TINFO=null;initMats();pal={};if(STYLE)Object.assign(pal,STYLE.pal);
 const P=sc.palette;if(Array.isArray(P))P.forEach((v,k)=>pal[String(k+1)]=v);else for(const k in P||{})pal[k.toLowerCase().replace(/[\s-]+/g,'_')]=P[k];
 VARS=sc.var&&typeof sc.var==='object'?sc.var:sc.vars&&typeof sc.vars==='object'?sc.vars:{};
 defs={};for(const k in sc.prefabs||{})defs[k]=subst(sc.prefabs[k],VARS);
