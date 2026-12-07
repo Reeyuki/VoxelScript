@@ -2,11 +2,11 @@
 
 **Describe a 3D world in one sentence, let an AI write it as a single JSON file, and watch it render in your browser.** Lighting, shadows, glow, weather and a day-night cycle come built in. No build step, no install. Just one HTML file.
 
-[![Voxelscript cinematic tour](docs/hero.webp)](https://reeyuki.github.io/voxelscript/?cut=1)
+[![Voxelscript cinematic tour](docs/hero.webp)](https://reeyuki.github.io/VoxelScript/?cut=1)
 
 <sub>20-second tour of five scenes. [Full quality MP4](docs/hero.mp4) · every scene has a one-click cinematic: press **V** or the Cinema button, or open any link with `?cut=1`.</sub>
 
-**[Try it live](https://reeyuki.github.io/voxelscript/)** · [Gallery](#gallery) · [Contribute](#contribute) · [Quick start](#quick-start) · [Have an AI write a scene](#have-an-ai-write-a-scene)
+**[Try it live](https://reeyuki.github.io/VoxelScript/)** · [Gallery](#gallery) · [Contribute](#contribute) · [Quick start](#quick-start) · [Have an AI write a scene](#have-an-ai-write-a-scene)
 
 > **Contributions welcome.** Add a scene made by *your* favourite model, sharpen [`SKILL.md`](SKILL.md), improve the engine, or just tell us which scene looks bad. See [Contribute](#contribute) and [CONTRIBUTING.md](CONTRIBUTING.md). Small PRs and rough issues are both fine.
 
@@ -27,9 +27,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 <!-- GALLERY:START -->
 ### Gothic castle
 
-[![Gothic castle](docs/img/gothic-castle.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#gothic-castle)
+[![Gothic castle](docs/img/gothic-castle.png)](https://reeyuki.github.io/VoxelScript/#gothic-castle)
 
-**Made by Kimi K3.1 Pro** (NVIDIA NIM via opencode) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#gothic-castle) · [scene JSON](scenes/gothic_castle.json)
+**Made by Kimi K3.1 Pro** (NVIDIA NIM via opencode) · [open it live](https://reeyuki.github.io/VoxelScript/#gothic-castle) · [scene JSON](scenes/gothic_castle.json)
 
 <details><summary>Prompt</summary>
 
@@ -39,9 +39,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mars outpost
 
-[![Mars outpost](docs/img/mars-outpost.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mars-outpost)
+[![Mars outpost](docs/img/mars-outpost.png)](https://reeyuki.github.io/VoxelScript/#mars-outpost)
 
-**Made by GPT-6 Luna** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mars-outpost) · [scene JSON](scenes/mars_base.json)
+**Made by GPT-6 Luna** · [open it live](https://reeyuki.github.io/VoxelScript/#mars-outpost) · [scene JSON](scenes/mars_base.json)
 
 <details><summary>Prompt</summary>
 
@@ -51,9 +51,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Desert oasis
 
-[![Desert oasis](docs/img/desert-oasis.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-oasis)
+[![Desert oasis](docs/img/desert-oasis.png)](https://reeyuki.github.io/VoxelScript/#desert-oasis)
 
-**Made by Qwen4-35B-A3B (IQ2_XXS, local)** (llama.cpp, low thinking) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-oasis) · [scene JSON](scenes/desert_oasis.json)
+**Made by Qwen4-35B-A3B (IQ2_XXS, local)** (llama.cpp, low thinking) · [open it live](https://reeyuki.github.io/VoxelScript/#desert-oasis) · [scene JSON](scenes/desert_oasis.json)
 
 <details><summary>Prompt</summary>
 
@@ -63,9 +63,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Japanese mountain shrine
 
-[![Japanese mountain shrine](docs/img/japanese-shrine.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-shrine)
+[![Japanese mountain shrine](docs/img/japanese-shrine.png)](https://reeyuki.github.io/VoxelScript/#japanese-shrine)
 
-**Made by Claude Sonnet 5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-shrine) · [scene JSON](scenes/japanese_shrine.json)
+**Made by Claude Sonnet 5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#japanese-shrine) · [scene JSON](scenes/japanese_shrine.json)
 
 <details><summary>Prompt</summary>
 
@@ -75,9 +75,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Tropical island village
 
-[![Tropical island village](docs/img/tropical-lagoon.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#tropical-lagoon)
+[![Tropical island village](docs/img/tropical-lagoon.png)](https://reeyuki.github.io/VoxelScript/#tropical-lagoon)
 
-**Made by Claude Sonnet 5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#tropical-lagoon) · [scene JSON](scenes/tropical_lagoon.json)
+**Made by Claude Sonnet 5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#tropical-lagoon) · [scene JSON](scenes/tropical_lagoon.json)
 
 <details><summary>Prompt</summary>
 
@@ -87,9 +87,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Volcano island
 
-[![Volcano island](docs/img/volcano-island.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#volcano-island)
+[![Volcano island](docs/img/volcano-island.png)](https://reeyuki.github.io/VoxelScript/#volcano-island)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#volcano-island) · [scene JSON](scenes/volcano_island.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#volcano-island) · [scene JSON](scenes/volcano_island.json)
 
 <details><summary>Prompt</summary>
 
@@ -101,9 +101,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Medieval port
 
-[![Medieval port](docs/img/medieval-port.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#medieval-port)
+[![Medieval port](docs/img/medieval-port.png)](https://reeyuki.github.io/VoxelScript/#medieval-port)
 
-**Made by Claude Sonnet 5.5** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#medieval-port) · [scene JSON](scenes/medieval_port.json)
+**Made by Claude Sonnet 5.5** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#medieval-port) · [scene JSON](scenes/medieval_port.json)
 
 <details><summary>Prompt</summary>
 
@@ -113,9 +113,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Enchanted forest
 
-[![Enchanted forest](docs/img/forest.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#forest)
+[![Enchanted forest](docs/img/forest.png)](https://reeyuki.github.io/VoxelScript/#forest)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#forest) · [scene JSON](scenes/forest.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#forest) · [scene JSON](scenes/forest.json)
 
 <details><summary>Prompt</summary>
 
@@ -125,9 +125,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Fairytale ice castle
 
-[![Fairytale ice castle](docs/img/ice-castle.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#ice-castle)
+[![Fairytale ice castle](docs/img/ice-castle.png)](https://reeyuki.github.io/VoxelScript/#ice-castle)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#ice-castle) · [scene JSON](scenes/ice_castle.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#ice-castle) · [scene JSON](scenes/ice_castle.json)
 
 <details><summary>Prompt</summary>
 
@@ -137,9 +137,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Desert canyon at sunset
 
-[![Desert canyon at sunset](docs/img/desert-canyon-sunset.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-canyon-sunset)
+[![Desert canyon at sunset](docs/img/desert-canyon-sunset.png)](https://reeyuki.github.io/VoxelScript/#desert-canyon-sunset)
 
-**Made by DeepSeek V4.1 Flash (max effort)** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-canyon-sunset) · [scene JSON](scenes/desert_canyon_sunset.json)
+**Made by DeepSeek V4.1 Flash (max effort)** · [open it live](https://reeyuki.github.io/VoxelScript/#desert-canyon-sunset) · [scene JSON](scenes/desert_canyon_sunset.json)
 
 <details><summary>Prompt</summary>
 
@@ -149,9 +149,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Space station
 
-[![Space station](docs/img/space-station.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#space-station)
+[![Space station](docs/img/space-station.png)](https://reeyuki.github.io/VoxelScript/#space-station)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#space-station) · [scene JSON](scenes/space_station.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#space-station) · [scene JSON](scenes/space_station.json)
 
 <details><summary>Prompt</summary>
 
@@ -161,9 +161,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Cyberpunk city
 
-[![Cyberpunk city](docs/img/cyberpunk-city.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#cyberpunk-city)
+[![Cyberpunk city](docs/img/cyberpunk-city.png)](https://reeyuki.github.io/VoxelScript/#cyberpunk-city)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#cyberpunk-city) · [scene JSON](scenes/cyberpunk_city.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#cyberpunk-city) · [scene JSON](scenes/cyberpunk_city.json)
 
 <details><summary>Prompt</summary>
 
@@ -173,9 +173,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Desert canyon
 
-[![Desert canyon](docs/img/desert-canyon.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-canyon)
+[![Desert canyon](docs/img/desert-canyon.png)](https://reeyuki.github.io/VoxelScript/#desert-canyon)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#desert-canyon) · [scene JSON](scenes/desert_canyon.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#desert-canyon) · [scene JSON](scenes/desert_canyon.json)
 
 <details><summary>Prompt</summary>
 
@@ -185,9 +185,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Steampunk airship dock
 
-[![Steampunk airship dock](docs/img/steampunk-dock.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#steampunk-dock)
+[![Steampunk airship dock](docs/img/steampunk-dock.png)](https://reeyuki.github.io/VoxelScript/#steampunk-dock)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#steampunk-dock) · [scene JSON](scenes/steampunk_dock.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#steampunk-dock) · [scene JSON](scenes/steampunk_dock.json)
 
 <details><summary>Prompt</summary>
 
@@ -197,9 +197,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Balloon house
 
-[![Balloon house](docs/img/balloon-house.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#balloon-house)
+[![Balloon house](docs/img/balloon-house.png)](https://reeyuki.github.io/VoxelScript/#balloon-house)
 
-**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#balloon-house) · [scene JSON](scenes/balloon_house.json)
+**Made by Claude Sonnet 5.5 (medium effort)** (Anthropic) · [open it live](https://reeyuki.github.io/VoxelScript/#balloon-house) · [scene JSON](scenes/balloon_house.json)
 
 <details><summary>Prompt</summary>
 
@@ -209,9 +209,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Viking fjord village
 
-[![Viking fjord village](gallery/thumbs/viking-fjord.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#viking-fjord)
+[![Viking fjord village](gallery/thumbs/viking-fjord.jpg)](https://reeyuki.github.io/VoxelScript/#viking-fjord)
 
-**Made by Claude Sonnet 5.5** (Claude (JS scene, converted)) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#viking-fjord) · [scene JSON](scenes/viking_fjord.json)
+**Made by Claude Sonnet 5.5** (Claude (JS scene, converted)) · [open it live](https://reeyuki.github.io/VoxelScript/#viking-fjord) · [scene JSON](scenes/viking_fjord.json)
 
 <details><summary>Prompt</summary>
 
@@ -221,9 +221,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (GPT-6 Luna)
 
-[![Mayan ziggurat (GPT-6 Luna)](docs/img/mayan-luna.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-luna)
+[![Mayan ziggurat (GPT-6 Luna)](docs/img/mayan-luna.png)](https://reeyuki.github.io/VoxelScript/#mayan-luna)
 
-**Made by GPT-6 Luna Max** (Arena AI) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-luna) · [scene JSON](scenes/mayan_luna.json)
+**Made by GPT-6 Luna Max** (Arena AI) · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-luna) · [scene JSON](scenes/mayan_luna.json)
 
 <details><summary>Prompt</summary>
 
@@ -233,9 +233,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (Qwen4 Max)
 
-[![Mayan ziggurat (Qwen4 Max)](gallery/thumbs/mayan-qwen.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-qwen)
+[![Mayan ziggurat (Qwen4 Max)](gallery/thumbs/mayan-qwen.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-qwen)
 
-**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-qwen) · [scene JSON](scenes/mayan_qwen.json)
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-qwen) · [scene JSON](scenes/mayan_qwen.json)
 
 <details><summary>Prompt</summary>
 
@@ -245,9 +245,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (MiMo v2.6 Pro)
 
-[![Mayan ziggurat (MiMo v2.6 Pro)](gallery/thumbs/mayan-mimo.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-mimo)
+[![Mayan ziggurat (MiMo v2.6 Pro)](gallery/thumbs/mayan-mimo.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-mimo)
 
-**Made by MiMo v2.6 Pro** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-mimo) · [scene JSON](scenes/mayan_mimo.json)
+**Made by MiMo v2.6 Pro** · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-mimo) · [scene JSON](scenes/mayan_mimo.json)
 
 <details><summary>Prompt</summary>
 
@@ -257,9 +257,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (DeepSeek)
 
-[![Mayan ziggurat (DeepSeek)](gallery/thumbs/mayan-deepseek.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-deepseek)
+[![Mayan ziggurat (DeepSeek)](gallery/thumbs/mayan-deepseek.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-deepseek)
 
-**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-deepseek) · [scene JSON](scenes/mayan_deepseek.json)
+**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-deepseek) · [scene JSON](scenes/mayan_deepseek.json)
 
 <details><summary>Prompt</summary>
 
@@ -269,9 +269,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Wizard study cutaway
 
-[![Wizard study cutaway](docs/img/wizard-study.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#wizard-study)
+[![Wizard study cutaway](docs/img/wizard-study.png)](https://reeyuki.github.io/VoxelScript/#wizard-study)
 
-**Made by Claude Sonnet 5.5 High** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#wizard-study) · [scene JSON](scenes/wizard_study.json)
+**Made by Claude Sonnet 5.5 High** · [open it live](https://reeyuki.github.io/VoxelScript/#wizard-study) · [scene JSON](scenes/wizard_study.json)
 
 <details><summary>Prompt</summary>
 
@@ -281,9 +281,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Overgrown city street
 
-[![Overgrown city street](gallery/thumbs/overgrown-city.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#overgrown-city)
+[![Overgrown city street](gallery/thumbs/overgrown-city.jpg)](https://reeyuki.github.io/VoxelScript/#overgrown-city)
 
-**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#overgrown-city) · [scene JSON](scenes/overgrown_city.json)
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#overgrown-city) · [scene JSON](scenes/overgrown_city.json)
 
 <details><summary>Prompt</summary>
 
@@ -295,9 +295,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Alpine ski lodge
 
-[![Alpine ski lodge](docs/img/ski-lodge.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#ski-lodge)
+[![Alpine ski lodge](docs/img/ski-lodge.png)](https://reeyuki.github.io/VoxelScript/#ski-lodge)
 
-**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#ski-lodge) · [scene JSON](scenes/ski_lodge.json)
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#ski-lodge) · [scene JSON](scenes/ski_lodge.json)
 
 <details><summary>Prompt</summary>
 
@@ -307,9 +307,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Sunken ruins
 
-[![Sunken ruins](docs/img/sunken-ruins.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#sunken-ruins)
+[![Sunken ruins](docs/img/sunken-ruins.png)](https://reeyuki.github.io/VoxelScript/#sunken-ruins)
 
-**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#sunken-ruins) · [scene JSON](scenes/sunken_ruins.json)
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#sunken-ruins) · [scene JSON](scenes/sunken_ruins.json)
 
 <details><summary>Prompt</summary>
 
@@ -319,9 +319,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Moon base
 
-[![Moon base](gallery/thumbs/moon-base.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#moon-base)
+[![Moon base](gallery/thumbs/moon-base.jpg)](https://reeyuki.github.io/VoxelScript/#moon-base)
 
-**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#moon-base) · [scene JSON](scenes/moon_base.json)
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#moon-base) · [scene JSON](scenes/moon_base.json)
 
 <details><summary>Prompt</summary>
 
@@ -331,9 +331,9 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Japanese tea house
 
-[![Japanese tea house](docs/img/japanese-teahouse.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-teahouse)
+[![Japanese tea house](docs/img/japanese-teahouse.png)](https://reeyuki.github.io/VoxelScript/#japanese-teahouse)
 
-**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-teahouse) · [scene JSON](scenes/japanese_teahouse.json)
+**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/VoxelScript/#japanese-teahouse) · [scene JSON](scenes/japanese_teahouse.json)
 
 <details><summary>Prompt</summary>
 
