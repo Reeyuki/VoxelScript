@@ -7,6 +7,7 @@ g = json.load(open(f'{ROOT}/gallery/index.json'))
 out = []
 for e in g:
     img = 'docs/img/' + e['id'] + '.png'
+    if not os.path.exists(img): img = e['thumb']
     live = 'https://reeyuki.github.io/voxelscript/voxel-engine.html#' + e['id']
     out.append(f"### {e['title']}\n\n[![{e['title']}]({img})]({live})\n\n"
                f"**Made by {e['model']}**" + (f" ({e['provider']})" if e.get('provider') and e['provider'] not in e['model'] else '') +

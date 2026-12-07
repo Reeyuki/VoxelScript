@@ -134,5 +134,105 @@
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
   "prompt": "Build a house, carried by many baloons in air."
+ },
+ {
+  "id": "viking-fjord",
+  "title": "Viking fjord village",
+  "file": "scenes/viking_fjord.json",
+  "thumb": "gallery/thumbs/viking-fjord.jpg",
+  "model": "Claude Sonnet 5.5",
+  "provider": "Claude (JS scene, converted)",
+  "prompt": "Build a Viking village in a snowy fjord at dusk. Use style:arctic. A longship with a dragon prow beached on the shore, longhouses with turf roofs, a drying fish rack, rune stones, a bonfire, tall cliffs. Model the longship and rune stones yourself. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "mayan-luna",
+  "title": "Mayan ziggurat (GPT-6 Luna)",
+  "file": "scenes/mayan_luna.json",
+  "thumb": "gallery/thumbs/mayan-luna.jpg",
+  "model": "GPT-6 Luna Max",
+  "provider": "Arena AI",
+  "prompt": "Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "mayan-qwen",
+  "title": "Mayan ziggurat (Qwen4 Max)",
+  "file": "scenes/mayan_qwen.json",
+  "thumb": "gallery/thumbs/mayan-qwen.jpg",
+  "model": "Qwen4 Max",
+  "provider": "Qwen",
+  "prompt": "Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "mayan-mimo",
+  "title": "Mayan ziggurat (MiMo v2.6 Pro)",
+  "file": "scenes/mayan_mimo.json",
+  "thumb": "gallery/thumbs/mayan-mimo.jpg",
+  "model": "MiMo v2.6 Pro",
+  "provider": "MiMo",
+  "prompt": "Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "mayan-deepseek",
+  "title": "Mayan ziggurat (DeepSeek)",
+  "file": "scenes/mayan_deepseek.json",
+  "thumb": "gallery/thumbs/mayan-deepseek.jpg",
+  "model": "DeepSeek (routed model)",
+  "provider": "DeepSeek web",
+  "prompt": "Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "wizard-study",
+  "title": "Wizard study cutaway",
+  "file": "scenes/wizard_study.json",
+  "thumb": "gallery/thumbs/wizard-study.jpg",
+  "model": "Claude Sonnet 5.5 High",
+  "provider": "Claude",
+  "prompt": "Build a cozy wizard's study as a cutaway diorama: a round room with the front wall removed, a spiral staircase, bookshelves with glowing books, a cauldron, a telescope through a roof window, a sleeping cat. Model the cauldron, telescope and desk yourself as props. Place everything with at:[x,z]. Under 120 ops."
+ },
+ {
+  "id": "overgrown-city",
+  "title": "Overgrown city street",
+  "file": "scenes/overgrown_city.json",
+  "thumb": "gallery/thumbs/overgrown-city.jpg",
+  "model": "Qwen4 Max",
+  "provider": "Qwen",
+  "prompt": "Build a post-apocalyptic overgrown city street at sunrise: broken skyscraper shells with moss and trees growing through them, a rusted bus, a cracked road, a campfire with a survivor tent, shafts of light. Model the bus and the tent yourself. Place everything with at:[x,z]. Under 120 ops.",
+  "note": "Model output lost some path/tube point lists, so roads are missing."
+ },
+ {
+  "id": "ski-lodge",
+  "title": "Alpine ski lodge",
+  "file": "scenes/ski_lodge.json",
+  "thumb": "gallery/thumbs/ski-lodge.jpg",
+  "model": "Qwen4 Max",
+  "provider": "Qwen",
+  "prompt": "Build an alpine ski lodge at night. Use style:arctic. A big lodge with lit windows, snow-covered pines, a chairlift line of poles, a campfire, a snowman. Place everything with at:[x,z]. Under 80 ops."
+ },
+ {
+  "id": "sunken-ruins",
+  "title": "Sunken ruins",
+  "file": "scenes/sunken_ruins.json",
+  "thumb": "gallery/thumbs/sunken-ruins.jpg",
+  "model": "Qwen4 Max",
+  "provider": "Qwen",
+  "prompt": "Build sunken ancient ruins on the sea floor, with columns and arches, coral, glowing jellyfish and shafts of light from above. Use look:underwater. Place everything with at:[x,z]."
+ },
+ {
+  "id": "moon-base",
+  "title": "Moon base",
+  "file": "scenes/moon_base.json",
+  "thumb": "gallery/thumbs/moon-base.jpg",
+  "model": "Qwen4 Max",
+  "provider": "Qwen",
+  "prompt": "Build a moon base with domes, a rover, a flag and the Earth rising in the sky. Use look:space and style:scifi. Place everything with at:[x,z]. Output a long and beautiful scene json."
+ },
+ {
+  "id": "japanese-teahouse",
+  "title": "Japanese tea house",
+  "file": "scenes/japanese_teahouse.json",
+  "thumb": "gallery/thumbs/japanese-teahouse.jpg",
+  "model": "DeepSeek (routed model)",
+  "provider": "DeepSeek web",
+  "prompt": "Build a single traditional Japanese tea house and garden at golden hour, with all the detail spent on the building. Use style:japanese. Model the main house yourself: raised stone foundation with steps, dark timber posts and beams, white plaster walls, glowing shoji screens, a wraparound veranda (engawa), and a double-layered hip-and-gable tile roof with upturned eaves. Add a genkan with noren, lanterns, a tiled gate, and a garden with koi pond, arched bridge, stone lanterns, bamboo fence, maple and black pine. Under 300 ops."
  }
 ]

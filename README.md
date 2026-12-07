@@ -193,6 +193,140 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 </details>
 
+### Viking fjord village
+
+[![Viking fjord village](gallery/thumbs/viking-fjord.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#viking-fjord)
+
+**Made by Claude Sonnet 5.5** (Claude (JS scene, converted)) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#viking-fjord) · [scene JSON](scenes/viking_fjord.json)
+
+<details><summary>Prompt</summary>
+
+> Build a Viking village in a snowy fjord at dusk. Use style:arctic. A longship with a dragon prow beached on the shore, longhouses with turf roofs, a drying fish rack, rune stones, a bonfire, tall cliffs. Model the longship and rune stones yourself. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Mayan ziggurat (GPT-6 Luna)
+
+[![Mayan ziggurat (GPT-6 Luna)](docs/img/mayan-luna.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-luna)
+
+**Made by GPT-6 Luna Max** (Arena AI) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-luna) · [scene JSON](scenes/mayan_luna.json)
+
+<details><summary>Prompt</summary>
+
+> Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Mayan ziggurat (Qwen4 Max)
+
+[![Mayan ziggurat (Qwen4 Max)](gallery/thumbs/mayan-qwen.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-qwen)
+
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-qwen) · [scene JSON](scenes/mayan_qwen.json)
+
+<details><summary>Prompt</summary>
+
+> Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Mayan ziggurat (MiMo v2.6 Pro)
+
+[![Mayan ziggurat (MiMo v2.6 Pro)](gallery/thumbs/mayan-mimo.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-mimo)
+
+**Made by MiMo v2.6 Pro** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-mimo) · [scene JSON](scenes/mayan_mimo.json)
+
+<details><summary>Prompt</summary>
+
+> Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Mayan ziggurat (DeepSeek)
+
+[![Mayan ziggurat (DeepSeek)](gallery/thumbs/mayan-deepseek.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-deepseek)
+
+**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#mayan-deepseek) · [scene JSON](scenes/mayan_deepseek.json)
+
+<details><summary>Prompt</summary>
+
+> Build an overgrown Mayan ziggurat in a jungle with a waterfall running down its side, vines, glowing jade statues, a rope bridge and mist. Model the statues and the bridge yourself. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Wizard study cutaway
+
+[![Wizard study cutaway](docs/img/wizard-study.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#wizard-study)
+
+**Made by Claude Sonnet 5.5 High** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#wizard-study) · [scene JSON](scenes/wizard_study.json)
+
+<details><summary>Prompt</summary>
+
+> Build a cozy wizard's study as a cutaway diorama: a round room with the front wall removed, a spiral staircase, bookshelves with glowing books, a cauldron, a telescope through a roof window, a sleeping cat. Model the cauldron, telescope and desk yourself as props. Place everything with at:[x,z]. Under 120 ops.
+
+</details>
+
+### Overgrown city street
+
+[![Overgrown city street](gallery/thumbs/overgrown-city.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#overgrown-city)
+
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#overgrown-city) · [scene JSON](scenes/overgrown_city.json)
+
+<details><summary>Prompt</summary>
+
+> Build a post-apocalyptic overgrown city street at sunrise: broken skyscraper shells with moss and trees growing through them, a rusted bus, a cracked road, a campfire with a survivor tent, shafts of light. Model the bus and the tent yourself. Place everything with at:[x,z]. Under 120 ops.
+>
+> *Model output lost some path/tube point lists, so roads are missing.*
+
+</details>
+
+### Alpine ski lodge
+
+[![Alpine ski lodge](docs/img/ski-lodge.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#ski-lodge)
+
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#ski-lodge) · [scene JSON](scenes/ski_lodge.json)
+
+<details><summary>Prompt</summary>
+
+> Build an alpine ski lodge at night. Use style:arctic. A big lodge with lit windows, snow-covered pines, a chairlift line of poles, a campfire, a snowman. Place everything with at:[x,z]. Under 80 ops.
+
+</details>
+
+### Sunken ruins
+
+[![Sunken ruins](docs/img/sunken-ruins.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#sunken-ruins)
+
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#sunken-ruins) · [scene JSON](scenes/sunken_ruins.json)
+
+<details><summary>Prompt</summary>
+
+> Build sunken ancient ruins on the sea floor, with columns and arches, coral, glowing jellyfish and shafts of light from above. Use look:underwater. Place everything with at:[x,z].
+
+</details>
+
+### Moon base
+
+[![Moon base](gallery/thumbs/moon-base.jpg)](https://reeyuki.github.io/voxelscript/voxel-engine.html#moon-base)
+
+**Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#moon-base) · [scene JSON](scenes/moon_base.json)
+
+<details><summary>Prompt</summary>
+
+> Build a moon base with domes, a rover, a flag and the Earth rising in the sky. Use look:space and style:scifi. Place everything with at:[x,z]. Output a long and beautiful scene json.
+
+</details>
+
+### Japanese tea house
+
+[![Japanese tea house](docs/img/japanese-teahouse.png)](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-teahouse)
+
+**Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/voxelscript/voxel-engine.html#japanese-teahouse) · [scene JSON](scenes/japanese_teahouse.json)
+
+<details><summary>Prompt</summary>
+
+> Build a single traditional Japanese tea house and garden at golden hour, with all the detail spent on the building. Use style:japanese. Model the main house yourself: raised stone foundation with steps, dark timber posts and beams, white plaster walls, glowing shoji screens, a wraparound veranda (engawa), and a double-layered hip-and-gable tile roof with upturned eaves. Add a genkan with noren, lanterns, a tiled gate, and a garden with koi pond, arched bridge, stone lanterns, bamboo fence, maple and black pine. Under 300 ops.
+
+</details>
+
 <!-- GALLERY:END -->
 
 ## Contribute

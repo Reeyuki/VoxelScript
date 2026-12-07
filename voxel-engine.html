@@ -1047,8 +1047,126 @@ const tries=[t,t.replace(/,\s*([}\]])/g,'$1')];
 const a=t.indexOf('{'),b=t.lastIndexOf('}');
 if(a>=0&&b>a){const s=t.slice(a,b+1);tries.push(s,s.replace(/,\s*([}\]])/g,'$1'))}
 for(const s of tries){try{return JSON.parse(s)}catch(e){}}
+try{const R=repairJSON(t);if(R.value&&typeof R.value==='object'){const f=R.fixes.filter(Boolean);if(f.length){warn('JSON auto-repaired: '+f.join(', '),'JSON_REPAIRED','Valid JSON avoids this; scene loaded anyway');try{toast('JSON auto-repaired ('+f.length+' fix'+(f.length>1?'es':'')+')')}catch(e){}}return R.value}}catch(e){}
 try{JSON.parse(t)}catch(e){warn('JSON error: '+e.message,'JSON_ERROR','Fix the JSON syntax (quotes, commas, brackets)')}
 return null}
+// ---- tolerant JSON repair: accepts broken JSON, JSON in prose/markdown, JS-ish objects, truncated output ----
+function repairJSON(raw){
+const fixes=new Set(),fx=m=>fixes.add(m);
+let t=String(raw);
+if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+t=t.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').replace(/\u00A0/g,' ').replace(/\r\n?/g,'\n');
+const s0=t;
+t=t.replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/<\|[^|>\n]{1,40}\|>/g,'').replace(/^\s*```[a-zA-Z]*\s*$/gm,'');
+if(t!==s0)fx('removed markers or markdown fences');
+const OPEN={'“':1,'”':1,'‘':1,'’':1};
+let s,i,n;
+const ws=c=>c===' '||c==='\n'||c==='\t'||c==='\r';
+const isHex=k=>/^#[0-9a-fA-F]{3,8}\b/.test(s.slice(k,k+10));
+function junk(){ // skip whitespace, comments and symbols that cannot start anything
+for(;;){
+if(i>=n)return;const c=s[i];
+if(ws(c)){i++;continue}
+if(c==='/'&&s[i+1]==='/'){while(i<n&&s[i]!=='\n')i++;fx('removed comments');continue}
+if(c==='/'&&s[i+1]==='*'){const e=s.indexOf('*/',i+2);i=e<0?n:e+2;fx('removed comments');continue}
+if(c==='#'&&!isHex(i)){while(i<n&&s[i]!=='\n')i++;fx('removed comments');continue}
+if(c==='{'||c==='}'||c==='['||c===']'||c===','||c===':'||c==='"'||c==="'"||c==='`'||OPEN[c]||/[A-Za-z0-9_$.+\-*\/%()#|=]/.test(c))return;
+i++;fx('skipped stray symbols')}}
+const qclose=(q,k)=>{ // is s[k] a real closing quote?
+let j=k+1;while(j<n&&(s[j]===' '||s[j]==='\t'))j++;
+if(j>=n)return true;const c=s[j];
+if(c===','||c==='}'||c===']'||c===':')return true;
+if(c==='\n'){while(j<n&&ws(s[j]))j++;const d=s[j];return j>=n||d==='"'||d==="'"||d==='}'||d===']'||d===','||d==='{'||d==='['||d==='/'}
+return false};
+function str(){
+const q=s[i];i++;let o='';
+for(;i<n;){const c=s[i];
+if(c==='\\'){const d=s[i+1];i+=2;
+if(d==='n')o+='\n';else if(d==='t')o+='\t';else if(d==='r')o+='\r';else if(d==='b')o+='\b';else if(d==='f')o+='\f';
+else if(d==='u'&&/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4))){o+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4}
+else if(d==='\n'){}else{o+=d===undefined?'':d;if(d!=='"'&&d!=="'"&&d!=='\\'&&d!=='/'&&d!=='`')fx('fixed invalid escapes')}
+continue}
+const isClose=q==='“'?(c==='”'||c==='“'||c==='"'):q==='‘'?(c==='’'||c==='‘'||c==="'"):c===q;
+if(isClose){if(qclose(q,i)){i++;if(q!=='"')fx('fixed quote style');return o}o+=c;fx('escaped quotes inside strings');i++;continue}
+if(c==='\n'){o+='\n';fx('newline inside string')}else o+=c;i++}
+fx('closed unterminated string');return o}
+function bare(stopColon){
+const a=i;while(i<n&&!/[,\]}\n]/.test(s[i])&&!(stopColon&&s[i]===':'))i++;
+return s.slice(a,i).trim()}
+function conv(tk){
+if(tk==='')return null;
+if(/^(true|True|TRUE)$/.test(tk)){if(tk!=='true')fx('fixed literals');return true}
+if(/^(false|False|FALSE)$/.test(tk)){if(tk!=='false')fx('fixed literals');return false}
+if(/^(null|None|NULL|nil|undefined|NaN|-?Infinity)$/.test(tk)){if(tk!=='null')fx('fixed literals');return null}
+if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(tk)){const v=Number(tk);if(!/^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/.test(tk))fx('normalized numbers');return v}
+if(/^0[xX][0-9a-fA-F]+$/.test(tk)){fx('normalized numbers');return Number(tk)}
+if(/^[\d+\-*\/%().\s]+$/.test(tk)&&/\d/.test(tk)){try{const v=Function('return('+tk+')')();if(isFinite(v)){fx('evaluated arithmetic');return v}}catch(e){}}
+fx('quoted bare values');return tk}
+function val(){
+junk();if(i>=n)return null;const c=s[i];
+if(c==='{')return obj();if(c==='[')return arr();
+if(c==='"'||c==="'"||c==='`'||OPEN[c])return str();
+if(c===','||c==='}'||c===']')return null;
+return conv(bare(false))}
+function key(){
+junk();const c=s[i];
+if(c==='"'||c==="'"||c==='`'||OPEN[c])return str();
+const a=i;while(i<n&&!/[:,\]}\n{\[]/.test(s[i])&&!ws(s[i]))i++;
+const k=s.slice(a,i);if(k)fx('quoted unquoted keys');return k}
+function obj(){
+i++;const o={};
+for(;;){junk();if(i>=n){fx('closed truncated JSON');return o}
+const c=s[i];
+if(c==='}'){i++;return o}
+if(c===']')return o; // missing closing brace: let the parent take the bracket
+if(c===','){i++;continue}
+if(c===':'){i++;continue}
+const k=key();if(k===''&&i<n&&/[{\[]/.test(s[i])){fx('removed stray brackets');val();continue}
+junk();
+if(s[i]===':'||s[i]==='='){i++}else fx('added missing colons');
+junk();
+if(i>=n||s[i]===','||s[i]==='}'){continue}
+const v=val();o[k]=v}}
+function arr(){
+i++;const a=[];
+for(;;){junk();if(i>=n){fx('closed truncated JSON');return a}
+const c=s[i];
+if(c===']'){i++;return a}
+if(c==='}')return a; // missing closing bracket
+if(c===','){i++;continue}
+if(c===':'){i++;continue}
+a.push(val())}}
+function run(start){
+s=t;n=s.length;i=start;
+let v=val();
+for(;;){junk();if(i>=n)break;const c=s[i];
+if(c==='}'||c===']'||c===','){i++;fx('removed stray brackets or commas');continue}
+if(v&&typeof v==='object'&&!Array.isArray(v)&&(c==='"'||c==="'"||/[A-Za-z_]/.test(c))){ // root closed early: keep reading members
+const snap=new Set(fixes);const k=key();junk();if(s[i]!==':'){fixes.clear();snap.forEach(x=>fixes.add(x));i=n;break}i++;fx('reopened an early-closed object');junk();if(i>=n||s[i]===','||s[i]==='}')continue;v[k]=val();continue}
+break}
+return v}
+let best=null,bestScore=-1;
+const starts=[];for(let p=t.indexOf('{'),c=0;p>=0&&c<6;p=t.indexOf('{',p+1),c++)starts.push(p);
+const lb=t.indexOf('[');if(lb>=0&&(starts.length===0||lb<starts[0]))starts.unshift(lb);
+// fast path: already valid
+try{const v=JSON.parse(t.slice(Math.max(0,Math.min(...starts))));return norm(v,new Set(fixes))}catch(e){}
+for(const st of starts){fixes.clear();const v=run(st);
+const sc=(v&&typeof v==='object')?(('ops' in v||'steps' in v||'template' in v?1e6:0)+JSON.stringify(v).length):-1;
+if(sc>bestScore){bestScore=sc;best={v,f:new Set(fixes)}}}
+if(!best||best.v==null||typeof best.v!=='object')return{value:null,fixes:[],error:'no JSON object found'};
+return norm(best.v,best.f);
+function norm(v,f){
+const KNOWN=new Set(['size','look','mix','time','autofix','weather','palette','prefabs','ops','camera','light','var','vars','style','template','defaults','steps','seed','meta','harbor','graveyard']);
+if(Array.isArray(v)){v={ops:v};f.add('wrapped a bare op list')}
+if(v&&typeof v==='object'&&!('ops' in v)&&!('steps' in v)&&!('template' in v)){
+const ks=Object.keys(v);const inner=ks.map(k=>v[k]).find(x=>x&&typeof x==='object'&&!Array.isArray(x)&&('ops' in x||'steps' in x));
+if(inner){v=inner;f.add('unwrapped the scene object')}}
+if(v&&typeof v==='object'&&v.prefabs&&typeof v.prefabs==='object'){
+for(const k of Object.keys(v)){if(KNOWN.has(k))continue;const x=v[k];
+if(Array.isArray(x)&&x.length&&x.every(o=>o&&typeof o==='object'&&'op' in o)){v.prefabs[k]=x;delete v[k];f.add('moved stray prefabs back into "prefabs"')}}}
+return{value:v,fixes:[...f]}}
+}
+
 
 function lint(sc,vox=0){
 const cnt=new Uint32Array(mats.length);for(let i=0;i<G.length;i++)cnt[G[i]]++;
