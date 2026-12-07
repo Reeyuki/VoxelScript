@@ -1750,6 +1750,6 @@
  ],
  "meta": {
   "title": "Medieval port",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a medieval port town at noon. Use style:medieval. Cobbled streets, half-timbered houses, market stalls with colored awnings, a stone quay, two ships and a few boats, a clock tower, a windmill on the hill. Use the building, ship and windmill generators. Under 120 ops."
  }
 }

@@ -61,7 +61,7 @@
   "thumb": "gallery/thumbs/medieval-port.jpg",
   "model": "Claude (version not recorded)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a medieval port town at noon. Use style:medieval. Cobbled streets, half-timbered houses, market stalls with colored awnings, a stone quay, two ships and a few boats, a clock tower, a windmill on the hill. Use the building, ship and windmill generators. Under 120 ops."
  },
  {
   "id": "forest",
@@ -70,7 +70,7 @@
   "thumb": "gallery/thumbs/forest.jpg",
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build an enchanted forest clearing at twilight. Giant mushrooms with glowing caps, a hollow ancient tree with a lit door, fireflies, a small pond with glowing flowers, a mossy stone circle, mist between the trees. Use glow materials for the magic. Under 120 ops."
  },
  {
   "id": "ice-castle",
@@ -79,7 +79,7 @@
   "thumb": "gallery/thumbs/ice-castle.jpg",
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a fairy-tale ice castle on a glacier under an aurora. Use style:arctic. A tall castle made of ice and pale blue stone, crystal spires, a frozen lake with a bridge, snow-covered pines, an igloo camp with a campfire, the aurora overhead. Under 120 ops."
  },
  {
   "id": "desert-canyon-sunset",
@@ -88,7 +88,7 @@
   "thumb": "gallery/thumbs/desert-canyon-sunset.jpg",
   "model": "DeepSeek V4.1 Flash (max effort)",
   "provider": "DeepSeek",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a desert canyon at sunset with a trading caravan camp. Use style:desert. Layered sandstone cliffs, a rock arch, tents around a campfire, crates and barrels, cacti, long warm shadows. Place everything with at:[x,z]. Under 100 ops."
  },
  {
   "id": "space-station",
@@ -97,7 +97,7 @@
   "thumb": "gallery/thumbs/space-station.jpg",
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build an orbital space station above a ringed planet. Use look:space and style:scifi. A central ring habitat with glowing windows, solar panel arrays, a docking arm with a small ship and a rocket, a large planet with rings in the background, asteroids. Under 100 ops."
  },
  {
   "id": "cyberpunk-city",
@@ -106,7 +106,7 @@
   "thumb": "gallery/thumbs/cyberpunk-city.jpg",
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a rain-soaked cyberpunk rooftop at night. Use style:cyberpunk. A rooftop with neon signs, a water tank, antennas, a small ramen stall, a parked hover-bike, and tall glowing skyscrapers all around fading into fog. Use the skyscraper generator for the background. Under 100 ops."
  },
  {
   "id": "desert-canyon",
@@ -115,6 +115,6 @@
   "thumb": "gallery/thumbs/desert-canyon.jpg",
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
-  "prompt": "(prompt not recorded)"
+  "prompt": "Build a desert canyon at sunset with a trading caravan camp. Use style:desert. Layered sandstone cliffs, a rock arch, tents around a campfire, crates and barrels, cacti, long warm shadows. Place everything with at:[x,z]. Under 100 ops."
  }
 ]
