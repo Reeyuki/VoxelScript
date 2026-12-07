@@ -965,7 +965,7 @@ void main(){vec3 p=position;float wv=wd*.07*wa;
 p.x+=sin(tm*1.7+position.x*.8+position.z*.6)*wv;p.z+=cos(tm*1.3+position.z*.7+position.y*.5)*wv;p.y+=sin(tm*2.1+position.x+position.z)*wv*.4;
 float dist=-(modelViewMatrix*vec4(p,1.)).z;float w=clamp(dist*pxw,wmin,wcap);p+=dir*w;
 vec4 mvPosition=modelViewMatrix*vec4(p,1.);float d0=wcap/max(pxw,1e-6);vA=1.-smoothstep(d0,d0*1.7,dist);
-gl_Position=projectionMatrix*mvPosition;gl_Position.z-=gl_Position.w*3e-4;
+mvPosition.xyz*=.9994;gl_Position=projectionMatrix*mvPosition;
 #include <fog_vertex>
 }`,
 fragmentShader:`varying float vA;
@@ -999,6 +999,7 @@ HX=new Int32Array(sx);HY=new Int32Array(sy);HZ=new Int32Array(sz);
 const wx=curScene.weather||{},wxS=Nv(wx.snow,0),wxM=Nv(wx.moss,0),TOP=new Int16Array(sx*sz).fill(-1);
 if(wxS>0)for(let i=0;i<G.length;i++)if(G[i]&&!mats[G[i]].t){const x=i%sx,z=F(i/sx)%sz,y=F(i/(sx*sz));if(y>TOP[z*sx+x])TOP[z*sx+x]=y}
 const S=(x,y,z)=>{const m=at(x,y,z);return m&&!mats[m].t?1:0};
+const Sb=(x,y,z)=>{if(x<0||y<0||z<0||x>=sxB||y>=syB||z>=szB)return 0;const m=gB[(y*szB+z)*sxB+x];return m&&!mats[m].t?1:0};
 const LL=(c,a)=>{if(SCL>1)c=[F(c[0]/SCL),F(c[1]/SCL),F(c[2]/SCL)];if(c[0]<0||c[1]<0||c[2]<0||c[0]>=sxB||c[1]>=syB||c[2]>=szB)return;const i=(c[1]*szB+c[2])*sxB+c[0],l=LV[i];if(l){const k=(l/14)**1.7*LS*.9,col=mats[LC[i]].c;a[0]+=col.r*k;a[1]+=col.g*k;a[2]+=col.b*k}};
 for(let y=0;y<sy;y++)for(let z=0;z<sz;z++)for(let x=0;x<sx;x++){
 const m=G[(y*sz+z)*sx+x];if(!m)continue;
@@ -1029,7 +1030,11 @@ const fl=ao[0]+ao[2]>ao[1]+ao[3];
 const ix=sg>0?(fl?[0,1,2,0,2,3]:[1,2,3,1,3,0]):(fl?[0,2,1,0,3,2]:[1,3,2,1,0,3]);
 ix.forEach(i=>b.i.push(vi+i));
 if(UI.outline&&!M.g&&!M.t){const lift=.004*SCL;
-for(const w of[u,v])for(let t=-1;t<=1;t+=2){const A=[x,y,z],Bq=[x,y,z];A[w]+=t;Bq[w]+=t;Bq[a]+=sg;const sA=S(A[0],A[1],A[2]),sB=S(Bq[0],Bq[1],Bq[2]);
+const cc=[x,y,z];let onB=true;if(SCL>1){const la=cc[a]%SCL;onB=sg>0?la===SCL-1:la===0}
+if(onB)for(const w of[u,v])for(let t=-1;t<=1;t+=2){let sA,sB;
+if(SCL>1){const lw=cc[w]%SCL;if(t>0?lw!==SCL-1:lw!==0)continue;
+const bA=cc.map(k=>F(k/SCL));bA[w]+=t;const bB=bA.slice();bB[a]+=sg;sA=Sb(bA[0],bA[1],bA[2]);sB=Sb(bB[0],bB[1],bB[2])}
+else{const A=[x,y,z],Bq=[x,y,z];A[w]+=t;Bq[w]+=t;Bq[a]+=sg;sA=S(A[0],A[1],A[2]);sB=S(Bq[0],Bq[1],Bq[2])}
 if(sB||(!sA&&!sB)){const o=w===u?v:u,k0=OL.p.length/3;
 for(const[s1,s2]of[[-.5,0],[.5,0],[.5,1],[-.5,1]]){const P=[x,y,z];P[a]+=sg*(.5+lift);P[w]+=t*.5;P[o]+=s1;OL.p.push(P[0],P[1],P[2]);OL.w.push(WN[M.n]||0);const dv=[0,0,0];if(s2)dv[w]=-t;OL.d.push(dv[0],dv[1],dv[2])}
 OL.i.push(k0,k0+1,k0+2,k0,k0+2,k0+3)}}}}}
@@ -1057,18 +1062,21 @@ document.getElementById('stat').textContent=vox+' voxels, '+faces+' faces, grid 
 let CUT0=null;const cut={on:false,dur:20,keys:null,t0:0,rec:null,loop:false};
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 function cutKeys(){
-const C=CUT0,cs=C.sc.cutscene||{};cut.dur=cl(+cs.duration||20,3,120);cut.rng=cs.from!=null||cs.to!=null?[+cs.from||0,cs.to!=null?+cs.to:1]:null;
+const C=CUT0,cs=C.sc.cutscene||{};cut.dur=cl(+cs.duration||14,3,120);cut.rng=cs.from!=null||cs.to!=null?[+cs.from||0,cs.to!=null?+cs.to:1]:null;
 if(Array.isArray(cs.shots)&&cs.shots.length>=2){const n=cs.shots.length;
 return cs.shots.map((s,i)=>({t:s.t!=null?+s.t:i/(n-1),az:+(s.azimuth??s.az??C.az),el:+(s.elevation??s.el??C.el),ld:Math.log(+(s.distance??s.d??C.di)),tg:Array.isArray(s.target)&&s.target.length>=3?s.target.map(Number):C.tg,fov:+(s.fov??C.fov)})).sort((a,b)=>a.t-b.t)}
-const d=C.di,a=C.az,e=C.el,tg=C.tg,lo=[tg[0],tg[1]-d*.04,tg[2]];
-const K=[[-30,e+10,1.12,tg,C.fov],[35,e+2,.92,tg,C.fov],[105,Math.max(8,e-8),.72,lo,C.fov-5],[185,e+2,.82,tg,C.fov],[255,e+16,1.0,tg,C.fov],[330,e+6,1.1,tg,C.fov]];
+const d=C.di,a=C.az,e=C.el,tg=C.tg,lo=[tg[0],tg[1]-d*.03,tg[2]];
+// shareable tour: high establishing shot -> slow push-in on the hero angle -> low close pass -> rising pull-back. Sweeps ~175 degrees from the authored front, never shows the back of a diorama.
+const K=[[-55,e+14,1.28,tg,C.fov],[-18,e+5,1.0,tg,C.fov],[22,Math.max(9,e-7),.74,lo,C.fov-4],[70,Math.max(10,e-2),.84,lo,C.fov-2],[118,e+9,1.04,tg,C.fov],[150,e+17,1.3,tg,C.fov]];
 return K.map((k,i)=>({t:i/(K.length-1),az:a+k[0],el:k[1],ld:Math.log(d*k[2]),tg:k[3],fov:k[4]}))}
 const crm=(p0,p1,p2,p3,s)=>.5*((2*p1)+(-p0+p2)*s+(2*p0-5*p1+4*p2-p3)*s*s+(-p0+3*p1-3*p2+p3)*s*s*s);
 function camAt(u){
-u=cl(u,0,1);u=cut.rng?cut.rng[0]+(cut.rng[1]-cut.rng[0])*u:.55*u+.45*(u*u*(3-2*u));const K=cut.keys;let i=0;while(i<K.length-2&&u>=K[i+1].t)i++;
+u=cl(u,0,1);u=cut.rng?cut.rng[0]+(cut.rng[1]-cut.rng[0])*u:.3*u+.7*(u*u*(3-2*u));const K=cut.keys;let i=0;while(i<K.length-2&&u>=K[i+1].t)i++;
 const k1=K[i],k2=K[i+1],k0=K[Math.max(0,i-1)],k3=K[Math.min(K.length-1,i+2)],s=cl((u-k1.t)/Math.max(1e-6,k2.t-k1.t),0,1);
 const f=(g)=>crm(g(k0),g(k1),g(k2),g(k3),s),az=f(k=>k.az)*Math.PI/180,el=cl(f(k=>k.el),3,85)*Math.PI/180,d=Math.exp(f(k=>k.ld)),tg=[0,1,2].map(j=>f(k=>k.tg[j])),fv=f(k=>k.fov);
-cam.position.set(tg[0]+d*Math.cos(el)*Math.sin(az),tg[1]+d*Math.sin(el),tg[2]+d*Math.cos(el)*Math.cos(az));
+let dd=d;const P=k=>[tg[0]+k*Math.cos(el)*Math.sin(az),tg[1]+k*Math.sin(el),tg[2]+k*Math.cos(el)*Math.cos(az)],hit=q=>{const m=at(Math.round(q[0]),Math.round(q[1]),Math.round(q[2]));return m&&!mats[m].t};
+for(let i=0;i<14&&hit(P(dd));i++)dd*=1.07; // never fly inside geometry
+cam.position.set(...P(dd));
 controls.target.set(...tg);if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}controls.update()}
 function capAt(s){const el=$('cutcap').querySelector('.ct'),o=cl(Math.min(s/.7,(Math.min(4.2,cut.dur-.3)-s)/.7),0,1);el.style.opacity=o;el.style.transform='translateY('+((1-o)*14)+'px)'}
 function cutPlay(rec){
