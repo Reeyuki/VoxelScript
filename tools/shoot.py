@@ -20,6 +20,7 @@ ap.add_argument('names', nargs='+')
 ap.add_argument('--views', default='front,back,below,top')
 ap.add_argument('--size', default='1280x800')
 ap.add_argument('--clean', action='store_true', help='hide the UI (for README screenshots)')
+ap.add_argument('--scale', type=int, default=1, help='resolution multiplier (1-4)')
 ap.add_argument('--jpeg', action='store_true', help='write .jpg instead of .png (thumbnails)')
 a = ap.parse_args()
 W, H = (int(v) for v in a.size.split('x'))
@@ -35,7 +36,7 @@ port = srv.server_address[1]
 
 report, errs = {}, []
 with sync_playwright() as p:
-    kw = {'args': ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}
+    kw = {'args': ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan', '--disable-vulkan-surface', '--enable-unsafe-webgpu']}
     if os.environ.get('CHROMIUM'):
         kw['executable_path'] = os.environ['CHROMIUM']
     elif os.path.exists('/usr/bin/chromium'):
@@ -43,7 +44,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(**kw)
     pg = b.new_page(viewport={'width': W, 'height': H})
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(f'http://127.0.0.1:{port}/voxel-engine.html?t=3' + ('&clean=1' if a.clean else ''))
+    pg.goto(f'http://127.0.0.1:{port}/voxel-engine.html?t=3&scale=' + str(a.scale) + ('&clean=1' if a.clean else ''))
     pg.wait_for_timeout(2500)
     for n in a.names:
         sc = json.load(open(f'{ROOT}/scenes/{n}.json'))

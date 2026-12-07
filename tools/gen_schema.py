@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT); h.func.log_message = lambda *a, **k: None
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
-    kw = {'args': ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']}
+    kw = {'args': ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan', '--disable-vulkan-surface', '--enable-unsafe-webgpu']}
     if os.path.exists('/usr/bin/chromium'): kw['executable_path'] = '/usr/bin/chromium'
     b = p.chromium.launch(**kw); pg = b.new_page()
     pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/voxel-engine.html?clean=1'); pg.wait_for_timeout(2500)

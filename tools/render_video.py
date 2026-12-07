@@ -16,6 +16,7 @@ ap.add_argument('out'); ap.add_argument('names', nargs='+')
 ap.add_argument('--seconds', type=float, default=0, help='override duration (0 = scene.cutscene.duration or 20)')
 ap.add_argument('--fps', type=int, default=30); ap.add_argument('--size', default='1280x720')
 ap.add_argument('--from', dest='fr', type=float, default=None); ap.add_argument('--to', type=float, default=None)
+ap.add_argument('--scale', type=int, default=2, help='resolution multiplier (1-4)')
 ap.add_argument('--hero', action='store_true'); ap.add_argument('--fade', type=float, default=0.5)
 a = ap.parse_args()
 W, H = (int(v) for v in a.size.split('x')); os.makedirs(a.out, exist_ok=True)
@@ -27,12 +28,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 port = srv.server_address[1]
 clips = []
 with sync_playwright() as p:
-    kw = {'args': ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}
+    kw = {'args': ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan', '--disable-vulkan-surface', '--enable-unsafe-webgpu']}
     if os.path.exists('/usr/bin/chromium'): kw['executable_path'] = os.environ.get('CHROMIUM', '/usr/bin/chromium')
     b = p.chromium.launch(**kw)
     pg = b.new_page(viewport={'width': W, 'height': H})
     pg.add_init_script('window.__noAuto=true')
-    pg.goto(f'http://127.0.0.1:{port}/voxel-engine.html?t=3&clean=1'); pg.wait_for_timeout(2500)
+    pg.goto(f'http://127.0.0.1:{port}/voxel-engine.html?t=3&clean=1&scale={a.scale}'); pg.wait_for_timeout(2500)
     gal = {g['file'].split('/')[-1][:-5]: g for g in json.load(open(f'{ROOT}/gallery/index.json'))}
     for n in a.names:
         sc = json.load(open(f'{ROOT}/scenes/{n}.json'))
