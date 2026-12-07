@@ -2,7 +2,7 @@
 
 **Describe a 3D world in one sentence, let an AI write it as a single JSON file, and watch it render in your browser.** Lighting, shadows, glow, weather and a day-night cycle come built in. No build step, no install. Just one HTML file.
 
-[![Voxelscript cinematic tour](docs/hero.webp)](https://reeyuki.github.io/VoxelScript/?cut=1)
+<a href="https://reeyuki.github.io/VoxelScript/?cut=1"><img src="docs/hero.webp" alt="Voxelscript cinematic tour" width="100%"></a>
 
 <sub>20-second tour of five scenes. [Full quality MP4](docs/hero.mp4) · every scene has a one-click cinematic: press **V** or the Cinema button, or open any link with `?cut=1`.</sub>
 
