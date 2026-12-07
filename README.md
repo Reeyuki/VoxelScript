@@ -2,9 +2,23 @@
 
 **Describe a 3D world in one sentence, let an AI write it as a single JSON file, and watch it render in your browser.** Lighting, shadows, glow, weather and a day-night cycle come built in. No build step, no install. Just one HTML file.
 
+[![Voxelscript cinematic tour](docs/hero.webp)](https://reeyuki.github.io/voxelscript/?cut=1)
+
+<sub>20-second tour of five scenes. [Full quality MP4](docs/hero.mp4) · every scene has a one-click cinematic: press **V** or the Cinema button, or open any link with `?cut=1`.</sub>
+
 **[Try it live](https://reeyuki.github.io/voxelscript/)** · [Gallery](#gallery) · [Contribute](#contribute) · [Quick start](#quick-start) · [Have an AI write a scene](#have-an-ai-write-a-scene)
 
 > **Contributions welcome.** Add a scene made by *your* favourite model, sharpen [`SKILL.md`](SKILL.md), improve the engine, or just tell us which scene looks bad. See [Contribute](#contribute) and [CONTRIBUTING.md](CONTRIBUTING.md). Small PRs and rough issues are both fine.
+
+## Cinematics
+
+Every scene plays a cinematic camera tour (**Cinema** button or **V**; `?scene=...&cut=1` autoplays, `cut=loop` repeats). **Record** saves it as a .webm to share. Scenes can script their own tour:
+
+```json
+"cutscene":{"duration":20,"shots":[{"azimuth":-30,"elevation":30,"distance":120},{"azimuth":90,"elevation":12,"distance":60,"target":[40,10,40]},{"azimuth":200,"elevation":28,"distance":110}]}
+```
+
+Render a deterministic MP4: `python3 tools/render_video.py out/ scene_name --seconds 20` (needs ffmpeg + playwright).
 
 ## Gallery
 

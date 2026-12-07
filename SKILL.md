@@ -36,6 +36,8 @@ Generators are for **background and filler** (trees, rocks, fences, generic hous
 {"size":[64,48,64],"look":"sunset","camera":{"mode":"turntable"},"palette":{"paint":"#d12f2f"},"prefabs":{"name":[ops]},"ops":[ops]}
 ```
 Ops run in order. Later ops overwrite earlier ones. `"mat":"air"` erases (carving).
+`cutscene` is optional: `{duration, shots:[{azimuth,elevation,distance,target,fov,t}]}` scripts the cinematic camera tour (at least 2 shots, `t` 0..1 optional). Omit it and the engine generates a tour automatically.
+
 `camera` is optional: `mode` (`orbit` or `turntable`), `azimuth`, `elevation` (degrees), `distance`, `target [x,y,z]`, `fov`. The camera auto-frames by default: it frames the dense content (2nd to 98th percentile per axis of solid voxels), so stray far-off parts do not push it out. Override with `camera:{distance,azimuth,elevation,target}` (or `position [x,y,z]`); explicit values always win. Underwater look (or `camera.inside:true`) defaults to elevation 15 and distance 1.0 x radius.
 
 ## Materials (`mat`)

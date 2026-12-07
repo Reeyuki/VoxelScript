@@ -88,6 +88,13 @@ kbd{padding:1px 7px;border-radius:6px;border:1px solid var(--line2);background:v
 #toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-10px);opacity:0;padding:8px 16px;z-index:10;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 body.clean #top,body.clean #bottom,body.clean #toast{display:none!important}
+body.cinema #top,body.cinema #bottom,body.cinema #toast{display:none!important}
+#cutcap{position:fixed;inset:auto 0 0 0;padding:0 5vw 5vh;z-index:9;pointer-events:none;display:none;align-items:flex-end;justify-content:space-between;color:#fff;text-shadow:0 2px 18px #000a}
+body.cinema #cutcap{display:flex}
+#cutcap .ct{font:700 clamp(22px,4vw,46px)/1.05 system-ui,sans-serif;letter-spacing:-.02em;opacity:0}
+#cutcap .ct small{display:block;font:500 clamp(11px,1.4vw,16px)/1.4 system-ui,sans-serif;opacity:.8;letter-spacing:.04em;margin-top:6px}
+#cutcap .cb{font:600 clamp(10px,1.2vw,14px) system-ui,sans-serif;opacity:.7;letter-spacing:.08em}
+#bRec.on{color:#ff5d6c}
 @media(max-width:820px){#top{flex-direction:column;align-items:stretch}#tools{flex:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools>.grp{flex:none}.ib .t{display:none}#scene{max-width:100%}#sPrompt{max-width:100%}}
 @media(max-width:600px){:root{--sp:8px}.card{width:140px}.card .ct{padding:6px 8px 7px}#rTime{width:84px}#fModel{max-width:120px}#dh h2 em{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -99,7 +106,7 @@ body.clean #top,body.clean #bottom,body.clean #toast{display:none!important}
 <div id="tools">
 <div class="grp glass"><button class="ib" id="bGal" title="Gallery (G)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="t">Gallery</span></button><div class="sep"></div><button class="ib" id="bPaste" title="Paste JSON"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><span class="t">Paste</span></button><button class="ib" id="bFile" title="Open file"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t">Open</span></button></div>
 <div class="grp glass"><select id="sLook" title="Look" aria-label="Look"></select><div class="sep"></div><button class="ib" id="bPlay" title="Animate time of day"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="t">Day-night</span></button><div id="tm"><svg class="i" viewBox="0 0 24 24" style="color:var(--mut)"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><input id="rTime" type="range" min="0" max="24" step="0.1" value="12" title="time of day" aria-label="time of day"></div><div class="sep"></div><button class="ib" id="bSpin" title="Auto-rotate (S)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="t">Spin</span><kbd>S</kbd></button></div>
-<div class="grp glass"><button class="ib" id="bCrit" title="Critique (C)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="t">Critique</span></button><button class="ib" id="bShot" title="Save screenshot (P)"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="t">Shot</span></button><button class="ib" id="bHelp" title="Help (?)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg><span class="t">Help</span></button></div>
+<div class="grp glass"><button class="ib" id="bCrit" title="Critique (C)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="t">Critique</span></button><button class="ib" id="bShot" title="Save screenshot (P)"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="t">Shot</span></button><button class="ib" id="bCut" title="Play cinematic camera (V)"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="t">Cinema</span></button><button class="ib" id="bRec" title="Play cinematic and download as video"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span class="t">Record</span></button><a class="ib" id="bGit" href="https://github.com/Reeyuki/VoxelScript" target="_blank" rel="noopener" title="View on GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="t">GitHub</span></a><button class="ib" id="bHelp" title="Help (?)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg><span class="t">Help</span></button></div>
 </div></div>
 <div id="bottom">
 <div id="mid"><div id="warn" class="glass collapsed"><div class="wh" id="wh"><b>Issues</b><span id="wbadges"></span><span class="chev"></span></div><pre class="wb" id="wbody"></pre></div><div id="stat" class="glass"></div></div>
@@ -107,7 +114,7 @@ body.clean #top,body.clean #bottom,body.clean #toast{display:none!important}
 </div>
 <div id="box"><div class="mc glass"><h2>Paste scene JSON</h2><textarea id="ta" placeholder="Paste scene JSON"></textarea><div class="row"><button id="bClose" class="ib btn">Close</button><button id="bLoad" class="ib btn pri">Load</button></div></div></div>
 <div id="help"><div class="mc glass"><h2>Voxelscript</h2><dl><dt>Orbit / pan / zoom</dt><dd>drag / right-drag / scroll</dd><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>previous / next gallery scene</dd><dt><kbd>G</kbd></dt><dd>show / hide gallery</dd><dt><kbd>S</kbd></dt><dd>toggle spin (off by default)</dd><dt><kbd>P</kbd></dt><dd>save screenshot</dd><dt><kbd>C</kbd></dt><dd>critique the scene</dd><dt><kbd>?</kbd> / <kbd>Esc</kbd></dt><dd>this help / close</dd><dt>Load</dt><dd>drop a .json anywhere, Paste, Open, or <code>?scene=path.json</code></dd><dt>Write scenes</dt><dd>point an AI agent at <code>SKILL.md</code>; it outputs one JSON object</dd></dl><div class="row"><button id="hClose" class="ib btn pri">Got it</button></div></div></div>
-<div id="drop">Drop a scene .json here</div><div id="toast" class="glass"></div><input id="fi" type="file" accept=".json,.txt" hidden>
+<div id="cutcap"><div class="ct"><span id="ccT"></span><small id="ccS"></small></div><div class="cb">VOXELSCRIPT · reeyuki.github.io/voxelscript</div></div><div id="drop">Drop a scene .json here</div><div id="toast" class="glass"></div><input id="fi" type="file" accept=".json,.txt" hidden>
 <script type="module">
 import*as THREE from'three';
 import{OrbitControls}from'three/addons/controls/OrbitControls.js';
@@ -998,6 +1005,35 @@ for(let i=0;i<G.length;i++){const m=G[i];if(m&&mats[m].g){const x=i%sx,z=F(i/sx)
 if(!vox){N0=[0,0,0];N1=[sx,sy,sz];warn('scene is empty: no voxels were produced','EMPTY_SCENE','Check op coordinates and materials; air removes voxels')}
 document.getElementById('stat').textContent=vox+' voxels, '+faces+' faces, grid '+sx+'x'+sy+'x'+sz}
 
+// ---- cinematic cutscenes: scene.cutscene={duration,shots:[{t,azimuth,elevation,distance,target,fov}]} or an automatic tour ----
+let CUT0=null;const cut={on:false,dur:20,keys:null,t0:0,rec:null,loop:false};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cutKeys(){
+const C=CUT0,cs=C.sc.cutscene||{};cut.dur=cl(+cs.duration||20,3,120);cut.rng=cs.from!=null||cs.to!=null?[+cs.from||0,cs.to!=null?+cs.to:1]:null;
+if(Array.isArray(cs.shots)&&cs.shots.length>=2){const n=cs.shots.length;
+return cs.shots.map((s,i)=>({t:s.t!=null?+s.t:i/(n-1),az:+(s.azimuth??s.az??C.az),el:+(s.elevation??s.el??C.el),ld:Math.log(+(s.distance??s.d??C.di)),tg:Array.isArray(s.target)&&s.target.length>=3?s.target.map(Number):C.tg,fov:+(s.fov??C.fov)})).sort((a,b)=>a.t-b.t)}
+const d=C.di,a=C.az,e=C.el,tg=C.tg,lo=[tg[0],tg[1]-d*.04,tg[2]];
+const K=[[-30,e+10,1.12,tg,C.fov],[35,e+2,.92,tg,C.fov],[105,Math.max(8,e-8),.72,lo,C.fov-5],[185,e+2,.82,tg,C.fov],[255,e+16,1.0,tg,C.fov],[330,e+6,1.1,tg,C.fov]];
+return K.map((k,i)=>({t:i/(K.length-1),az:a+k[0],el:k[1],ld:Math.log(d*k[2]),tg:k[3],fov:k[4]}))}
+const crm=(p0,p1,p2,p3,s)=>.5*((2*p1)+(-p0+p2)*s+(2*p0-5*p1+4*p2-p3)*s*s+(-p0+3*p1-3*p2+p3)*s*s*s);
+function camAt(u){
+u=cl(u,0,1);u=cut.rng?cut.rng[0]+(cut.rng[1]-cut.rng[0])*u:.55*u+.45*(u*u*(3-2*u));const K=cut.keys;let i=0;while(i<K.length-2&&u>=K[i+1].t)i++;
+const k1=K[i],k2=K[i+1],k0=K[Math.max(0,i-1)],k3=K[Math.min(K.length-1,i+2)],s=cl((u-k1.t)/Math.max(1e-6,k2.t-k1.t),0,1);
+const f=(g)=>crm(g(k0),g(k1),g(k2),g(k3),s),az=f(k=>k.az)*Math.PI/180,el=cl(f(k=>k.el),3,85)*Math.PI/180,d=Math.exp(f(k=>k.ld)),tg=[0,1,2].map(j=>f(k=>k.tg[j])),fv=f(k=>k.fov);
+cam.position.set(tg[0]+d*Math.cos(el)*Math.sin(az),tg[1]+d*Math.sin(el),tg[2]+d*Math.cos(el)*Math.cos(az));
+controls.target.set(...tg);if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}controls.update()}
+function capAt(s){const el=$('cutcap').querySelector('.ct'),o=cl(Math.min(s/.7,(Math.min(4.2,cut.dur-.3)-s)/.7),0,1);el.style.opacity=o;el.style.transform='translateY('+((1-o)*14)+'px)'}
+function cutPlay(rec){
+if(!CUT0)return;cut.keys=cutKeys();cut.on=true;cut.t0=performance.now();cut.loop=new URLSearchParams(location.search).get('cut')==='loop'&&!rec;
+controls.enabled=false;controls.autoRotate=false;document.body.classList.add('cinema');
+$('ccT').textContent=$('sName').textContent;$('ccS').textContent=$('mchip').textContent;capAt(0);
+if(rec){try{const st=renderer.domElement.captureStream(60),mt=['video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),r=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:14e6}),ch=[];
+r.ondataavailable=e=>e.data.size&&ch.push(e.data);r.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='voxelscript-cinematic.webm';a.click();toast('Video saved')};r.start();cut.rec=r;$('bRec').classList.add('on')}catch(e){toast('Recording not supported in this browser')}}}
+function cutStop(silent){
+if(!cut.on&&!silent)return;cut.on=false;if(cut.rec){try{cut.rec.stop()}catch(e){}cut.rec=null;$('bRec').classList.remove('on')}
+controls.enabled=true;document.body.classList.remove('cinema')}
+function cutTick(){if(!cut.on)return;const s=(performance.now()-cut.t0)/1000;if(s>=cut.dur){if(cut.loop)cut.t0=performance.now();else{camAt(1);cutStop();return}}camAt(s/cut.dur);capAt(s)}
+window.voxelCut={play:cutPlay,stop:cutStop,get duration(){return cut.dur},prepare(){cut.keys=cutKeys();cut.dur=cut.dur;$('ccT').textContent=$('sName').textContent;$('ccS').textContent=$('mchip').textContent;document.body.classList.add('cinema');controls.enabled=false;return cut.dur},seek(s){window.__T=s+3;camAt(s/cut.dur);capAt(s)}};
 function frame(sc){
 const cm=sc.camera||{},uw=String(sc.look||'')==='underwater'||cm.inside===true;
 const rFull=Math.max(N1[0]-N0[0],N1[1]-N0[1],N1[2]-N0[2])+1,rDen=Math.max(DN1[0]-DN0[0],DN1[1]-DN0[1],DN1[2]-DN0[2])+1,dense=rDen<.75*rFull;
@@ -1007,7 +1043,9 @@ const di=+cm.distance||(uw?ra*1.0:ra*1.5),az=(cm.azimuth??40)*Math.PI/180,el=(cm
 cam.fov=+cm.fov||45;cam.far=Math.max(2000,ra*20);cam.updateProjectionMatrix();
 if(Array.isArray(cm.position)&&cm.position.length>=3)cam.position.set(...cm.position.map(Number));
 else cam.position.set(tg[0]+di*Math.cos(el)*Math.sin(az),tg[1]+di*Math.sin(el),tg[2]+di*Math.cos(el)*Math.cos(az));
-controls.target.set(...tg);controls.autoRotate=false;controls.autoRotateSpeed=1.5;controls.update()}
+controls.target.set(...tg);controls.autoRotate=false;controls.autoRotateSpeed=1.5;controls.update();
+CUT0={tg,di,az:cm.azimuth??40,el:cm.elevation??(uw?15:28),fov:+cm.fov||45,sc};cutStop(true);
+if(/^(1|loop)$/.test(new URLSearchParams(location.search).get('cut')||'')&&!window.__noAuto)setTimeout(()=>cutPlay(),500)}
 
 function dupKeyScan(t){
 if(typeof t!=='string')return;
@@ -1288,9 +1326,11 @@ let dragN=0;addEventListener('dragenter',e=>{e.preventDefault();dragN++;$('drop'
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dragN=0;$('drop').style.display='none';setChip(null);readFile(e.dataTransfer.files[0])});
 $('rTime').oninput=e=>{curTime=+e.target.value;applyLook()};$('bSpin').onclick=()=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=1.5;syncSpin()};$('bCrit').onclick=()=>{const c=critique();paintWarn(['Score '+c.score+'/100'].concat(c.issues.map(i=>'- '+i.code+': '+i.msg+' -> '+i.fix)).concat(c.issues.length?[]:['No measurable problems.']),'Critique')};$('bPlay').onclick=()=>{playing=!playing;if(playing&&curTime==null)curTime=+$('rTime').value};
+$('bCut').onclick=()=>cut.on?cutStop():cutPlay();$('bRec').onclick=()=>{if(cut.on)cutStop();cutPlay(true)};
+['pointerdown','wheel'].forEach(e=>renderer.domElement.addEventListener(e,()=>cutStop(),{passive:true}));addEventListener('keydown',e=>{if(e.key==='Escape')cutStop();else if(e.key==='v'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))cut.on?cutStop():cutPlay()});
 $('bShot').onclick=()=>{comp.render();const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='voxel-scene.png';a.click();toast('Screenshot saved')};
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight)});
-(function loop(){requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;T=TF!=null?+TF:T+dt;if(playing){curTime=((curTime??12)+dt*.6)%24;$('rTime').value=curTime;applyLook()}syncSpin();tick();controls.update();dome.position.copy(cam.position);comp.render()})();
+(function loop(){requestAnimationFrame(loop);const nw=performance.now(),dt=Math.min(.1,(nw-lt0)/1000);lt0=nw;T=window.__T!=null?window.__T:TF!=null?+TF:T+dt;cutTick();if(playing){curTime=((curTime??12)+dt*.6)%24;$('rTime').value=curTime;applyLook()}syncSpin();tick();controls.update();dome.position.copy(cam.position);comp.render()})();
 
 window.describe=()=>{
 const sym={},al='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let ni=0;
@@ -1305,6 +1345,7 @@ out.push('legend '+Object.entries(sym).map(([m,c])=>c+'='+mats[m].n).join(' '));
 return out.join('\n')};
 const UP=new URLSearchParams(location.search),qs=UP.get('scene');
 if(UP.has('clean'))document.body.classList.add('clean');
+
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function setChip(it){const c=$('mchip');$('sName').textContent=it?(it.title||it.id):'Custom scene';$('sPrompt').textContent=it?(it.prompt||it.note||''):'';$('scene').classList.remove('open');
