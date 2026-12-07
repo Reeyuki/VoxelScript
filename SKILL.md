@@ -20,8 +20,9 @@ You output ONE JSON object. Nothing else: no prose, no comments, no trailing com
 - Save effort: use `gen` types (car, character, house, tree...) and prefabs, then add your own details around them.
 - Every scene tells a story: ground, subject, surroundings, sky and light.
 
-## Use generators first
-- Prefer `gen` types and templates over hand-built box ops: castle, graveyard, crypt, harbor, bridge, along (lanterns/fences), hill (cliffs), deadtree. Snap placement to the ground with `"at":[x,z]` (two numbers), or `"y":"ground"` / `snap:true`.
+## Use generators first, then model hero props
+Generators are for **background and filler** (trees, rocks, fences, generic houses, barrels). The pieces that make a scene specific to its prompt are **hero props**: model them yourself (see "Hero props" below). A scene made only of generators looks like every other scene.
+- Prefer `gen` types and templates over hand-built box ops for filler: castle, graveyard, crypt, harbor, bridge, along (lanterns/fences), hill (cliffs), deadtree. Snap placement to the ground with `"at":[x,z]` (two numbers), or `"y":"ground"` / `snap:true`.
 - For a gothic night scene start from `"style":"gothic"` and `"template":"island_castle"`, then add your own ops. Templates run first; your ops are appended after.
 
 ## Coordinates
@@ -302,3 +303,29 @@ Rule of thumb for scale: a person-sized prop is 3 voxels, a door is 2 high, a ho
 4. Anchors respected: corner-anchored items (`building`, `ship`, `sailboat`, `castle`) are placed by their min corner, so centre them yourself.
 5. At most ~100 ops, scene grid under 160 per axis, nothing floating unless `float:true`.
 6. The main subject is bigger and brighter than its surroundings.
+
+## Hero props (model the things that make the scene yours)
+A hero prop is a small custom object built from shape ops and saved as a named prefab, then placed with `use`. Strong models should build **2 to 4 per scene**; small or weak models should build at most 1 and use generators for everything else. Pick props that the prompt names and no generator covers: a hover-bike, a ramen stall, a clock tower, a skull rock, a market awning, a mooring mast.
+
+Recipe (about 10 to 25 ops per prop):
+1. **Silhouette first.** One or two big shapes (`rbox`, `cyl`, `wedge`, `lathe`, `loft`) that read correctly from 30 voxels away. Size it with the scale rules: person 3, door 2 high, house wall 8 to 12.
+2. **Symmetry.** Build half and mirror it: `"mirror":"z","mirrorAt":<centre>` on each op halves the work and keeps it clean.
+3. **Material breakup.** Give each big surface a list of 2 or 3 close materials (`["metal","#3a3f4d"]`), a dark underside, and a lighter top. Never one flat colour.
+4. **One or two glow details.** A `|g` colour (`"#ffffcc|g"`) or `glow` material on lamps, windows or trim. It lights the scene and draws the eye.
+5. **Repeat, don't copy-paste.** Use `repeat` with `count` and `step` for wheels, legs, slats, crates, rungs.
+6. **Local coordinates.** Build from `[0,0,0]` as the footprint's min corner and y=0 as the ground. Define the prefab before the ops that use it, and place it with `"op":"use","name":"bike","at":[x,z]` so it snaps to the ground. `rot` turns it; `scale` sizes it.
+
+Example: a hover-bike prefab (about 12 ops, 15 voxels long):
+```json
+"prefabs": {"bike": [
+ {"op":"rbox","from":[1,3,0],"to":[13,5,2],"radius":1,"mat":["#d4145a","#b01048"],"mirror":"z","mirrorAt":2},
+ {"op":"box","from":[3,6,0],"to":[7,6,2],"mat":"rubber","mirror":"z","mirrorAt":2},
+ {"op":"wedge","from":[9,6,0],"to":[12,8,2],"dir":"-x","mat":"#66e0ff|t.5","mirror":"z","mirrorAt":2},
+ {"op":"repeat","count":[2,1,1],"step":[9,0,0],"item":{"op":"box","from":[1,1,0],"to":[3,2,4],"mat":["metal","#3a3f4d"]}},
+ {"op":"repeat","count":[2,1,1],"step":[9,0,0],"item":{"op":"box","from":[1,0,1],"to":[3,0,3],"mat":"#27e6ff|g"}},
+ {"op":"box","from":[14,3,1],"to":[14,4,3],"mat":"#ffffcc|g"}
+]}
+```
+placed with `{"op":"use","name":"bike","at":[40,30],"rot":30}`.
+
+Budget: hero props use at most 40 percent of your ops; the rest is terrain, layout, generators and lighting. Do not hand-model filler (trees, barrels, fences) that a generator already makes. If you are unsure about size, make the prop the size of the closest generator in the anchors table.
