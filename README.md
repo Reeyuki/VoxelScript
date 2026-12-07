@@ -209,7 +209,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Viking fjord village
 
-[![Viking fjord village](gallery/thumbs/viking-fjord.jpg)](https://reeyuki.github.io/VoxelScript/#viking-fjord)
+[![Viking fjord village](docs/img/viking-fjord.png)](https://reeyuki.github.io/VoxelScript/#viking-fjord)
 
 **Made by Claude Sonnet 5.5** (Claude (JS scene, converted)) · [open it live](https://reeyuki.github.io/VoxelScript/#viking-fjord) · [scene JSON](scenes/viking_fjord.json)
 
@@ -233,7 +233,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (Qwen4 Max)
 
-[![Mayan ziggurat (Qwen4 Max)](gallery/thumbs/mayan-qwen.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-qwen)
+[![Mayan ziggurat (Qwen4 Max)](docs/img/mayan-qwen.png)](https://reeyuki.github.io/VoxelScript/#mayan-qwen)
 
 **Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-qwen) · [scene JSON](scenes/mayan_qwen.json)
 
@@ -245,7 +245,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (MiMo v2.6 Pro)
 
-[![Mayan ziggurat (MiMo v2.6 Pro)](gallery/thumbs/mayan-mimo.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-mimo)
+[![Mayan ziggurat (MiMo v2.6 Pro)](docs/img/mayan-mimo.png)](https://reeyuki.github.io/VoxelScript/#mayan-mimo)
 
 **Made by MiMo v2.6 Pro** · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-mimo) · [scene JSON](scenes/mayan_mimo.json)
 
@@ -257,7 +257,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Mayan ziggurat (DeepSeek)
 
-[![Mayan ziggurat (DeepSeek)](gallery/thumbs/mayan-deepseek.jpg)](https://reeyuki.github.io/VoxelScript/#mayan-deepseek)
+[![Mayan ziggurat (DeepSeek)](docs/img/mayan-deepseek.png)](https://reeyuki.github.io/VoxelScript/#mayan-deepseek)
 
 **Made by DeepSeek (routed model)** (DeepSeek web) · [open it live](https://reeyuki.github.io/VoxelScript/#mayan-deepseek) · [scene JSON](scenes/mayan_deepseek.json)
 
@@ -281,7 +281,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Overgrown city street
 
-[![Overgrown city street](gallery/thumbs/overgrown-city.jpg)](https://reeyuki.github.io/VoxelScript/#overgrown-city)
+[![Overgrown city street](docs/img/overgrown-city.png)](https://reeyuki.github.io/VoxelScript/#overgrown-city)
 
 **Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#overgrown-city) · [scene JSON](scenes/overgrown_city.json)
 
@@ -319,7 +319,7 @@ Every scene below was written by an AI model from the prompt shown, as one JSON 
 
 ### Moon base
 
-[![Moon base](gallery/thumbs/moon-base.jpg)](https://reeyuki.github.io/VoxelScript/#moon-base)
+[![Moon base](docs/img/moon-base.png)](https://reeyuki.github.io/VoxelScript/#moon-base)
 
 **Made by Qwen4 Max** · [open it live](https://reeyuki.github.io/VoxelScript/#moon-base) · [scene JSON](scenes/moon_base.json)
 
