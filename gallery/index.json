@@ -52,7 +52,7 @@
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
   "prompt": "Build an active volcano island at dusk. A tall volcano with a glowing crater and lava rivers running down its sides into the sea, a small village and a harbor at the safe end of the island, drifting ash and embers, dark water. Use the volcano generator and glow materials for the lava. Under 100 ops.",
-  "note": "Dark and murky: lava is hard to see through the ash and red fog."
+  "note": "Dark and murky: lava is hard to see through the ash and fog."
  },
  {
   "id": "medieval-port",
@@ -116,5 +116,23 @@
   "model": "Claude Sonnet 5.5 (medium effort)",
   "provider": "Anthropic",
   "prompt": "Build a desert canyon at sunset with a trading caravan camp. Use style:desert. Layered sandstone cliffs, a rock arch, tents around a campfire, crates and barrels, cacti, long warm shadows. Place everything with at:[x,z]. Under 100 ops."
+ },
+ {
+  "id": "steampunk-dock",
+  "title": "Steampunk airship dock",
+  "file": "scenes/steampunk_dock.json",
+  "thumb": "gallery/thumbs/steampunk-dock.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "Build a steampunk airship dock at dusk. A stone tower with a mooring mast, a large airship with a balloon moored at it, brass pipes, glowing lamps, gears, a small town below. Use the ship generator for the hull. Under 120 ops."
+ },
+ {
+  "id": "balloon-house",
+  "title": "Balloon house",
+  "file": "scenes/balloon_house.json",
+  "thumb": "gallery/thumbs/balloon-house.jpg",
+  "model": "Claude Sonnet 5.5 (medium effort)",
+  "provider": "Anthropic",
+  "prompt": "Build a house, carried by many baloons in air."
  }
 ]

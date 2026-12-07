@@ -165,7 +165,7 @@ cyl(o){const c=V(o.at),A=Math.max(0,'xyz'.indexOf(o.axis||'y')),p=[0,1,2].filter
 const lo=c.map(v=>F(v-m)),hi=c.map(v=>C(v+m));lo[A]=R(c[A]);hi[A]=R(c[A])+h-1;
 return[lo,hi,(...q)=>{const t=q[A]-R(c[A]);if(t<0||t>=h)return false;const rr=r0+(r1-r0)*(h>1?t/(h-1):0)+.5,a=q[p[0]]-c[p[0]],b=q[p[1]]-c[p[1]];return(o.sq?Math.max(Math.abs(a),Math.abs(b)):Math.hypot(a,b))<=rr}]},
 line(o){const a=V(o.from),b=V(o.to),r=Array.isArray(o.r)?o.r:[o.r??.5,o.r??.5],m=Math.max(r[0],r[1])+1,d=b.map((v,i)=>v-a[i]),l2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2]||1;
-return[a.map((v,i)=>F(Math.min(v,b[i])-m)),a.map((v,i)=>C(Math.max(v,b[i])+m)),(x,y,z)=>{let t=((x-a[0])*d[0]+(y-a[1])*d[1]+(z-a[2])*d[2])/l2;t=t<0?0:t>1?1:t;return Math.hypot(a[0]+d[0]*t-x,a[1]+d[1]*t-y,a[2]+d[2]*t-z)<=r[0]+(r[1]-r[0])*t+.3}]},
+return[a.map((v,i)=>F(Math.min(v,b[i])-m)),a.map((v,i)=>C(Math.max(v,b[i])+m)),(x,y,z)=>{let t=((x-a[0])*d[0]+(y-a[1])*d[1]+(z-a[2])*d[2])/l2;t=t<0?0:t>1?1:t;return Math.hypot(a[0]+d[0]*t-x,a[1]+d[1]*t-y,a[2]+d[2]*t-z)<=Math.max(r[0]+(r[1]-r[0])*t+.3,.82)}]},
 torus(o){const c=V(o.at),A=Math.max(0,'xyz'.indexOf(o.axis||'y')),p=[0,1,2].filter(i=>i!=A),Rr=+o.R||4,r=+(o.r??1),m=Rr+r+1;
 return[c.map(v=>F(v-m)),c.map(v=>C(v+m)),(...q)=>{const d=Math.hypot(q[p[0]]-c[p[0]],q[p[1]]-c[p[1]])-Rr,h=q[A]-c[A];return d*d+h*h<=(r+.4)**2}]},
 wedge(o){const[lo,hi,t]=SH.box(o),dr=String(o.dir||'+x'),A=dr.endsWith('z')?2:0,neg=dr[0]=='-',len=hi[A]-lo[A]+1,hh=hi[1]-lo[1]+1;
